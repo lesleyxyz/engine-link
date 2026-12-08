@@ -64,12 +64,15 @@
   <form id="announce-form" class="announce" novalidate>
     <label for="announce-input" class="label">Announcement to every guest</label>
     <div class="announce-row">
-      <input id="announce-input" class="input" type="text" maxlength="200" autocomplete="off"
+      <input id="announce-input" class="input" type="text" maxlength="140" autocomplete="off"
              placeholder="Last call for requests at 1:00!">
       <button class="btn" type="submit">Send</button>
       <button id="announce-clear" class="btn" type="button">Clear</button>
     </div>
-    <p id="announce-current" class="muted"></p>
+    <p class="announce-meta">
+      <span id="announce-current" class="muted"></span>
+      <span id="announce-counter" class="counter muted" aria-live="polite">0/140</span>
+    </p>
   </form>
 </section>
 

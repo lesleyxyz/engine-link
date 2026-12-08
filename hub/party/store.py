@@ -35,7 +35,7 @@ from hub.storage.db import Database
 SupportKind = Literal["request", "vote"]
 
 _SUPPORTERS_SQL = (
-    "SELECT s.request_id, s.guest_id, s.kind, s.message, s.created_at, g.name"
+    "SELECT s.request_id, s.guest_id, s.kind, s.message, s.created_at, g.name, g.blocked"
     " FROM party_supporters s"
     " JOIN party_requests r ON r.id = s.request_id"
     " JOIN party_guests g ON g.id = s.guest_id"
@@ -88,6 +88,7 @@ class SupporterRow:
     kind: SupportKind
     message: str | None
     created_at: float
+    blocked: bool = False  # the DJ blocked this guest: their name and message are hidden
 
 
 @dataclass(frozen=True)
@@ -164,6 +165,7 @@ def _supporter(row: sqlite3.Row) -> SupporterRow:
         kind="request" if row["kind"] == "request" else "vote",
         message=row["message"],
         created_at=row["created_at"],
+        blocked=bool(row["blocked"]),
     )
 
 
@@ -364,12 +366,24 @@ class PartyStore:
         async with self._db.transaction() as conn:
             await self._support(conn, request_id, guest_id, kind, message, now)
 
-    async def remove_vote(self, request_id: int, guest_id: str) -> None:
-        """Drop the guest's upvote; a 'request' support stays."""
-        await self._db.execute(
-            "DELETE FROM party_supporters WHERE request_id = ? AND guest_id = ? AND kind = 'vote'",
-            (request_id, guest_id),
-        )
+    async def remove_vote(self, request_id: int, guest_id: str) -> bool:
+        """Drop the guest's upvote; a 'request' support stays. A request nobody supports
+        any more becomes withdrawn: True when it did."""
+        now = self._clock.time()
+        async with self._db.transaction() as conn:
+            await conn.execute(
+                "DELETE FROM party_supporters"
+                " WHERE request_id = ? AND guest_id = ? AND kind = 'vote'",
+                (request_id, guest_id),
+            )
+            if await _remaining(conn, request_id):
+                return False
+            await conn.execute(
+                "UPDATE party_requests SET status = 'withdrawn', pinned = 0, updated_at = ?"
+                " WHERE id = ? AND status = 'queued'",
+                (now, request_id),
+            )
+        return True
 
     async def withdraw(self, request_id: int, guest_id: str) -> bool:
         """Drop the guest's 'request' support; a request nobody supports any more becomes
@@ -397,7 +411,9 @@ class PartyStore:
 
     async def requeue_as_is(self, request_id: int) -> None:
         """Back to queued (the DJ's restore and unplay); the decline note goes."""
-        await self._update_request(request_id, status="queued", dj_note=None, played_at=None)
+        await self._update_request(
+            request_id, status="queued", dj_note=None, played_at=None, pinned=0
+        )
 
     async def mark_played(self, request_id: int) -> None:
         await self._update_request(

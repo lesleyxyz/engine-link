@@ -22,6 +22,10 @@
   const AGE_TICK_MS = 30000;
   const TOAST_MS = 4000;
   const MAX_VOTER_NAMES = 6;
+  // The hub's limits (hub/party/service.py): longer text would be cut there without a word.
+  const MAX_NOTE_CHARS = 120;
+  const MAX_ANNOUNCEMENT_CHARS = 140;
+  const MAX_TITLE_CHARS = 60;
 
   const FIT_LABELS = new Set(["great", "good", "ok", "clash", "unknown"]);
   const AVAILABILITY = new Set(["ready", "fetching", "failed", "unknown"]);
@@ -74,6 +78,7 @@
     announceInput: $("announce-input"),
     announceClear: $("announce-clear"),
     announceCurrent: $("announce-current"),
+    announceCounter: $("announce-counter"),
     refSelect: $("reference-select"),
     refBody: $("reference-body"),
     queueBody: $("queue-body"),
@@ -120,6 +125,18 @@
   const isText = (v) => typeof v === "string" && v.length > 0;
   const pad2 = (n) => String(n).padStart(2, "0");
   const list = (v) => (Array.isArray(v) ? v : []);
+  const chars = (text) => Array.from(text).length; // code points, as the hub counts
+
+  // Text for the hub cut to its limit, or null when the DJ cancels: a cut is shown first,
+  // so the DJ sees what the guests will get.
+  function fitText(text, max, what) {
+    if (chars(text) <= max) return text;
+    const cut = Array.from(text).slice(0, max).join("").trimEnd();
+    const ok = window.confirm(
+      what + " can be at most " + max + " characters. Send it cut to:\n\n“" + cut + "”",
+    );
+    return ok ? cut : null;
+  }
 
   function fmtBpm(bpm) {
     if (!isNum(bpm) || bpm <= 0) return "–";
@@ -285,9 +302,11 @@
     );
     part("stats", st.stats, renderStats);
     part("reference", [st.reference, st.loads, S.reference], renderReference);
-    part("queue", [st.queue, tick], renderQueue);
-    part("played", [st.played], renderPlayed);
-    part("declined", [st.declined], renderDeclined);
+    // The supporter cells show Block or Unblock: redraw them when a block changes.
+    const blocked = Array.from(blockedIds()).sort();
+    part("queue", [st.queue, tick, blocked], renderQueue);
+    part("played", [st.played, blocked], renderPlayed);
+    part("declined", [st.declined, blocked], renderDeclined);
     // last_seen_at moves with every guest poll: bucket it so the table does not flicker.
     const guests = list(st.guests).map((g) => [
       g.id,
@@ -513,16 +532,26 @@
     return cell;
   }
 
+  // Guest ids the guests table shows as blocked. The table holds the newest guests only,
+  // so a supporter missing from it is taken as not blocked (the server has the last word).
+  function blockedIds() {
+    const ids = new Set();
+    for (const g of list(S.state && S.state.guests)) if (g.blocked && isText(g.id)) ids.add(g.id);
+    return ids;
+  }
+
   function supportersCell(supporters) {
     const cell = el("td", "who");
     const all = list(supporters);
     const requesters = all.filter((s) => s.kind === "request");
     const voters = all.filter((s) => s.kind === "vote");
+    const blocked = blockedIds();
     for (const s of requesters) {
       const line = el("div", "supporter");
       const name = el("span", "name", s.name);
       if (isNum(s.at)) name.title = "Requested at " + fmtClock(s.at);
       line.appendChild(name);
+      line.appendChild(supporterBlockButton(s, blocked.has(s.guest_id)));
       if (isText(s.message)) line.appendChild(el("span", "msg", "“" + s.message + "”"));
       cell.appendChild(line);
     }
@@ -536,8 +565,55 @@
       );
       line.title = voters.map((s) => s.name + (isNum(s.at) ? " · " + fmtClock(s.at) : "")).join("\n");
       cell.appendChild(line);
+      cell.appendChild(voterBlockSelect(voters, blocked));
     }
     return cell;
+  }
+
+  // Block (or unblock) a requester right where their name shows: a guest who pushed
+  // themself off the guests table (newest 500) can still be blocked here.
+  function supporterBlockButton(s, isBlocked) {
+    const action = isBlocked ? "unblock" : "block";
+    const button = el(
+      "button",
+      "btn btn-small btn-supporter" + (isBlocked ? "" : " btn-quiet"),
+      isBlocked ? "Unblock" : "Block",
+    );
+    button.type = "button";
+    button.setAttribute("aria-label", (isBlocked ? "Unblock " : "Block ") + clean(s.name));
+    button.addEventListener("click", () => supporterAction(s, action, button));
+    return button;
+  }
+
+  // The voters, one option each: blocking one of many needs no button per name.
+  function voterBlockSelect(voters, blocked) {
+    const select = el("select", "input voter-block");
+    select.setAttribute("aria-label", "Block or unblock a voter");
+    select.appendChild(new Option("Block a voter…", ""));
+    voters.forEach((s, i) => {
+      const isBlocked = blocked.has(s.guest_id);
+      const label = (isBlocked ? "Unblock " : "Block ") + clean(s.name);
+      select.appendChild(new Option(label, String(i)));
+    });
+    select.addEventListener("change", () => {
+      const s = voters[Number(select.value)];
+      select.value = "";
+      if (!s) return;
+      supporterAction(s, blocked.has(s.guest_id) ? "unblock" : "block", select);
+    });
+    return select;
+  }
+
+  function supporterAction(s, action, control) {
+    if (!isText(s.guest_id)) return;
+    const name = clean(s.name);
+    if (
+      action === "block" &&
+      !window.confirm("Block " + name + "?\nThey can still look and search, but no longer request or vote.")
+    ) {
+      return;
+    }
+    guestAction({ id: s.guest_id, name: s.name }, action, control);
   }
 
   function availabilityCell(r) {
@@ -703,7 +779,9 @@
     if (action === "decline") {
       const answer = window.prompt("Decline “" + title + "”?\nA note for the guest (optional):", "");
       if (answer === null) return;
-      note = answer.trim() || null;
+      const text = answer.trim();
+      note = text ? fitText(text, MAX_NOTE_CHARS, "The note") : null;
+      if (text && note === null) return;
     } else if (action === "remove") {
       if (!window.confirm("Remove “" + title + "” from tonight's requests?")) return;
     }
@@ -739,8 +817,10 @@
     const current = S.state ? S.state.session.title : "";
     const answer = window.prompt("Party title", current);
     if (answer === null) return;
-    const title = answer.trim();
-    if (!title || title === current) return;
+    const typed = answer.trim();
+    if (!typed) return;
+    const title = fitText(typed, MAX_TITLE_CHARS, "The title");
+    if (title === null || title === current) return;
     session("rename", title, els.title, "Renamed");
   });
 
@@ -754,7 +834,10 @@
     const current = S.state ? S.state.session.title : "";
     const answer = window.prompt("Title of the new party (empty: the default title)", current);
     if (answer === null) return;
-    const result = await session("new", answer.trim() || null, els.newParty, "New party started");
+    const typed = answer.trim();
+    const title = typed ? fitText(typed, MAX_TITLE_CHARS, "The title") : null;
+    if (typed && title === null) return;
+    const result = await session("new", title, els.newParty, "New party started");
     if (result) {
       S.reference = "";
       S.sigs = {};
@@ -763,14 +846,29 @@
 
   els.announceForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const text = els.announceInput.value.trim();
-    if (!text) {
+    const typed = els.announceInput.value.trim();
+    if (!typed) {
       els.announceInput.focus();
       return;
     }
+    const text = fitText(typed, MAX_ANNOUNCEMENT_CHARS, "An announcement");
+    if (text === null) return;
     const result = await session("announce", text, null, "Announcement sent");
-    if (result) els.announceInput.value = "";
+    if (result) {
+      els.announceInput.value = "";
+      updateAnnounceCounter();
+    }
   });
+
+  function updateAnnounceCounter() {
+    const used = chars(els.announceInput.value);
+    els.announceCounter.textContent = used + "/" + MAX_ANNOUNCEMENT_CHARS;
+    els.announceCounter.classList.toggle("is-full", used >= MAX_ANNOUNCEMENT_CHARS);
+  }
+
+  els.announceInput.maxLength = MAX_ANNOUNCEMENT_CHARS;
+  els.announceInput.addEventListener("input", updateAnnounceCounter);
+  updateAnnounceCounter();
 
   els.announceClear.addEventListener("click", () => {
     session("announce", "", els.announceClear, "Announcement cleared");

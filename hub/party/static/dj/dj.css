@@ -399,9 +399,45 @@ button {
   min-width: 0;
 }
 
+.announce-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+}
+
 #announce-current {
+  min-width: 0;
   overflow-wrap: anywhere;
   font-size: 0.85rem;
+}
+
+.counter {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter.is-full {
+  color: var(--clash);
+}
+
+.btn-supporter {
+  min-height: 20px;
+  margin-left: 6px;
+  padding: 0 6px;
+  font-size: 0.75rem;
+  vertical-align: baseline;
+}
+
+.voter-block {
+  display: block;
+  min-height: 24px;
+  max-width: 100%;
+  margin-top: 3px;
+  padding: 0 6px;
+  font-size: 0.8rem;
 }
 
 /* ---- layout and panels --------------------------------------------------------------- */

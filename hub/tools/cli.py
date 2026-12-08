@@ -13,6 +13,7 @@ from hub.tools.catalog import ToolError
 from hub.tools.manager import ToolManager
 
 Action = Literal["status", "install", "update"]
+PARTY_ONLY = frozenset({"cloudflared"})  # installed by `hub run --party` or by name
 
 
 def format_status(rows: Sequence[dict[str, Any]]) -> str:
@@ -53,6 +54,10 @@ async def tools_command(
 ) -> int:
     """Run one ``hub tools`` action; returns the process exit status (1: a tool failed)."""
     targets = list(names) or [n for n in manager.names if manager.settings.tool(n).enabled]
+    if action == "update" and not names:
+        # A plain update leaves out a missing tool only a party needs.
+        missing = {r["name"] for r in manager.status() if r["source"] == "missing"}
+        targets = [n for n in targets if not (n in PARTY_ONLY and n in missing)]
     if action == "status":
         rows = [r for r in manager.status() if not names or r["name"] in names]
         out(format_status(rows))

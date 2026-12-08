@@ -283,8 +283,8 @@ and records the outcome in the Wanted entry (`wanted`, `preparing`, `resolved`,
   HttpOnly cookie (the database keeps its SHA-256); writes need the `X-Party` header (and
   POSTs a JSON body) and a matching `Origin`; bodies are strict and capped at 16 KiB;
   limits apply per guest and per client address (`Cf-Connecting-IP`, believed only from
-  a loopback peer); a guest can request only tracks the server returned to a search or
-  has in its catalog; a strict Content-Security-Policy and text-only rendering keep
+  a loopback peer); a guest can request only tracks the server returned to their own
+  searches, named by opaque handles; a strict Content-Security-Policy and text-only rendering keep
   guests' names and messages from becoming markup. Nothing a guest sends reaches the
   players except through the Requests playlist.
 - Party mode's DJ server listens on 127.0.0.1 only and the tunnel never points at it. It

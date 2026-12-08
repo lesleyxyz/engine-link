@@ -466,6 +466,8 @@ class HubCore:
         self._test_files: tuple[tuple[str, int, int], ...] = ()
         # Party mode (set_party): the Requests playlist's rows, and its title.
         self._party: RequestsSource | None = None
+        # Refs the party asked for or listed: only their outcomes refresh its list.
+        self._party_refs: set[str] = set()
         self._party_title = REQUESTS_TITLE
 
     @property
@@ -1612,8 +1614,7 @@ class HubCore:
         try:
             await self._stream_result(track, note)
         finally:
-            if self._party is not None:
-                self.party_changed()
+            await self._party_ref_changed(track.ref)
 
     async def _stream_result(self, track: Track, note: str | None) -> None:
         if note is None:
@@ -1964,8 +1965,7 @@ class HubCore:
         try:
             await self._prepare_outcome(track, outcome)
         finally:
-            if self._party is not None:
-                self.party_changed()
+            await self._party_ref_changed(track.ref, getattr(outcome, "track_ref", None))
 
     async def _prepare_outcome(self, track: Track, outcome: PrepareOutcome) -> None:
         ref = getattr(outcome, "track_ref", None) or track.ref
@@ -2035,7 +2035,9 @@ class HubCore:
         try:
             async with asyncio.timeout(self.party_timeout_s):
                 rows = await party.player_list()
-            return [row for row in rows if isinstance(getattr(row, "ref", None), str)]
+            listed = [row for row in rows if isinstance(getattr(row, "ref", None), str)]
+            self._party_refs.update(row.ref for row in listed)
+            return listed
         except TimeoutError:
             self._log.warning("the party did not list its requests in time")
         except Exception:
@@ -2061,6 +2063,16 @@ class HubCore:
             await party.on_loaded(ref, peer)
         except Exception:
             self._log.exception("the party failed on the load of %s", ref)
+
+    async def _party_ref_changed(self, *refs: object) -> None:
+        """Refresh the Requests list when one of ``refs`` is a party's track (one it
+        acquired or listed; else its list is read again)."""
+        if self._party is None:
+            return
+        if not any(r in self._party_refs for r in refs):
+            await self._requests_rows()
+        if any(r in self._party_refs for r in refs):
+            self.party_changed()
 
     def party_changed(self) -> None:
         """``PartyCore``: the Requests list changed. One content change for it, with the
@@ -2145,6 +2157,9 @@ class HubCore:
             return Availability("unknown")
 
     async def _party_acquire(self, track: Track) -> Availability:
+        if len(self._party_refs) > 50_000:
+            self._party_refs.clear()  # a backstop; the list read refills it
+        self._party_refs.add(track.ref)
         await self._catalog.put_many([track], context=REQUESTS_REF)
         if track.playable:
             return Availability("ready")
@@ -2158,8 +2173,10 @@ class HubCore:
         try:
             if not self._resolvers.enqueue_prepare(track):
                 self._log.info("%s stays on Wanted: the acquisition queue is full", track.ref)
+                return Availability("unknown")
         except Exception:
             self._log.exception("could not queue %s for preparation", track.ref)
+            return Availability("unknown")
         return Availability("fetching")
 
     async def _party_resolve(self, track: Track) -> Hit | None:

@@ -24,10 +24,13 @@ run. The hub starts as usual, plus:
   `https://<random>.trycloudflare.com` address. The guest link (that address with the
   party code, `/?k=<code>`) is logged, and printed with its QR code on the console;
 - the DJ page at `http://127.0.0.1:8771/dj?t=<token>`. This link signs you in, so it is
-  printed on the console only, never in the log (`open_browser = true` opens it). Open it
-  on the hub's computer: it shows the QR code, the queue and the controls;
-- the poster at `http://127.0.0.1:8771/dj/poster`: print it, or leave it full screen on a
-  TV or a tablet next to the booth.
+  never logged: it is printed on the console when stderr is a terminal, else written to
+  `<data_dir>/party/dj-link.txt` (readable by you only); `open_browser = true` opens it.
+  Open it on the hub's computer: it shows the QR code, the queue and the controls;
+- the poster at `http://127.0.0.1:8771/dj/poster`: print it, or show it full screen on a
+  TV or projector connected to the hub's computer. Like the DJ page it opens only on that
+  computer (loopback, DJ cookie): another device cannot show it, so photograph or print
+  the QR code for a tablet.
 
 On the player, pick the hub as source: **Requests** is the first playlist.
 
@@ -105,6 +108,13 @@ hostname the tunnel does not start, and the DJ page says why.
 
 The token reaches cloudflared in its environment (`TUNNEL_TOKEN`), never on its command
 line, and is masked in the hub's log, cloudflared's own lines included.
+
+cloudflared runs with the hub's own config file (`<data_dir>/party/cloudflared.yml`,
+rewritten at each start), so a `~/.cloudflared/config.yml` on the same computer cannot
+add ingress rules or change what is published. On Windows it is tied to the hub with a
+job object: it ends with the hub, even when the hub crashes. `hub tools update` without
+names leaves cloudflared out until it is installed (`hub run --party` or
+`hub tools install cloudflared`).
 
 ### Without a tunnel: the LAN
 
@@ -233,7 +243,8 @@ The guest page is on the internet while the tunnel runs. It is built for that:
   `X-Forwarded-For` headers), clients that are not loopback, and a `Host` that is not
   `127.0.0.1`, `localhost` or `::1` (DNS rebinding).
 - The DJ token is made once and kept in the database, so the DJ link stays valid across
-  restarts; the cookie lasts 30 days. The link is printed on the console, never logged.
+  restarts; the cookie lasts 30 days. The link is printed on a terminal console or
+  written to `<data_dir>/party/dj-link.txt`, never logged.
 - Guests are identified by a random token in an HttpOnly cookie (`party_guest`, two
   days); the database keeps only its SHA-256. A new party makes every earlier guest join
   again. Blocking is per cookie: someone who clears it can join again under another name
@@ -241,8 +252,11 @@ The guest page is on the internet while the tunnel runs. It is built for that:
 - Writes need the `X-Party: 1` header and POSTs a JSON body (a cross-site form can send
   neither), and an `Origin`, when present, must name the request's host and port.
   Bodies are strict: an unknown field or a wrong type is a 400.
-- Guests can only request tracks the server itself returned to a recent search (or that
-  are in the hub's catalog): the client never supplies track metadata.
+- Guests can only request tracks the server returned to one of their own recent searches
+  (the last 600 results per guest): the client never supplies track metadata. Tracks are
+  named by opaque handles, never by the hub's refs (a library ref holds a file path).
+- A guest the DJ blocks loses their name and messages on the guest pages and the players;
+  the DJ page keeps showing them.
 - Limits per guest: requests, cooldown, searches, and 240 API calls a minute per guest
   cookie. Behind the tunnel every phone on the venue's Wi-Fi shares one public address, so
   the address (`Cf-Connecting-IP`, trusted only from a loopback peer; IPv6 per /64) gets

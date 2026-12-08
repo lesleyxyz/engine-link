@@ -679,12 +679,22 @@ async def _party_steps(
         dj_port,
     )
 
-    # The DJ link carries the DJ token: on the console only, never in the log.
+    # The DJ link carries the DJ token: never in the log. On a terminal it is shown;
+    # when stderr goes elsewhere (a log file, a service manager), into a file only this
+    # user can read.
     dj_link = f"http://127.0.0.1:{dj_port}/dj?t={dj_token}"
-    _console(
-        f"\nParty mode: the DJ page is {dj_link}\n"
-        "  (open it on this computer; the link signs you in, keep it to yourself)"
-    )
+    if _stderr_is_terminal():
+        _console(
+            f"\nParty mode: the DJ page is {dj_link}\n"
+            "  (open it on this computer; the link signs you in, keep it to yourself)"
+        )
+    else:
+        link_file = _data_dir(config) / "party" / "dj-link.txt"
+        try:
+            await asyncio.to_thread(_write_private, link_file, dj_link + "\n")
+            log.info("party: the DJ page's link is in %s", link_file)
+        except OSError as exc:
+            log.warning("party: could not write the DJ link file (%s)", type(exc).__name__)
     if party.open_browser:
         threading.Thread(
             target=_open_browser, args=(dj_link,), name="hub-party-browser", daemon=True
@@ -736,6 +746,8 @@ async def _party_steps(
         log=logging.getLogger("hub.party.tunnel"),
         # Like hub-edge: the hub's environment minus its own secret variables.
         env=edge_base_environment(),
+        # Ours, so a ~/.cloudflared/config.yml cannot change what is published.
+        config_file=_data_dir(config) / "party" / "cloudflared.yml",
     )
     stack.push_async_callback(_stop_step, "party tunnel", tunnel.stop)
     await tunnel.start()
@@ -790,6 +802,23 @@ def _console(text: str, *, plain: str | None = None) -> None:
         except (OSError, ValueError):
             pass  # no console (a closed or missing stream)
         return
+
+
+def _stderr_is_terminal() -> bool:
+    try:
+        return sys.stderr is not None and sys.stderr.isatty()
+    except (OSError, ValueError):
+        return False
+
+
+def _write_private(path: Path, text: str) -> None:
+    """``text`` into ``path``, readable by this user only (0600 where that applies)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    with contextlib.suppress(OSError):
+        os.chmod(path, 0o600)
 
 
 def _open_browser(url: str) -> None:

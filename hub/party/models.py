@@ -53,6 +53,7 @@ ErrorCode = Literal[
     "declined",  # the DJ passed on this one tonight
     "not_found",  # unknown request or guest
     "forbidden",  # not this guest's to change; DJ endpoints without the DJ token
+    "conflict",  # a DJ action that does not apply to the request's status
 ]
 
 STATUS_OF: dict[str, int] = {
@@ -71,6 +72,7 @@ STATUS_OF: dict[str, int] = {
     "declined": 409,
     "not_found": 404,
     "forbidden": 403,
+    "conflict": 409,
 }
 
 
@@ -100,7 +102,7 @@ class PartyError(Exception):
 class GuestTrack(BaseModel):
     """One search result on the guest page."""
 
-    ref: str  # the track's canonical ref ("beatport:123"); POST /api/requests names it
+    ref: str  # an opaque handle of the track (stable per hub run); POST /api/requests names it
     title: str  # with the mix: "Shine On (Extended Mix)"
     artist: str  # "Artist A, Artist B"
     bpm: float | None = None

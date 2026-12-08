@@ -23,7 +23,14 @@ import pytest
 
 from hub.config import HubConfig, PartyTunnelConfig
 from hub.party.models import TunnelStatus
-from hub.party.tunnel import NOT_FOUND, Tunnel, child_environment, find_cloudflared
+from hub.party.tunnel import (
+    CONFIG_TEXT,
+    NOT_FOUND,
+    Tunnel,
+    child_environment,
+    find_cloudflared,
+    tunnel_argv,
+)
 
 LOG = logging.getLogger("test.party.tunnel")
 ORIGIN = "http://127.0.0.1:8770"
@@ -186,7 +193,11 @@ async def test_quick_tunnel_goes_up_restarts_with_a_new_address_and_stops(
     assert fake.lookups == 2  # find_binary is asked before every start
 
     run = fake.run(1)
-    assert run["argv"] == ["tunnel", "--no-autoupdate", "--protocol", "http2", "--url", ORIGIN]
+    argv = run["argv"]
+    assert argv[:2] == ["tunnel", "--config"]  # never the user's ~/.cloudflared/config.yml
+    assert argv[3:] == ["--no-autoupdate", "--protocol", "http2", "--url", ORIGIN]
+    assert Path(argv[2]).name == "cloudflared.yml"
+    assert not Path(argv[2]).parent.exists()  # its temporary directory went with stop()
     assert run["env"].get("TUNNEL_TRANSPORT_PROTOCOL") == "http2"
     assert "TUNNEL_TOKEN" not in run["env"]
 
@@ -250,6 +261,7 @@ async def test_named_tunnel_gets_its_token_in_the_environment_only(
         on_change=seen.append,
         log=LOG,
         env=hub_env,
+        config_file=tmp_path / "data" / "party" / "cloudflared.yml",
     )
     with caplog.at_level(logging.DEBUG, logger=LOG.name):
         await tunnel.start()
@@ -260,7 +272,17 @@ async def test_named_tunnel_gets_its_token_in_the_environment_only(
             await tunnel.stop()
 
     run = fake.run(1)
-    assert run["argv"] == ["tunnel", "--no-autoupdate", "--protocol", "quic", "run"]
+    config_file = tmp_path / "data" / "party" / "cloudflared.yml"
+    assert run["argv"] == [
+        "tunnel",
+        "--config",
+        str(config_file),
+        "--no-autoupdate",
+        "--protocol",
+        "quic",
+        "run",
+    ]
+    assert config_file.read_text(encoding="utf-8") == CONFIG_TEXT
     assert run["env"] == {
         "TUNNEL_TOKEN": TOKEN,
         "TUNNEL_TRANSPORT_PROTOCOL": "quic",
@@ -348,7 +370,67 @@ async def test_missing_binary_is_an_error_until_it_appears(tmp_path: Path) -> No
 
 
 # --------------------------------------------------------------------------------------
-# Environment and lookup
+# Tied to the hub's lifetime (Windows)
+# --------------------------------------------------------------------------------------
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows Job Objects")
+async def test_cloudflared_dies_when_its_job_handle_closes(tmp_path: Path) -> None:
+    """The hub dying closes the job handle; closing it here stands in for that."""
+    fake = Fake(tmp_path, "quick")
+    tunnel = Tunnel(
+        config=fast(
+            restart_initial_s=30.0, restart_max_s=30.0
+        ),  # no second run while this test looks
+        origin_url=ORIGIN,
+        token=None,
+        find_binary=fake.find,
+        on_change=lambda status: None,
+        log=LOG,
+    )
+    await tunnel.start()
+    try:
+        await eventually(lambda: tunnel.status.state == "up")
+        await eventually(lambda: fake.beat(1) != "")
+        job = tunnel._job
+        assert job is not None
+        job.close()
+        await eventually(lambda: tunnel.status.state == "down")
+        await assert_stopped(fake, 1)
+    finally:
+        await tunnel.stop()
+
+
+# --------------------------------------------------------------------------------------
+# Environment, argv and lookup
+# --------------------------------------------------------------------------------------
+
+
+def test_tunnel_argv_passes_the_hubs_config_file_first(tmp_path: Path) -> None:
+    config_file = tmp_path / "cloudflared.yml"
+    prefix = ["cloudflared"]
+    assert tunnel_argv(prefix, fast(), ORIGIN, config_file=config_file) == [
+        "cloudflared",
+        "tunnel",
+        "--config",
+        str(config_file),
+        "--no-autoupdate",
+        "--protocol",
+        "http2",
+        "--url",
+        ORIGIN,
+    ]
+    named = fast(mode="named", hostname="requests.example.com", protocol="auto")
+    assert tunnel_argv(prefix, named, ORIGIN, config_file=config_file) == [
+        "cloudflared",
+        "tunnel",
+        "--config",
+        str(config_file),
+        "--no-autoupdate",
+        "run",
+    ]
+
+
 # --------------------------------------------------------------------------------------
 
 

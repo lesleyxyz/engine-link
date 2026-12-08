@@ -54,7 +54,12 @@ class FakeCore:
         return self.availability.get(track.ref, Availability(status="fetching"))
 
     async def party_availability(self, tracks: Sequence[Track]) -> dict[str, Availability]:
-        return {t.ref: self.availability.get(t.ref, Availability(status="unknown")) for t in tracks}
+        return {t.ref: self._status(t.ref) for t in tracks}
+
+    def _status(self, ref: str) -> Availability:
+        # What was acquired is fetching until told otherwise.
+        fallback = "fetching" if ref in self.acquired else "unknown"
+        return self.availability.get(ref, Availability(status=fallback))
 
     async def party_lookup(self, ref: str) -> Track | None:
         if self.fail_lookup:
@@ -158,6 +163,20 @@ async def joined(service: PartyService, name: str) -> str:
     return token
 
 
+def H(service: PartyService, ref: str) -> str:
+    """The guest pages' handle of ``ref``."""
+    return service._handle(ref)
+
+
+async def only_elsewhere(service: PartyService, registry: FakeRegistry, token: str) -> None:
+    """A search by ``token`` that returns Spotify's copy of SONG unmerged."""
+    beatport = registry.results.pop("beatport")
+    try:
+        await service.search(token, "shine")
+    finally:
+        registry.results["beatport"] = beatport
+
+
 async def test_the_service_implements_both_interfaces(make: Make) -> None:
     service = await make()
     api: PartyApi = service
@@ -173,7 +192,7 @@ async def test_join_checks_the_code_and_cleans_the_name(make: Make, db: Database
         with pytest.raises(PartyError) as err:
             await service.join("Anna", wrong)
         assert err.value.code == "bad_code"
-    for bad in ("", "   ", "‮​", "x" * 25, "my BADWORD name"):
+    for bad in ("", "   ", "‮​", "x" * 25, "my BADWORD name", "ㅤ", "⠀́"):
         with pytest.raises(PartyError) as err:
             await service.join(bad, code)
         assert err.value.code == "bad_name"
@@ -198,7 +217,7 @@ async def test_a_new_party_makes_guests_join_again(make: Make) -> None:
     old = (await service.dj_state()).session
     token = await joined(service, "Anna")
     await service.search(token, "shine")
-    await service.request(token, SONG.ref, None)
+    await service.request(token, H(service, SONG.ref), None)
 
     state = await service.dj_session("new", "Friday")
     assert state.session.title == "Friday" and state.session.code != old.code
@@ -239,23 +258,34 @@ async def test_search_labels_and_only_returned_tracks_can_be_requested(
     answer = await service.search(token, "  Mine  ")
     assert answer.query == "Mine" and answer.pending  # youtube ran out of budget
     by_ref = {t.ref: t for t in answer.tracks}
-    assert by_ref[local.ref].source == "DJ's library" and by_ref[local.ref].ready
-    assert by_ref[local.ref].art is None  # not https
-    assert by_ref[OTHER.ref].source == "Beatport" and by_ref[OTHER.ref].bpm == 126.0
+    mine = by_ref[H(service, local.ref)]
+    assert mine.source == "DJ's library" and mine.ready
+    assert mine.art is None  # not https
+    other = by_ref[H(service, OTHER.ref)]
+    assert other.source == "Beatport" and other.bpm == 126.0
     # Merged across providers: Spotify's copy of SONG is not a row of its own.
-    assert SONG_ELSEWHERE.ref not in by_ref and SONG.ref in by_ref
-    assert by_ref[SONG.ref].title == "Shine On (Extended Mix)"
+    assert H(service, SONG_ELSEWHERE.ref) not in by_ref and H(service, SONG.ref) in by_ref
+    assert by_ref[H(service, SONG.ref)].title == "Shine On (Extended Mix)"
+    # Opaque: a library ref (a file path) never reaches the guests.
+    assert all(":" not in t.ref for t in answer.tracks)
     assert {pid for pid, _q in registry.queries} == {"beatport", "spotify", "local", "youtube"}
 
-    # Not returned by a search and not in the catalog; the hub's own refs never.
-    for ref in ("beatport:999", "hub:requests", "nonsense", ""):
-        with pytest.raises(PartyError) as err:
-            await service.request(token, ref, None)
-        assert err.value.code == "unknown_track"
+    # Only what this guest's searches returned: not the catalog, not raw refs.
     core.catalog["youtube:v1"] = sample_track("youtube", "v1", title="From the catalog")
-    answer2 = await service.request(token, "youtube:v1", None)
-    assert answer2.request.ref == "youtube:v1"
-    assert core.acquired == ["youtube:v1"]
+    ben = await joined(service, "Ben")
+    for guest, ref in (
+        (token, H(service, "youtube:v1")),
+        (token, H(service, "hub:requests")),
+        (token, OTHER.ref),
+        (token, ""),
+        (ben, H(service, OTHER.ref)),  # Anna's search, not Ben's
+    ):
+        with pytest.raises(PartyError) as err:
+            await service.request(guest, ref, None)
+        assert err.value.code == "unknown_track"
+    answer2 = await service.request(token, H(service, OTHER.ref), None)
+    assert answer2.request.ref == H(service, OTHER.ref)
+    assert core.acquired == [OTHER.ref]
 
 
 async def test_searches_are_rate_limited_per_guest(make: Make, clock: FakeClock) -> None:
@@ -272,30 +302,33 @@ async def test_searches_are_rate_limited_per_guest(make: Make, clock: FakeClock)
     await service.search(anna, "shine")
 
 
-async def test_the_same_song_merges_by_ref_and_by_match_key(make: Make, core: FakeCore) -> None:
+async def test_the_same_song_merges_by_ref_and_by_match_key(
+    make: Make, core: FakeCore, registry: FakeRegistry
+) -> None:
     service = await make()
     anna, ben, cleo = [await joined(service, n) for n in ("Anna", "Ben", "Cleo")]
     await service.search(anna, "shine")
-    # Merged into SONG's row in search results: requestable through the catalog.
-    core.catalog[SONG_ELSEWHERE.ref] = SONG_ELSEWHERE
+    await service.search(ben, "shine")
+    await only_elsewhere(service, registry, cleo)
 
-    first = await service.request(anna, SONG.ref, "for Jan!")
+    first = await service.request(anna, H(service, SONG.ref), "for Jan!")
     assert not first.merged and first.request.mine and first.request.votes == 1
-    second = await service.request(ben, SONG.ref, None)
+    second = await service.request(ben, H(service, SONG.ref), None)
     assert second.merged and second.request.votes == 2 and second.request.id == first.request.id
     # Another provider's copy: no ISRC, same folded artist, title and mix.
-    third = await service.request(cleo, SONG_ELSEWHERE.ref, None)
+    third = await service.request(cleo, H(service, SONG_ELSEWHERE.ref), None)
     assert third.merged and third.request.id == first.request.id and third.request.votes == 3
     assert third.request.requested_by == ["Anna", "Ben", "Cleo"]
     # Asking again changes nothing.
-    again = await service.request(anna, SONG.ref, "different")
+    again = await service.request(anna, H(service, SONG.ref), "different")
     assert not again.merged and again.request.votes == 3 and again.request.message == "for Jan!"
     assert core.acquired == [SONG.ref]
     assert len(await service.player_list()) == 1 == await service.player_count()
 
     # Two guests asking for a new song at once: one request with two requesters.
     a, b = await asyncio.gather(
-        service.request(anna, OTHER.ref, None), service.request(ben, OTHER.ref, None)
+        service.request(anna, H(service, OTHER.ref), None),
+        service.request(ben, H(service, OTHER.ref), None),
     )
     assert a.request.id == b.request.id and {a.merged, b.merged} == {True, False}
     assert (await service.dj_state()).stats.requests == 2
@@ -305,41 +338,43 @@ async def test_open_requests_and_cooldown_limit_a_guest(make: Make, clock: FakeC
     service = await make(max_open_per_guest=2, cooldown_s=30)
     anna, ben = await joined(service, "Anna"), await joined(service, "Ben")
     await service.search(anna, "song")
-    first = await service.request(anna, SONG.ref, None)
+    await service.search(ben, "song")
+    first = await service.request(anna, H(service, SONG.ref), None)
     assert first.state.me is not None and first.state.me.cooldown_left_s == 30
     with pytest.raises(PartyError) as err:
-        await service.request(anna, OTHER.ref, None)
+        await service.request(anna, H(service, OTHER.ref), None)
     assert err.value.code == "cooldown" and err.value.retry_after_s == 30
     clock.advance(31)
-    await service.request(anna, OTHER.ref, None)
+    await service.request(anna, H(service, OTHER.ref), None)
     clock.advance(31)
     with pytest.raises(PartyError) as err:
-        await service.request(anna, THIRD.ref, None)
+        await service.request(anna, H(service, THIRD.ref), None)
     assert err.value.code == "limit_open"
     # Joining someone else's request counts too; repeating one's own never does.
-    await service.request(ben, THIRD.ref, None)
+    await service.request(ben, H(service, THIRD.ref), None)
     with pytest.raises(PartyError) as err:
-        await service.request(anna, THIRD.ref, None)
+        await service.request(anna, H(service, THIRD.ref), None)
     assert err.value.code == "limit_open"
-    assert not (await service.request(anna, SONG.ref, None)).merged
+    assert not (await service.request(anna, H(service, SONG.ref), None)).merged
 
     await service.dj_request(first.request.id, "played")
-    await service.request(anna, THIRD.ref, None)
+    await service.request(anna, H(service, THIRD.ref), None)
     with pytest.raises(PartyError) as err:
-        await service.request(anna, SONG.ref, None)
+        await service.request(anna, H(service, SONG.ref), None)
     assert err.value.code == "already_played"
 
     await service.dj_session("pause")
     with pytest.raises(PartyError) as err:
-        await service.request(ben, FOURTH.ref, None)
+        await service.request(ben, H(service, FOURTH.ref), None)
     assert err.value.code == "paused"
 
 
-async def test_votes_and_withdrawing(make: Make, core: FakeCore) -> None:
+async def test_votes_and_withdrawing(make: Make, core: FakeCore, registry: FakeRegistry) -> None:
     service = await make()
     anna, ben = await joined(service, "Anna"), await joined(service, "Ben")
     await service.search(anna, "song")
-    request = (await service.request(anna, SONG.ref, None)).request
+    await service.search(ben, "song")
+    request = (await service.request(anna, H(service, SONG.ref), None)).request
 
     voted = await service.vote(ben, request.id, True)
     assert voted.votes == 2 and voted.voted and not voted.mine
@@ -359,7 +394,7 @@ async def test_votes_and_withdrawing(make: Make, core: FakeCore) -> None:
         await service.vote(ben, request.id, True)
     assert err.value.code == "not_found"
     # Asked for again: queued anew, acquired again.
-    again = await service.request(ben, SONG.ref, None)
+    again = await service.request(ben, H(service, SONG.ref), None)
     assert again.request.id == request.id and again.request.status == "queued"
     assert core.acquired == [SONG.ref, SONG.ref]
 
@@ -371,10 +406,42 @@ async def test_votes_and_withdrawing(make: Make, core: FakeCore) -> None:
         await service.vote(anna, request.id, True)
     assert err.value.code == "declined"
     # The same song from another provider is declined too.
-    core.catalog[SONG_ELSEWHERE.ref] = SONG_ELSEWHERE
+    await only_elsewhere(service, registry, anna)
     with pytest.raises(PartyError) as err:
-        await service.request(anna, SONG_ELSEWHERE.ref, None)
+        await service.request(anna, H(service, SONG_ELSEWHERE.ref), None)
     assert err.value.code == "declined"
+
+
+async def test_last_unvote_withdraws_and_dj_actions_follow_the_status(make: Make) -> None:
+    service = await make()
+    anna, ben = await joined(service, "Anna"), await joined(service, "Ben")
+    await service.search(anna, "song")
+    request = (await service.request(anna, H(service, SONG.ref), "hi")).request
+    await service.vote(ben, request.id, True)
+    await service.withdraw(anna, request.id)  # Ben's vote keeps it
+    assert [r.id for r in (await service.queue(ben)).queue] == [request.id]
+    await service.vote(ben, request.id, False)  # nobody left: withdrawn
+    assert (await service.queue(ben)).queue == [] and await service.player_count() == 0
+
+    await service.search(ben, "song")
+    other = (await service.request(ben, H(service, OTHER.ref), "from Ben")).request
+    for action in ("unplay", "restore"):
+        with pytest.raises(PartyError) as err:
+            await service.dj_request(other.id, action)  # type: ignore[arg-type]
+        assert err.value.code == "conflict"
+    await service.dj_request(other.id, "pin")
+    await service.dj_request(other.id, "played")
+    with pytest.raises(PartyError) as err:
+        await service.dj_request(other.id, "pin")
+    assert err.value.code == "conflict"
+    unplayed = await service.dj_request(other.id, "unplay")
+    assert unplayed.status == "queued" and not unplayed.pinned
+
+    # A blocked guest's name and message leave the guests' and the players' views.
+    guest_id = (await service.dj_state()).queue[0].supporters[0].guest_id
+    await service.dj_guest(guest_id, "block")
+    assert (await service.queue(anna)).queue[0].requested_by == []
+    assert [r.comment for r in await service.player_list()] == ["fetching"]
 
 
 async def test_queue_order_and_the_players_comments(
@@ -382,16 +449,17 @@ async def test_queue_order_and_the_players_comments(
 ) -> None:
     service = await make(show_messages=False)
     anna, tom, zoe, ben = [await joined(service, n) for n in ("Anna", "Tom", "Zoe", "Ben 🎧")]
-    await service.search(anna, "song")
+    for guest in (anna, tom, zoe, ben):
+        await service.search(guest, "song")
     core.availability[SONG.ref] = Availability(status="failed", note="no source")
     core.availability[OTHER.ref] = Availability(status="ready")
-    first = (await service.request(ben, OTHER.ref, None)).request
+    first = (await service.request(ben, H(service, OTHER.ref), None)).request
     clock.advance(1)
-    voted = (await service.request(anna, SONG.ref, "for Jan! 🎉")).request
-    await service.request(tom, SONG.ref, None)
-    await service.request(zoe, SONG.ref, None)
+    voted = (await service.request(anna, H(service, SONG.ref), "for Jan! 🎉")).request
+    await service.request(tom, H(service, SONG.ref), None)
+    await service.request(zoe, H(service, SONG.ref), None)
     clock.advance(1)
-    pinned = (await service.request(ben, THIRD.ref, None)).request
+    pinned = (await service.request(ben, H(service, THIRD.ref), None)).request
     await service.dj_request(pinned.id, "pin")
 
     queue = await service.queue(tom)
@@ -418,8 +486,8 @@ async def test_a_load_marks_the_matching_request_played(
     service = await make()
     anna = await joined(service, "Anna")
     await service.search(anna, "shine")
-    request = (await service.request(anna, SONG.ref, None)).request
-    await service.request(anna, OTHER.ref, None)
+    request = (await service.request(anna, H(service, SONG.ref), None)).request
+    await service.request(anna, H(service, OTHER.ref), None)
     # The DJ loads the same song from the library: matched by artist, title and mix.
     owned = sample_track(
         "local", "x", title="Shine On", mix="Extended Mix", artists=["Artist"], bpm=124.0
@@ -431,7 +499,7 @@ async def test_a_load_marks_the_matching_request_played(
     assert core.changed > changed
 
     queue = await service.queue(anna)
-    assert [r.ref for r in queue.queue] == [OTHER.ref]
+    assert [r.ref for r in queue.queue] == [H(service, OTHER.ref)]
     assert queue.now is not None and queue.now.id == request.id
     assert queue.played[0].played_at == clock.time()
 
@@ -468,7 +536,7 @@ async def test_the_csv_export_defuses_formulas(make: Make, registry: FakeRegistr
     service = await make()
     guest = await joined(service, "=HYPERLINK(1)")
     await service.search(guest, "cmd")
-    await service.request(guest, evil.ref, "@SUM(A1)")
+    await service.request(guest, H(service, evil.ref), "@SUM(A1)")
 
     rows = list(csv.reader(io.StringIO(await service.dj_export_csv())))
     assert rows[0][:4] == ["time", "status", "artist", "title"]

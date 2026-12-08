@@ -240,9 +240,10 @@ async def test_party_changes_refresh_the_requests_list(
     assert not batch.hierarchy_changed  # a count is no hierarchy change
     assert (await party_tree_head(world))[0] == ("Requests", 3)
 
-    # Acquisition results change what a request's row says: the list is refreshed.
+    # Acquisition results change what a request's row says: the list is refreshed (for
+    # the party's tracks only).
     track = sample_track("youtube", "abc")
-    outcome = PrepareOutcome(track.ref, "retrying", "ytdlp", "HTTP 503", 1, None)
+    outcome = PrepareOutcome(refs[0], "retrying", "ytdlp", "HTTP 503", 1, None)
     await world.core.on_prepare_outcome(track, outcome)
     await next_matching(feed, lambda b: requests_id in b.playlist_ids)
     # The party's own wording, and the provider's display name for it.
@@ -381,12 +382,14 @@ class PartyFakes:
                 on_change: Callable[[TunnelStatus], None],
                 log: logging.Logger,
                 env: Mapping[str, str] | None = None,
+                config_file: Any = None,
             ) -> None:
                 self.origin_url = origin_url
                 self.token = token
                 self.find_binary = find_binary
                 self.on_change = on_change
                 self.env = env
+                self.config_file = config_file
                 fakes.tunnel = self
 
             async def start(self) -> None:
@@ -431,6 +434,8 @@ async def start_party(
 ) -> tuple[main._Party | None, contextlib.AsyncExitStack, BackgroundTasks]:
     secrets = SecretsStore(tmp_path, use_keyring=False)
     await secrets.set("party.tunnel_token", "tunnel-token-0123456789")
+    server = config.server.model_copy(update={"data_dir": str(tmp_path)})
+    config = config.model_copy(update={"server": server})
     background = BackgroundTasks(LOG)
     stack = contextlib.AsyncExitStack()
     stack.push_async_callback(background.close)
@@ -482,7 +487,12 @@ async def test_start_party(
         assert service.status.state == "up"
         await background.wait_idle(timeout=5.0)
         err = capsys.readouterr().err
-        assert f"http://127.0.0.1:18771/dj?t={PartyFakes.DJ_TOKEN}" in err
+        # stderr is no terminal here: the DJ link goes into a file, not onto stderr.
+        dj_link = f"http://127.0.0.1:18771/dj?t={PartyFakes.DJ_TOKEN}"
+        assert dj_link not in err
+        link_file = tmp_path / "party" / "dj-link.txt"
+        assert link_file.read_text("utf-8") == f"{dj_link}\n"
+        assert tunnel.config_file == tmp_path / "party" / "cloudflared.yml"
         link = "https://requests.example.com/?k=CODE"
         assert err.count(f"<QR {link}>") == 1  # announced once per new address
         assert link in caplog.text

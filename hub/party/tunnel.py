@@ -7,11 +7,13 @@ for its address over HTTPS) and forwards the guests' requests to the guest serve
 ``origin_url`` (``http://127.0.0.1:<guest_port>``, never the DJ server). Nothing listens on
 the venue's network.
 
-- ``quick``: ``cloudflared tunnel --no-autoupdate [--protocol P] --url <origin>``. No
+- ``quick``: ``cloudflared tunnel --config <file> --no-autoupdate [--protocol P] --url
+  <origin>``. No
   account; Cloudflare hands out a new ``https://<words>.trycloudflare.com`` address at every
   start, which is read from cloudflared's output (the first such address on a line that is
   not an error; ``api.trycloudflare.com``, which it posts to, is not one).
-- ``named``: ``cloudflared tunnel --no-autoupdate [--protocol P] run``, the tunnel of the
+- ``named``: ``cloudflared tunnel --config <file> --no-autoupdate [--protocol P] run``, the
+  tunnel of the
   user's Cloudflare account; its token goes to the child in ``TUNNEL_TOKEN`` (never in
   argv, never logged; it is registered with ``hub.logs`` so even cloudflared echoing it
   is masked). The address is fixed, ``https://<[party.tunnel] hostname>``. Without a token
@@ -26,9 +28,21 @@ also set as ``TUNNEL_TRANSPORT_PROTOCOL``, the flag's own variable: should ``tun
 read a ``--protocol`` of its own rather than the ``tunnel`` command's, the environment
 still reaches it.
 
+For the same reason cloudflared always gets ``--config`` with a file the hub writes before
+every start (``CONFIG_TEXT``: no ingress rules, nothing else that matters). Without it,
+cloudflared reads the user's own ``~/.cloudflared/config.yml``, whose ingress rules win over
+``--url`` and whose ``loglevel``, ``logfile`` or ``metrics`` would apply to the party's tunnel.
+The file is ``config_file`` (the hub passes ``<data dir>/party/cloudflared.yml``) or, without
+one, a file in a temporary directory of the tunnel's own, removed by ``stop()``.
+
 Supervision, like ``hub/edge_process.py``'s: the process is spawned in its own process
 group (Windows, also without a console window) or session (POSIX), so a Ctrl-C in the hub's
-terminal reaches the hub only, which stops it in order. Its stdout and stderr lines are
+terminal reaches the hub only, which stops it in order. On Windows it is also put in a Job
+Object that kills it when its last handle closes: the tunnel holds that handle while
+cloudflared runs, so when the hub dies without stopping it (the console window closed, a
+second Ctrl-C, a crash, Task Manager) cloudflared dies too instead of publishing the guest
+port for nobody. (If the job cannot be made, which is logged at debug, the tunnel runs
+anyway.) Its stdout and stderr lines are
 logged at debug, errors at warning. The status (``TunnelStatus``) moves through
 ``starting`` -> ``up`` (the first "Registered tunnel connection" line) -> ``down`` (it
 exited), with ``error`` when cloudflared cannot be found or started, or registers no
@@ -48,11 +62,14 @@ import contextlib
 import logging
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, ClassVar
 
 from hub.config import HubConfig, PartyTunnelConfig
@@ -64,6 +81,13 @@ from hub.tools.manager import find_on_path
 NOT_FOUND = "cloudflared not found (it is downloaded at startup; or set [party.tunnel] binary)"
 LINE_LIMIT = 64 * 1024  # longest output line read in one piece
 REGISTERED = "Registered tunnel connection"
+# The whole of the hub's cloudflared config file: no ingress (``--url`` is what is
+# published), and the option the argv sets anyway, so the file is valid YAML with a key.
+CONFIG_TEXT = (
+    "# Written by engine-link's hub before every party tunnel start; edits are lost.\n"
+    "# It keeps ~/.cloudflared/config.yml (its ingress, loglevel, metrics) out of the tunnel.\n"
+    "no-autoupdate: true\n"
+)
 
 _MAX_ERROR_CHARS = 300
 # Never handed to cloudflared: the hub's own settings (bridge, edge, secrets backend),
@@ -94,11 +118,142 @@ def spawn_options() -> dict[str, Any]:
     return {"start_new_session": True}
 
 
-def tunnel_argv(prefix: Sequence[str], config: PartyTunnelConfig, origin_url: str) -> list[str]:
+# Windows Job Objects (winnt.h).
+_JOB_OBJECT_EXTENDED_LIMIT_INFORMATION = 9  # JOBOBJECTINFOCLASS
+_JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE = 0x2000
+_PROCESS_TERMINATE = 0x0001
+_PROCESS_SET_QUOTA = 0x0100
+
+
+class _KillOnCloseJob:
+    """A Windows Job Object holding one process, which Windows kills when the job's last
+    handle closes: ``close()``, or the hub's process ending however it ends."""
+
+    def __init__(self, handle: int) -> None:
+        self._handle: int | None = handle
+
+    @classmethod
+    def assign(cls, pid: int, log: logging.Logger) -> _KillOnCloseJob | None:
+        """Put process ``pid`` in a new kill-on-close job. None on other systems or when
+        that fails (logged at debug: the tunnel runs without it)."""
+        if sys.platform != "win32":
+            return None
+        import ctypes
+        from ctypes import wintypes
+
+        class BasicLimits(ctypes.Structure):
+            _fields_ = [
+                ("PerProcessUserTimeLimit", ctypes.c_int64),
+                ("PerJobUserTimeLimit", ctypes.c_int64),
+                ("LimitFlags", wintypes.DWORD),
+                ("MinimumWorkingSetSize", ctypes.c_size_t),
+                ("MaximumWorkingSetSize", ctypes.c_size_t),
+                ("ActiveProcessLimit", wintypes.DWORD),
+                ("Affinity", ctypes.c_size_t),
+                ("PriorityClass", wintypes.DWORD),
+                ("SchedulingClass", wintypes.DWORD),
+            ]
+
+        class IoCounters(ctypes.Structure):
+            _fields_ = [
+                (name, ctypes.c_uint64)
+                for name in (
+                    "ReadOperationCount",
+                    "WriteOperationCount",
+                    "OtherOperationCount",
+                    "ReadTransferCount",
+                    "WriteTransferCount",
+                    "OtherTransferCount",
+                )
+            ]
+
+        class ExtendedLimits(ctypes.Structure):
+            _fields_ = [
+                ("BasicLimitInformation", BasicLimits),
+                ("IoInfo", IoCounters),
+                ("ProcessMemoryLimit", ctypes.c_size_t),
+                ("JobMemoryLimit", ctypes.c_size_t),
+                ("PeakProcessMemoryUsed", ctypes.c_size_t),
+                ("PeakJobMemoryUsed", ctypes.c_size_t),
+            ]
+
+        try:
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            kernel32.CreateJobObjectW.argtypes = (wintypes.LPVOID, wintypes.LPCWSTR)
+            kernel32.CreateJobObjectW.restype = wintypes.HANDLE
+            kernel32.SetInformationJobObject.argtypes = (
+                wintypes.HANDLE,
+                ctypes.c_int,
+                wintypes.LPVOID,
+                wintypes.DWORD,
+            )
+            kernel32.SetInformationJobObject.restype = wintypes.BOOL
+            kernel32.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+            kernel32.OpenProcess.restype = wintypes.HANDLE
+            kernel32.AssignProcessToJobObject.argtypes = (wintypes.HANDLE, wintypes.HANDLE)
+            kernel32.AssignProcessToJobObject.restype = wintypes.BOOL
+            kernel32.CloseHandle.argtypes = (wintypes.HANDLE,)
+            kernel32.CloseHandle.restype = wintypes.BOOL
+
+            job = kernel32.CreateJobObjectW(None, None)
+            if not job:
+                raise ctypes.WinError(ctypes.get_last_error())
+            try:
+                limits = ExtendedLimits()
+                limits.BasicLimitInformation.LimitFlags = _JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+                if not kernel32.SetInformationJobObject(
+                    job,
+                    _JOB_OBJECT_EXTENDED_LIMIT_INFORMATION,
+                    ctypes.byref(limits),
+                    ctypes.sizeof(limits),
+                ):
+                    raise ctypes.WinError(ctypes.get_last_error())
+                # The pid is not reused meanwhile: asyncio holds the process's handle.
+                process = kernel32.OpenProcess(_PROCESS_SET_QUOTA | _PROCESS_TERMINATE, False, pid)
+                if not process:
+                    raise ctypes.WinError(ctypes.get_last_error())
+                try:
+                    if not kernel32.AssignProcessToJobObject(job, process):
+                        raise ctypes.WinError(ctypes.get_last_error())
+                finally:
+                    kernel32.CloseHandle(process)
+            except BaseException:
+                kernel32.CloseHandle(job)
+                raise
+        except Exception as exc:
+            log.debug("party tunnel: no kill-on-close job for cloudflared (pid %d): %s", pid, exc)
+            return None
+        return cls(int(job))
+
+    def close(self) -> None:
+        """Close the job: Windows kills the process if it still runs. Idempotent."""
+        handle, self._handle = self._handle, None
+        if handle is None or sys.platform != "win32":
+            return
+        import ctypes
+        from ctypes import wintypes
+
+        close_handle = ctypes.WinDLL("kernel32").CloseHandle
+        close_handle.argtypes = (wintypes.HANDLE,)
+        close_handle.restype = wintypes.BOOL
+        close_handle(handle)
+
+
+def tunnel_argv(
+    prefix: Sequence[str],
+    config: PartyTunnelConfig,
+    origin_url: str,
+    *,
+    config_file: str | os.PathLike[str] | None = None,
+) -> list[str]:
     """cloudflared's argv: ``prefix`` (the binary, or an interpreter and a script in tests)
     then the ``tunnel`` command. Its options go between ``tunnel`` and ``run``: they belong
-    to the ``tunnel`` command (as in the dashboard's ``tunnel --no-autoupdate run``)."""
-    argv = [*prefix, "tunnel", "--no-autoupdate"]
+    to the ``tunnel`` command (as in the dashboard's ``tunnel --no-autoupdate run``).
+    ``config_file`` (the hub's own, see the module docstring) comes first, as ``--config``."""
+    argv = [*prefix, "tunnel"]
+    if config_file is not None:
+        argv += ["--config", os.fspath(config_file)]
+    argv.append("--no-autoupdate")
     if config.protocol != "auto":
         argv += ["--protocol", config.protocol]
     if config.mode == "named":
@@ -186,7 +341,9 @@ class Tunnel:
 
     ``find_binary`` gives the argv prefix that runs cloudflared (``find_cloudflared``), or
     None; it is asked again before every start, so a binary downloaded meanwhile is used.
-    ``env`` is the environment cloudflared's is made from (None: the hub's own)."""
+    ``env`` is the environment cloudflared's is made from (None: the hub's own).
+    ``config_file`` is where the hub's cloudflared config is written before every start
+    (None: in a temporary directory of the tunnel's own, removed by ``stop()``)."""
 
     # Tunables; class attributes so tests can shorten them.
     healthy_after_s: ClassVar[float] = 60.0  # up this long: the backoff starts over
@@ -203,6 +360,7 @@ class Tunnel:
         on_change: Callable[[TunnelStatus], None],
         log: logging.Logger,
         env: Mapping[str, str] | None = None,
+        config_file: Path | None = None,
     ) -> None:
         self._config = config
         self._origin_url = origin_url
@@ -211,6 +369,9 @@ class Tunnel:
         self._on_change = on_change
         self._log = log
         self._env = dict(env) if env is not None else None
+        self._config_file = config_file
+        self._temp_dir: Path | None = None  # holds the config file when config_file is None
+        self._job: _KillOnCloseJob | None = None  # Windows: kills cloudflared with the hub
         self._status = TunnelStatus(mode=config.mode, state="off")
         self._task: asyncio.Task[None] | None = None
         self._proc: asyncio.subprocess.Process | None = None
@@ -303,8 +464,29 @@ class Tunnel:
         proc, self._proc = self._proc, None
         if proc is not None and proc.returncode is None:
             await self._terminate(proc)
+        self._release_job()
         await self._drain()
+        temp_dir, self._temp_dir = self._temp_dir, None
+        if temp_dir is not None:
+            shutil.rmtree(temp_dir, ignore_errors=True)
         self._update(state="off", url=None, error=None, pid=None)
+
+    def _release_job(self) -> None:
+        """Close the job of the latest cloudflared (killing it, should it still run)."""
+        job, self._job = self._job, None
+        if job is not None:
+            job.close()
+
+    def _write_config(self) -> Path:
+        """Write the hub's cloudflared config file (``CONFIG_TEXT``) and return its path."""
+        path = self._config_file
+        if path is None:
+            if self._temp_dir is None or not self._temp_dir.is_dir():
+                self._temp_dir = Path(tempfile.mkdtemp(prefix="hub-cloudflared-"))
+            path = self._temp_dir / "cloudflared.yml"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(CONFIG_TEXT, encoding="utf-8")
+        return path
 
     async def _terminate(self, proc: asyncio.subprocess.Process) -> None:
         # On Windows terminate() is TerminateProcess; cloudflared has no console there for
@@ -363,6 +545,7 @@ class Tunnel:
                 # Cancelled other than by stop() (the loop is closing): never leave it behind.
                 with contextlib.suppress(ProcessLookupError, OSError):
                     proc.kill()
+                self._release_job()
 
     def _locate(self) -> list[str] | None:
         try:
@@ -379,7 +562,13 @@ class Tunnel:
         if prefix is None:
             self._update(state="error", url=self._fixed_url(), error=NOT_FOUND, pid=None)
             return _Outcome(False, NOT_FOUND)
-        argv = tunnel_argv(prefix, cfg, self._origin_url)
+        try:
+            config_file = self._write_config()
+        except OSError as exc:  # never run without it: the user's config.yml would apply
+            message = _clip(f"the cloudflared config file could not be written: {exc}")
+            self._update(state="error", url=self._fixed_url(), error=message, pid=None)
+            return _Outcome(False, message)
+        argv = tunnel_argv(prefix, cfg, self._origin_url, config_file=config_file)
         base = os.environ if self._env is None else self._env
         env = child_environment(base, token=self._token, protocol=cfg.protocol)
         self._update(state="starting", url=self._fixed_url(), pid=None)
@@ -399,6 +588,7 @@ class Tunnel:
             self._update(state="error", error=message, pid=None)
             return _Outcome(False, message)
         self._proc = proc
+        self._job = _KillOnCloseJob.assign(proc.pid, self._log)
         run = _Run(pid=proc.pid, started=loop.time())
         # argv holds no secret: the token travels in the environment.
         self._log.info("party tunnel: cloudflared started (pid %d): %s", proc.pid, " ".join(argv))
@@ -428,11 +618,13 @@ class Tunnel:
             with contextlib.suppress(ProcessLookupError, OSError):
                 proc.kill()
             await asyncio.wait({exited}, timeout=self.kill_wait_s)
+            self._release_job()
             await self._drain()
             self._proc = None
             self._update(url=self._fixed_url(), pid=None)
             return _Outcome(False, f"cloudflared (pid {proc.pid}) was killed: {problem}")
         await exited
+        self._release_job()
         await self._drain()
         self._proc = None
         ran = loop.time() - run.started

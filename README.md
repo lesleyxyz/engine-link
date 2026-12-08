@@ -428,8 +428,10 @@ uv run hub run --party        # or [party] enabled = true
 ```
 
 The hub prints the DJ link (`http://127.0.0.1:8771/dj?t=...`, which signs you in: keep it
-to yourself) and, once the tunnel is up, the guest link with its QR code. The poster at
-`http://127.0.0.1:8771/dj/poster` shows the QR code for printing or a screen.
+to yourself; without a terminal it goes to `<data_dir>/party/dj-link.txt`) and, once the
+tunnel is up, the guest link with its QR code. The poster at
+`http://127.0.0.1:8771/dj/poster` shows the QR code for printing or a screen on the hub's
+computer.
 
 The guest page reaches the phones through a [cloudflared](https://github.com/cloudflare/cloudflared)
 tunnel: cloudflared on this computer connects out to Cloudflare (port 7844), so nothing

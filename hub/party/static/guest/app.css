@@ -398,6 +398,15 @@ button {
   color: var(--faint);
 }
 
+/* Blocked: the name can no longer be changed. */
+.me:disabled {
+  cursor: default;
+}
+
+.me:disabled .me-edit {
+  display: none;
+}
+
 .tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

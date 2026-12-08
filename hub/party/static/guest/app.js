@@ -31,6 +31,9 @@
   const WITHDRAW_CONFIRM_MS = 4000;
   const CELEBRATE_MS = 60000;
   const LIBRARY_SOURCE = "DJ's library";
+  // The hub lists at most this many queued requests (GUEST_QUEUE_SHOWN in service.py): a
+  // full list may leave some out, so a request missing from it is not known to be gone.
+  const QUEUE_SHOWN_MAX = 300;
 
   const KEY_CODE = "party.code";
   const KEY_NAME = "party.name";
@@ -213,7 +216,6 @@
     busy: new Set(), // writes in flight: "vote:<id>", "req:<ref>", "withdraw:<id>"
     cooldownUntil: 0, // Date.now() ms when the guest may request again
     confirmWithdraw: null, // request id waiting for its second tap
-    prevMine: null, // Map id -> status in the previous queue answer
     celebrated: new Set(), // request ids "Your song is up!" was shown for
     celebratedSession: null,
     writes: 0, // bumped around every write: a queue answer fetched meanwhile may be stale
@@ -441,7 +443,7 @@
     button.setAttribute("aria-label", "+1 for " + title + ", " + plural(count, "vote", "votes"));
     button.appendChild(el("span", "vote-label", "+1"));
     button.appendChild(el("span", "vote-count", String(count)));
-    button.disabled = S.busy.has("vote:" + id);
+    button.disabled = S.busy.has("vote:" + id) || isBlocked();
     button.addEventListener("click", () => vote(id, !on));
     return button;
   }
@@ -492,7 +494,6 @@
     S.queueSig = "";
     S.mine.clear();
     S.voted.clear();
-    S.prevMine = null;
     showJoin();
   }
 
@@ -569,6 +570,7 @@
   }
 
   function openRename() {
+    if (isBlocked()) return;
     const me = S.state && S.state.me;
     els.nameInput.value = me ? me.name : load(KEY_NAME) || "";
     hideError(els.nameError);
@@ -621,10 +623,16 @@
     const left = isNum(st.me.cooldown_left_s) ? st.me.cooldown_left_s : 0;
     S.cooldownUntil = left > 0 ? Date.now() + left * 1000 : 0;
     els.meName.textContent = clean(st.me.name);
-    els.meButton.setAttribute("aria-label", "Your name: " + clean(st.me.name) + ". Change it");
+    els.meButton.disabled = !!st.me.blocked;
+    els.meButton.setAttribute(
+      "aria-label",
+      "Your name: " + clean(st.me.name) + (st.me.blocked ? "" : ". Change it"),
+    );
+    if (st.me.blocked) closeSheet(els.nameSheet);
     renderBanners();
     renderLimits();
     refreshResultActions(false);
+    renderQueue(false); // its +1 and Withdraw buttons follow a block or unblock
   }
 
   // The DJ started a new party: requests, votes and celebrations of the old one are gone.
@@ -633,10 +641,16 @@
     S.queueSig = "";
     S.mine.clear();
     S.voted.clear();
-    S.prevMine = null;
     S.results = [];
     renderResults();
     if (S.query) search(S.query, false);
+  }
+
+  // The DJ blocked this guest: no requests, votes, withdrawals or renames (the hub refuses
+  // them all), so their controls show disabled instead of failing on a tap.
+  function isBlocked() {
+    const st = S.state;
+    return !!(st && st.me && st.me.blocked);
   }
 
   function requestsOpen() {
@@ -721,25 +735,20 @@
     save(KEY_CELEBRATED, JSON.stringify({ session: S.celebratedSession, ids }));
   }
 
-  // One of mine turned played since the last poll, or is the one loaded now.
+  // Celebrates only what the hub still counts as playing now (ans.now, its 20-minute
+  // window): after a while in the background, or offline, a song played long ago must not
+  // fire. Mine played otherwise are recorded silently, so they never fire later. No clock
+  // compare: the phone's clock can differ from the hub's.
   function checkCelebrate(ans) {
-    const previous = S.prevMine;
-    const next = new Map();
-    let hit = null;
+    const now = ans.now && ans.now.mine && Number.isInteger(ans.now.id) ? ans.now : null;
+    let quiet = false;
     for (const r of ans.mine) {
-      next.set(r.id, r.status);
-      if (
-        previous &&
-        r.status === "played" &&
-        previous.get(r.id) === "queued" &&
-        !S.celebrated.has(r.id)
-      ) {
-        hit = r;
-      }
+      if (r.status !== "played" || S.celebrated.has(r.id) || (now && r.id === now.id)) continue;
+      S.celebrated.add(r.id);
+      quiet = true;
     }
-    if (ans.now && ans.now.mine && !S.celebrated.has(ans.now.id)) hit = ans.now;
-    S.prevMine = next;
-    if (hit) celebrate(hit);
+    if (now && !S.celebrated.has(now.id)) celebrate(now);
+    else if (quiet) saveCelebrated();
   }
 
   function celebrate(r) {
@@ -847,6 +856,7 @@
   function refreshResultActions(force) {
     const sig = [
       requestsOpen(),
+      isBlocked(),
       Array.from(S.voted.entries()).join(";"),
       Array.from(S.mine).join(";"),
       Array.from(S.busy).join(";"),
@@ -872,6 +882,13 @@
     button.disabled = !requestsOpen() || S.busy.has("req:" + t.ref);
     button.addEventListener("click", () => startRequest(t));
     return button;
+  }
+
+  // A result whose request is gone: it shows Request again.
+  function forgetRequest(t) {
+    t.request_id = null;
+    t.request_status = null;
+    t.votes = 0;
   }
 
   // Updates the results that show request r (or the track ref just requested).
@@ -975,7 +992,12 @@
       patchResults(r, null);
       patchQueue(r);
     } catch (err) {
-      if (!isAbort(err)) report(err);
+      if (isAbort(err)) return;
+      if (err.code === "not_found") {
+        // Withdrawn or removed meanwhile: the song can be requested again.
+        for (const card of resultCards) if (card.track.request_id === id) forgetRequest(card.track);
+      }
+      report(err);
     } finally {
       S.busy.delete(key);
       S.writes++;
@@ -1028,10 +1050,7 @@
         const t = card.track;
         if (t.request_id !== id) continue;
         t.votes = Math.max(0, (isNum(t.votes) ? t.votes : 1) - 1);
-        if (t.votes === 0) {
-          t.request_id = null;
-          t.request_status = null;
-        }
+        if (t.votes === 0) forgetRequest(t);
       }
       toast("Request withdrawn");
     } catch (err) {
@@ -1102,19 +1121,34 @@
     if (!S.joined) return;
     S.voted.clear();
     S.mine.clear();
-    const known = new Map();
+    const known = new Map(); // request id -> request
+    const byRef = new Map(); // track ref (an opaque handle) -> request; queued ones first
     for (const r of ans.queue.concat(ans.mine, ans.played, ans.now ? [ans.now] : [])) {
       if (r.voted) S.voted.set(r.id, true);
       if (r.mine) S.mine.add(r.id);
       if (!known.has(r.id)) known.set(r.id, r);
+      if (isText(r.ref) && !byRef.has(r.ref)) byRef.set(r.ref, r);
     }
     S.queue = ans;
-    // The results show the same requests: keep their votes and status in step.
+    const queueComplete = ans.queue.length < QUEUE_SHOWN_MAX;
+    // The results show the same requests: keep their votes and status in step. A result
+    // searched before someone requested it picks the request up by its ref (a +1, not a
+    // Request that costs a slot); one whose queued request is gone can be requested again.
     let changed = false;
     for (const card of resultCards) {
-      const r = known.get(card.track.request_id);
-      if (r && (r.votes !== card.track.votes || r.status !== card.track.request_status)) {
-        changed = patchResults(r, null) || changed;
+      const t = card.track;
+      const id = Number.isInteger(t.request_id) ? t.request_id : null;
+      const r = (id !== null && known.get(id)) || byRef.get(t.ref) || null;
+      if (r) {
+        if (r.id !== id || r.votes !== t.votes || r.status !== t.request_status) {
+          t.request_id = r.id;
+          t.request_status = r.status;
+          t.votes = r.votes;
+          changed = true;
+        }
+      } else if (id !== null && t.request_status === "queued" && queueComplete) {
+        forgetRequest(t);
+        changed = true;
       }
     }
     refreshResultActions(changed);
@@ -1126,7 +1160,7 @@
   function renderQueue(force) {
     const ans = S.queue;
     if (!ans) return;
-    const sig = JSON.stringify([ans.queue, ans.mine, ans.played, ans.now]);
+    const sig = JSON.stringify([ans.queue, ans.mine, ans.played, ans.now, isBlocked()]);
     if (!force && sig === S.queueSig) return;
     S.queueSig = sig;
 
@@ -1192,7 +1226,7 @@
       "aria-label",
       armed ? "Tap again to withdraw " + r.title : "Withdraw your request for " + r.title,
     );
-    button.disabled = S.busy.has("withdraw:" + r.id);
+    button.disabled = S.busy.has("withdraw:" + r.id) || isBlocked();
     button.addEventListener("click", () => withdrawTap(r.id));
     return button;
   }

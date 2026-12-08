@@ -69,6 +69,7 @@ are built from those, so polling guests cost little.
 from __future__ import annotations
 
 import asyncio
+import base64
 import csv
 import hashlib
 import hmac
@@ -92,7 +93,6 @@ from hub.core.models import (
     SearchPage,
     SearchQuery,
     Track,
-    split_track_ref,
 )
 from hub.core.musickeys import parse_key
 from hub.core.registry import CallResult
@@ -137,7 +137,9 @@ MAX_QUERY_CHARS = 80
 MAX_NOTE_CHARS = 120  # the DJ's note when declining
 MAX_ANNOUNCEMENT_CHARS = 140
 MAX_TITLE_CHARS = 60
-MEMO_SIZE = 5000  # tracks returned to searches that guests may request
+GUEST_MEMO_SIZE = 600  # per guest: the tracks their searches returned, they may request
+GUEST_MEMOS = 2000  # guests whose search results are remembered (the least recent go)
+AVAILABILITY_CACHE_MAX = 20_000
 LOADS_KEPT = 10
 NOW_PLAYING_S = 20 * 60  # QueueAnswer.now: a request played within this
 PLAYED_SHOWN = 50
@@ -164,6 +166,9 @@ _TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{16,128}")
 _GUEST_ID_RE = re.compile(r"[0-9a-f]{64}")
 _MAX_INPUT_CHARS = 4096  # longer names, messages or codes are refused before cleaning
 _MAX_REF_CHARS = 512
+_HANDLE_RE = re.compile(r"t[A-Za-z0-9_-]{20}")
+# Fill characters that show as nothing although they are letters or symbols.
+_BLANKS = frozenset("\u115f\u1160\u3164\uffa0\u2800")
 _MAX_PEER_CHARS = 64
 _MAX_TRACK_TEXT = 200
 _MAX_ART_URL = 2048
@@ -174,6 +179,15 @@ _ORIGINAL_MIX_SUFFIX = " original mix"
 _ORIGINAL_MIXES = frozenset({"original mix", "original"})
 # Spreadsheets run a cell starting with one of these as a formula.
 _FORMULA_START = ("=", "+", "-", "@", "\t", "\r", "＝", "＋", "－", "＠")
+# The statuses each DJ action applies to ("remove" applies to any).
+_DJ_ACTION_FROM: dict[str, frozenset[str]] = {
+    "decline": frozenset({"queued"}),
+    "restore": frozenset({"declined", "withdrawn"}),
+    "played": frozenset({"queued"}),
+    "unplay": frozenset({"played"}),
+    "pin": frozenset({"queued"}),
+    "unpin": frozenset({"queued"}),
+}
 _SIMILAR_ORDER = {"queued": 0, "played": 1, "declined": 1}
 _UNKNOWN = Availability(status="unknown")
 _READY = Availability(status="ready")
@@ -357,7 +371,12 @@ def _similar(
         r
         for r in rows
         if r.status in wanted
-        and ((isrc is not None and r.isrc == isrc) or (key is not None and r.match_key == key))
+        and (
+            (key is not None and r.match_key == key)
+            # An ISRC alone also covers other edits of a recording: only when a side has
+            # no match key.
+            or (isrc is not None and r.isrc == isrc and (key is None or r.match_key is None))
+        )
     ]
     if not hits:
         return None
@@ -399,7 +418,7 @@ def player_comment(row: RequestRow, availability: Availability | None) -> str | 
         parts.append("not found")
     if row.votes > 1:
         parts.append(f"{row.votes} votes")
-    requesters = row.requesters
+    requesters = tuple(s for s in row.requesters if not s.blocked)
     if requesters:
         names = ", ".join(plain_text(s.name) or "guest" for s in requesters[:PLAYER_NAMES])
         more = len(requesters) - PLAYER_NAMES
@@ -441,7 +460,9 @@ class PartyService:
         self._dj_token: str | None = None
         self._version = 0  # bumped by every change; the snapshot is tagged with it
         self._snapshot: tuple[int, int, list[RequestRow]] | None = None
-        self._memo: OrderedDict[str, Track] = OrderedDict()
+        # guest id -> handle -> track: what each guest's searches returned
+        self._memos: OrderedDict[str, OrderedDict[str, Track]] = OrderedDict()
+        self._handle_key = secrets.token_bytes(32)
         self._searches: dict[str, deque[float]] = {}
         self._availability_cache: dict[str, tuple[float, Availability]] = {}
         self._loads: deque[DjLoad] = deque(maxlen=LOADS_KEPT)
@@ -500,7 +521,12 @@ class PartyService:
         clean = self._clean_name(name)
         async with self._lock:
             await self._store.rename_guest(guest.id, clean)
-            self._bump(notify=True)  # names are in the players' comments
+            # Names are in the players' comments: refresh them only when this one shows.
+            shows = any(
+                r.status == "queued" and any(s.guest_id == guest.id for s in r.requesters)
+                for r in await self._rows()
+            )
+            self._bump(notify=shows and not guest.blocked)
         fresh = await self._store.guest(self._session.id, guest.id)
         return self._guest_state(fresh, await self._rows())
 
@@ -521,7 +547,7 @@ class PartyService:
             if not (self._party.hide_explicit and (_explicit(original) or _explicit(display)))
         ]
         for original, _display in pairs:
-            self._remember(original)
+            self._remember(guest.id, original)
         rows = await self._rows()
         availability = await self._availability([display for _o, display in pairs])
         tracks = [
@@ -536,7 +562,7 @@ class PartyService:
         if self._session.paused:
             raise PartyError("paused", "Requests are paused.")
         note = self._clean_message(message)
-        track = await self._requestable(ref)
+        track = self._requestable(guest.id, ref)
         shown = (await self._shown([track]))[0]
         isrc, key = norm_isrc(track.isrc), match_key(track)
         acquire = False
@@ -646,7 +672,8 @@ class PartyService:
 
     async def player_list(self) -> list[PlayerRow]:
         queue = queue_order(await self._rows())
-        availability = await self._availability([r.track for r in queue])
+        # Uncached: the players show this list until it changes again.
+        availability = await self._availability([r.track for r in queue], fresh=True)
         return [
             PlayerRow(ref=r.track_ref, comment=player_comment(r, availability.get(r.track_ref)))
             for r in queue
@@ -662,9 +689,7 @@ class PartyService:
             self._log.warning("party: noting the load of %r failed", ref, exc_info=True)
 
     async def _on_loaded(self, ref: str, peer: str | None) -> None:
-        track = self._memo.get(ref)
-        if track is None:
-            track = await self._lookup(ref)
+        track = await self._lookup(ref)
         shown = (await self._shown([track]))[0] if track is not None else None
         isrc = norm_isrc(track.isrc) if track is not None else None
         key = match_key(track) if track is not None else None
@@ -762,6 +787,9 @@ class PartyService:
             row = await self._store.request(self._session.id, request_id)
             if row is None:
                 raise PartyError("not_found", "That request is gone.")
+            allowed = _DJ_ACTION_FROM.get(action)
+            if allowed is not None and row.status not in allowed:
+                raise PartyError("conflict", f"A {row.status} request cannot be {action}ed.")
             if action == "decline":
                 text = sanitize(note, max_len=MAX_NOTE_CHARS) if isinstance(note, str) else ""
                 await self._store.decline(row.id, text or None)
@@ -921,7 +949,7 @@ class PartyService:
         if not isinstance(name, str) or len(name) > _MAX_INPUT_CHARS:
             raise PartyError("bad_name", f"Your name needs 1 to {MAX_NAME_CHARS} characters.")
         clean = clean_text(name)
-        if not 1 <= len(clean) <= MAX_NAME_CHARS:
+        if not 1 <= len(clean) <= MAX_NAME_CHARS or not _visible(clean):
             raise PartyError("bad_name", f"Your name needs 1 to {MAX_NAME_CHARS} characters.")
         if self._blocked_word(clean):
             raise PartyError("bad_name", "Please pick another name.")
@@ -1014,33 +1042,39 @@ class PartyService:
 
     # -- requests: tracks ------------------------------------------------------------------
 
-    async def _requestable(self, ref: object) -> Track:
-        """The track a guest may request: one a search returned, or the catalog's."""
+    def _handle(self, ref: str) -> str:
+        """The guest pages' name for a track ref: opaque (a library ref holds a file
+        path), stable for this run."""
+        digest = hmac.new(self._handle_key, ref.encode("utf-8"), hashlib.sha256).digest()
+        return "t" + base64.urlsafe_b64encode(digest[:15]).decode("ascii")
+
+    def _requestable(self, guest_id: str, handle: object) -> Track:
+        """The track a guest may request: one their searches returned."""
         unknown = PartyError("unknown_track", "That song is not in the results any more.")
-        if not isinstance(ref, str) or not ref or len(ref) > _MAX_REF_CHARS:
+        if not isinstance(handle, str) or not _HANDLE_RE.fullmatch(handle):
             raise unknown
-        try:
-            provider, _key = split_track_ref(ref)
-        except ValueError:
-            raise unknown from None
-        if provider == HUB_PROVIDER:
+        memo = self._memos.get(guest_id)
+        track = memo.get(handle) if memo is not None else None
+        if memo is None or track is None or track.provider == HUB_PROVIDER:
             raise unknown
-        track = self._memo.get(ref)
-        if track is not None:
-            self._memo.move_to_end(ref)
-        else:
-            track = await self._lookup(ref)
-        if track is None or track.ref != ref or track.provider == HUB_PROVIDER:
-            raise unknown
+        memo.move_to_end(handle)
         if self._party.hide_explicit and _explicit(track):
             raise unknown
         return track
 
-    def _remember(self, track: Track) -> None:
-        self._memo[track.ref] = track
-        self._memo.move_to_end(track.ref)
-        while len(self._memo) > MEMO_SIZE:
-            self._memo.popitem(last=False)
+    def _remember(self, guest_id: str, track: Track) -> None:
+        memo = self._memos.get(guest_id)
+        if memo is None:
+            memo = self._memos[guest_id] = OrderedDict()
+            while len(self._memos) > GUEST_MEMOS:
+                self._memos.popitem(last=False)
+        else:
+            self._memos.move_to_end(guest_id)
+        handle = self._handle(track.ref)
+        memo[handle] = track
+        memo.move_to_end(handle)
+        while len(memo) > GUEST_MEMO_SIZE:
+            memo.popitem(last=False)
 
     def _votable(self, rows: Sequence[RequestRow], request_id: int) -> RequestRow:
         row = next((r for r in rows if r.id == request_id), None)
@@ -1121,6 +1155,7 @@ class PartyService:
                 pending = True
             if result.has_value and result.value is not None:
                 values[pid] = list(result.value.tracks[:limit])
+        explicit = {t.ref for tracks in values.values() for t in tracks if _explicit(t)}
         merged = merge_results(
             values,
             priority=self._registry.priority,
@@ -1130,6 +1165,13 @@ class PartyService:
             max_per_provider=max(0, cfg.max_per_provider),
             cross_provider=True,
         )
+        if self._party.hide_explicit and explicit:
+            # A merged result also stands for its duplicates: any explicit one hides it.
+            merged = [
+                t
+                for t in merged
+                if t.ref not in explicit and not explicit.intersection(_also_on(t))
+            ]
         return merged[: self._party.max_results], pending
 
     def _abandon(self, task: asyncio.Task[Any]) -> None:
@@ -1164,7 +1206,7 @@ class PartyService:
     ) -> GuestTrack:
         found = find_request(rows, original.ref, norm_isrc(original.isrc), match_key(original))
         return GuestTrack(
-            ref=original.ref,
+            ref=self._handle(original.ref),
             title=_title(display),
             artist=_artist(display),
             bpm=_bpm(display),
@@ -1197,7 +1239,7 @@ class PartyService:
             track = row.track
             support = row.support_of(guest_id)
             mine = support is not None and support.kind == "request"
-            requesters = row.requesters
+            requesters = tuple(s for s in row.requesters if not s.blocked)
             names = [s.name for s in requesters[:SHOWN_REQUESTERS]] if party.show_requesters else []
             more = len(requesters) - len(names) if party.show_requesters else 0
             message = support.message if mine and support is not None else None
@@ -1207,7 +1249,7 @@ class PartyService:
             views.append(
                 GuestRequest(
                     id=row.id,
-                    ref=row.track_ref,
+                    ref=self._handle(row.track_ref),
                     title=_title(track),
                     artist=_artist(track),
                     bpm=_bpm(track),
@@ -1354,8 +1396,10 @@ class PartyService:
         shown = await self._shown([r.track for r in rows])
         return {row.id: track for row, track in zip(rows, shown, strict=True)}
 
-    async def _availability(self, tracks: Sequence[Track]) -> dict[str, Availability]:
-        """By ref; cached for ``AVAILABILITY_TTL_S`` (guests poll)."""
+    async def _availability(
+        self, tracks: Sequence[Track], *, fresh: bool = False
+    ) -> dict[str, Availability]:
+        """By ref; cached for ``AVAILABILITY_TTL_S`` (guests poll) unless ``fresh``."""
         now = self._clock.monotonic()
         out: dict[str, Availability] = {}
         missing: dict[str, Track] = {}
@@ -1364,7 +1408,7 @@ class PartyService:
                 out[track.ref] = _READY
                 continue
             hit = self._availability_cache.get(track.ref)
-            if hit is not None and now - hit[0] < AVAILABILITY_TTL_S:
+            if not fresh and hit is not None and now - hit[0] < AVAILABILITY_TTL_S:
                 out[track.ref] = hit[1]
             else:
                 missing.setdefault(track.ref, track)
@@ -1374,7 +1418,7 @@ class PartyService:
             except Exception:
                 self._log.warning("party: availability lookup failed", exc_info=True)
                 got = {}
-            if len(self._availability_cache) > 4 * MEMO_SIZE:
+            if len(self._availability_cache) > AVAILABILITY_CACHE_MAX:
                 self._availability_cache = {
                     ref: hit
                     for ref, hit in self._availability_cache.items()
@@ -1394,6 +1438,17 @@ class PartyService:
         token = secrets.token_urlsafe(24)
         await self._db.kv_set(KV_NAMESPACE, KV_DJ_TOKEN, token)
         return token
+
+
+def _visible(text: str) -> bool:
+    """Whether ``text`` shows something: a letter, digit, mark of punctuation or symbol
+    that is not a blank filler."""
+    return any(unicodedata.category(ch)[0] in "LNPS" and ch not in _BLANKS for ch in text)
+
+
+def _also_on(track: Track) -> list[str]:
+    value = track.extras.get("also_on")
+    return [v for v in value if isinstance(v, str)] if isinstance(value, list) else []
 
 
 def _by_id(rows: Iterable[RequestRow], request_id: int) -> RequestRow:

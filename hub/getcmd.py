@@ -228,7 +228,9 @@ async def run_get(
         finally:
             stop.set()
 
-    await run_core(config, edge=False, stop_event=stop, ready=ready)
+    # No party either: its pages and tunnel are for the hub with players.
+    quiet = config.model_copy(update={"party": config.party.model_copy(update={"enabled": False})})
+    await run_core(quiet, edge=False, stop_event=stop, ready=ready)
     return code
 
 
