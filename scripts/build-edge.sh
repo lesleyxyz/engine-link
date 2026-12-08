@@ -18,8 +18,9 @@
 #   scripts/build-edge.sh --os windows --arch amd64    # Windows on x86-64
 #
 # The edge needs Go 1.26 (an older go, 1.21 or newer, downloads that toolchain by itself
-# with the default GOTOOLCHAIN=auto) and the enginedj-eaas sources next to this repository,
-# where the replace directive in edge/go.mod points (../rea-enginedj-eaas).
+# with the default GOTOOLCHAIN=auto). edge/go.mod takes enginedj-eaas from
+# github.com/lesleyxyz/enginedj-eaas (go downloads it); point its replace directive at a
+# local checkout (e.g. ../../rea-enginedj-eaas) to build against that instead.
 set -euo pipefail
 
 TARGET_OS=""
@@ -48,8 +49,13 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 EDGE_DIR="$REPO_ROOT/edge"
 [ -f "$EDGE_DIR/go.mod" ] || die "$EDGE_DIR/go.mod not found"
 
-# A missing enginedj-eaas checkout is the most likely failure: say so before go does.
+# When the replace directive points at a local checkout, a missing one is the most likely
+# failure: say so before go does. A module path (github.com/...) is downloaded by go.
 REPLACE_PATH="$(sed -n 's/^replace[[:space:]]\{1,\}enginedj-eaas[[:space:]]\{1,\}=>[[:space:]]\{1,\}\([^[:space:]]\{1,\}\).*$/\1/p' "$EDGE_DIR/go.mod" | head -n 1)"
+case "$REPLACE_PATH" in
+  .*|/*|[A-Za-z]:*) ;;
+  *) REPLACE_PATH="" ;;
+esac
 if [ -n "$REPLACE_PATH" ]; then
   case "$REPLACE_PATH" in
     /*|[A-Za-z]:*) LIB_DIR="$REPLACE_PATH" ;;

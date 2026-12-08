@@ -2,11 +2,8 @@
 # a 64-bit OS, mini PC, NAS). Docker Desktop on Windows or macOS runs containers in a VM,
 # where host networking does not put the hub on your LAN; run the hub natively there.
 #
-# Layout: the hub-edge build needs enginedj-eaas checked out next to this repository.
-#
-#   parent/
-#     engine-link/          this repository (compose.yaml, Dockerfile)
-#     rea-enginedj-eaas/    enginedj-eaas (edge/go.mod: replace => ../../rea-enginedj-eaas)
+# The hub-edge build downloads enginedj-eaas from GitHub (edge/go.mod); nothing else needs
+# to be checked out.
 #
 # First run:
 #
@@ -30,8 +27,6 @@ services:
   hub:
     build:
       context: .
-      additional_contexts:
-        enginedj: ../rea-enginedj-eaas
       args:
         # A beatportdl release to install, e.g. 1.0.7; empty: none. beatportdl downloads
         # with your own Beatport account and needs an active Beatport streaming plan.

@@ -882,6 +882,17 @@ def build_parser() -> argparse.ArgumentParser:
     actions.add_parser(
         "list", parents=[common, keyring], help="the secrets the hub uses and where each is set"
     )
+    actions.add_parser(
+        "export-to-file",
+        parents=[common, keyring],
+        help="copy the secrets in the OS keyring into <data_dir>/secrets.json (to move them"
+        " to another computer with the data directory)",
+    )
+    actions.add_parser(
+        "import-to-keyring",
+        parents=[common, keyring],
+        help="move the secrets in <data_dir>/secrets.json into this computer's OS keyring",
+    )
     secrets.set_defaults(handler=_cmd_secrets)
 
     login = commands.add_parser(
@@ -1444,6 +1455,10 @@ def _cmd_secrets(args: argparse.Namespace) -> int:
     action: str = args.action
     if action == "list":
         return asyncio.run(_secrets_list(store))
+    if action == "export-to-file":
+        return asyncio.run(_secrets_export(store, _data_dir(config)))
+    if action == "import-to-keyring":
+        return asyncio.run(_secrets_import(store))
     name: str = args.name
     if not _SECRET_NAME_RE.fullmatch(name):
         _err(f"hub: {name!r} is not a secret name (<namespace>.<name>, e.g. beatport.username)")
@@ -1539,6 +1554,66 @@ async def _secrets_delete(store: SecretsStore, name: str) -> int:
         print(f"{name} was not stored")
     else:
         print(f"{name} deleted from the {source}")
+    return 0
+
+
+async def _secrets_export(store: SecretsStore, data_dir: Path) -> int:
+    """Copy every hub secret that lives in the OS keyring into secrets.json, so it travels
+    with the data directory. The keyring keeps its copy; values are never printed."""
+    file_store = SecretsStore(data_dir, use_keyring=False)
+    copied: list[str] = []
+    for name in HUB_SECRETS:
+        if name == "spotify.login_pending":
+            continue  # a half-finished login is useless elsewhere
+        source = await _secret_source(store, name)
+        if source == "env":
+            _err(
+                f"hub: note: {name} comes from ${env_var_name(name)}; set it on the other computer too"
+            )
+            continue
+        if source != "keyring":
+            continue
+        value = await store.get(name)
+        if value:
+            await file_store.set(name, value)
+            copied.append(name)
+    if not copied:
+        print(f"Nothing to copy: no hub secret is in the OS keyring (file: {file_store.path})")
+        return 0
+    print(f"Copied {len(copied)} secret(s) into {file_store.path}: {', '.join(copied)}")
+    print(
+        "That file now holds them in plain text: move it with the data directory, run"
+        " `hub secrets import-to-keyring` on the other computer, and delete this copy"
+        " afterwards (`hub secrets list` here still shows the keyring ones)."
+    )
+    return 0
+
+
+async def _secrets_import(store: SecretsStore) -> int:
+    """Move the secrets in secrets.json into the OS keyring (each set removes the file copy)."""
+    if not store.use_keyring:
+        _err("hub: the keyring is switched off (--no-keyring or HUB_SECRETS_KEYRING=0)")
+        return 2
+    data = await asyncio.to_thread(_read_secrets_file, store.path)
+    names = [
+        n for n, v in data.items() if isinstance(v, str) and v and _SECRET_NAME_RE.fullmatch(n)
+    ]
+    if not names:
+        print(f"Nothing to import: {store.path} holds no secrets")
+        return 0
+    for name in names:
+        await store.set(name, data[name])
+    if not store.keyring_in_use:
+        _err(
+            f"hub: no usable OS keyring here; the secrets stay in {store.path} (the hub reads them there)"
+        )
+        return 1
+    left = await asyncio.to_thread(_read_secrets_file, store.path)
+    moved = [n for n in names if n not in left]
+    print(f"Moved {len(moved)} secret(s) into the OS keyring: {', '.join(moved)}")
+    if len(moved) < len(names):
+        _err(f"hub: still in {store.path}: {', '.join(n for n in names if n in left)}")
+        return 1
     return 0
 
 

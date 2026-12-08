@@ -61,6 +61,24 @@ the hub writes itself (`beatport.token`, `spotify.token`, `spotify.login_pending
 any other name that is set. `list` never prints values, and `set` notes when an environment variable will override
 what it just stored.
 
+### Moving to another computer
+
+The OS keyring does not travel with the files. To take the secrets along, logins included
+(so no new `hub spotify-login` is needed):
+
+```sh
+# old computer: copy the keyring's secrets into <data_dir>/secrets.json (plain text)
+hub secrets export-to-file
+# copy config.toml and the data directory (secrets.json included) to the new computer, then there:
+hub secrets import-to-keyring     # moves them into its keyring and empties secrets.json
+hub secrets list                  # all "set (keyring)"
+```
+
+Then delete the old computer's `secrets.json` copy (or the whole old data directory), and
+anything you carried it on. Secrets set through environment variables are not exported:
+set those on the new computer too. Without a usable keyring there, `import-to-keyring`
+leaves them in `secrets.json`, which the hub reads as well.
+
 ## Which component needs what
 
 | Secret | Environment variable | Used by | Needed when |

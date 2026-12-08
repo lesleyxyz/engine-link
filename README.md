@@ -76,8 +76,10 @@ DJ library). Local tracks carry none, Engine DJ library tracks `[EN]`
 - **Go 1.26** to build hub-edge. An older go (1.21 or newer) from go.dev downloads 1.26
   by itself; distribution packages may turn that off (Debian sets `GOTOOLCHAIN=local`), so
   install Go from <https://go.dev/dl/> or build with `GOTOOLCHAIN=auto`.
-- **enginedj-eaas** checked out next to this repository as `rea-enginedj-eaas`:
-  `edge/go.mod` has `replace enginedj-eaas => ../../rea-enginedj-eaas`.
+- **enginedj-eaas** ([lesleyxyz/enginedj-eaas](https://github.com/lesleyxyz/enginedj-eaas)) needs nothing from you: `go`
+  downloads it, pinned to a commit in `edge/go.mod`. To build against a local checkout
+  (e.g. while changing it), run `go mod edit -replace enginedj-eaas=../../rea-enginedj-eaas`
+  in `edge/`.
 - **For YouTube downloads**: a JavaScript runtime for yt-dlp's YouTube challenge solver,
   Deno 2.3+ or Node.js 22+ (Debian 13 and Raspberry Pi OS package older Node.js
   versions), and **ffmpeg**, which transcodes when YouTube has no AAC stream. The hub
@@ -89,14 +91,6 @@ DJ library). Local tracks carry none, Engine DJ library tracks `[EN]`
   PC, a NAS, or a Raspberry Pi 4/5 with a 64-bit OS. Docker on Linux works too.
 
 ## Quick start
-
-Put the two repositories side by side:
-
-```text
-parent/
-  engine-link/          this repository
-  rea-enginedj-eaas/    enginedj-eaas
-```
 
 ### Windows
 
@@ -125,7 +119,7 @@ uv run hub run
 ```
 
 After the first build, `hub run` rebuilds `edge\hub-edge.exe` by itself whenever its Go
-sources (or the enginedj-eaas sources next to the repo) are newer, as long as Go is on
+sources (or a local enginedj-eaas checkout that `edge/go.mod` points at) are newer, as long as Go is on
 PATH (`[edge] auto_build`, on by default; `hub check-config` says when it is stale).
 
 In Windows PowerShell 5.1, run the build script as
@@ -421,7 +415,7 @@ containers in a VM where host networking does not put them on your LAN, so run t
 natively there.
 
 ```sh
-cd engine-link                       # with ../rea-enginedj-eaas next to it
+cd engine-link
 mkdir -p config data                 # create them yourself, owned by you (uid 1000)
 cp config.example.toml config/config.toml
 #   edit it: [server] data_dir = "/data" (a relative one would point into the read-only
@@ -436,11 +430,8 @@ docker compose logs -f hub
   reaches a container on Docker's default bridge network. Open UDP 11224 and TCP
   50010/50020 in the host firewall, for the LAN only. compose.yaml also shows the
   published-ports alternative with its caveats.
-- The build needs enginedj-eaas as the named build context `enginedj` (compose passes
-  `../rea-enginedj-eaas`). Without Compose:
-  `docker build --build-context enginedj=../rea-enginedj-eaas -t engine-link-hub .`.
-  BuildKit sends that whole directory to the builder, so large local files in it (firmware
-  images, captures) slow the first build down.
+- The build downloads enginedj-eaas from GitHub, so it needs internet access. Without
+  Compose: `docker build -t engine-link-hub .`.
 - **beatportdl**: build with `BEATPORTDL_VERSION=1.0.7` (in `.env` or the environment; the
   Dockerfile also takes `--build-arg BEATPORTDL_VERSION=1.0.7`). It downloads the release
   binary for amd64 or arm64.
@@ -457,7 +448,7 @@ docker compose logs -f hub
 - **Health**: the container is healthy when hub-edge answers `/ping` on port 50020. With
   `[server] bind_ip` set, set `HUB_HEALTHCHECK_URL` to `http://<bind_ip>:50020/ping`.
 - **Raspberry Pi**: build on the Pi itself, or on a PC with
-  `docker buildx build --platform linux/arm64 --build-context enginedj=../rea-enginedj-eaas -t engine-link-hub:arm64 --load .`
+  `docker buildx build --platform linux/arm64 -t engine-link-hub:arm64 --load .`
   (the Go stage cross-compiles; the Python stage needs QEMU binfmt support on the PC).
 
 ## Networking and firewall
@@ -491,7 +482,7 @@ docker compose logs -f hub
 - [docs/bridge-api.md](docs/bridge-api.md): the edge-to-core API and hub-edge's process
   contract.
 - [edge/README.md](edge/README.md): hub-edge's internals and behaviour worth knowing.
-- enginedj-eaas, read-only, next to this repository: `../rea-enginedj-eaas/docs/PROTOCOL.md`
+- enginedj-eaas ([lesleyxyz/enginedj-eaas](https://github.com/lesleyxyz/enginedj-eaas)): `docs/PROTOCOL.md`
   (the protocol specification), `docs/ARCHITECTURE.md`, and the reverse-engineering
   findings under `re/findings/`, for example `01-discovery.md`,
   `05-track-and-http.md`, `06-search.md`, `07-events-sync.md` and

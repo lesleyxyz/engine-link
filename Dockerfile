@@ -2,40 +2,27 @@
 #
 # SC Live 4 Discovery Hub: the Python core and hub-edge (Go) in one image.
 #
-# hub-edge uses the enginedj-eaas library through a replace directive in edge/go.mod
-# (replace enginedj-eaas => ../../rea-enginedj-eaas). The build therefore needs that
-# repository as a named build context called "enginedj" (compose.yaml passes it as
-# build.additional_contexts):
+# hub-edge uses the enginedj-eaas library, which edge/go.mod takes from
+# github.com/lesleyxyz/enginedj-eaas (pinned to a commit); go downloads it during the build.
 #
-#   docker build --build-context enginedj=../rea-enginedj-eaas -t engine-link-hub .
+#   docker build -t engine-link-hub .
 #
 # Optional beatportdl (see BEATPORTDL_VERSION below):
 #
-#   docker build --build-context enginedj=../rea-enginedj-eaas \
-#     --build-arg BEATPORTDL_VERSION=1.0.7 -t engine-link-hub .
+#   docker build --build-arg BEATPORTDL_VERSION=1.0.7 -t engine-link-hub .
 #
 # Another platform, e.g. a Raspberry Pi 4/5 image built on a PC (the Go stage
 # cross-compiles; the Python stage runs under QEMU, so install binfmt support first):
 #
-#   docker buildx build --platform linux/arm64 --build-context enginedj=../rea-enginedj-eaas \
-#     -t engine-link-hub:arm64 --load .
-
-# -- enginedj: placeholder for the named build context --------------------------------
-# --build-context enginedj=... replaces this stage. Without it the build stops here.
-FROM --platform=$BUILDPLATFORM golang:1.26 AS enginedj
-RUN echo "hub-edge needs the enginedj-eaas sources. Build with:" >&2 \
- && echo "  docker build --build-context enginedj=../rea-enginedj-eaas ." >&2 \
- && exit 1
+#   docker buildx build --platform linux/arm64 -t engine-link-hub:arm64 --load .
 
 # -- edge: hub-edge as a static binary for the target platform ------------------------
 FROM --platform=$BUILDPLATFORM golang:1.26 AS edge
 ARG TARGETOS
 ARG TARGETARCH
-# The layout the replace directive expects: the hub at /src/engine-link, enginedj-eaas
-# next to it at /src/rea-enginedj-eaas. Bind mounts keep both out of the image layers.
+# A bind mount keeps the sources out of the image layers.
 WORKDIR /src/engine-link/edge
 RUN --mount=type=bind,source=edge,target=/src/engine-link/edge \
-    --mount=type=bind,from=enginedj,target=/src/rea-enginedj-eaas \
     --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \

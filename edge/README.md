@@ -24,8 +24,11 @@ player ──EAAS──▶ enginedj-eaas server ──library.Library──▶ b
 
 ## Build and run
 
-`enginedj-eaas` comes from `../../rea-enginedj-eaas` through a `replace` directive. The
-module needs Go 1.26; an older `go` downloads that toolchain by itself.
+`enginedj-eaas` comes from [github.com/lesleyxyz/enginedj-eaas](https://github.com/lesleyxyz/enginedj-eaas)
+through a `replace` directive pinned to a commit; `go` downloads it. To build against a
+local checkout instead, run `go mod edit -replace enginedj-eaas=../../rea-enginedj-eaas`
+here (and switch back before committing). The module needs Go 1.26; an older `go`
+downloads that toolchain by itself.
 
 ```sh
 cd edge

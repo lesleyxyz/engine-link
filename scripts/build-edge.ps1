@@ -12,8 +12,9 @@ its config.toml.
 
 Builds are pure Go with CGO_ENABLED=0: static binaries, no C toolchain needed. The edge
 needs Go 1.26 (an older go, 1.21 or newer, downloads that toolchain by itself with the
-default GOTOOLCHAIN=auto) and the enginedj-eaas sources next to this repository, where the
-replace directive in edge/go.mod points (..\rea-enginedj-eaas).
+default GOTOOLCHAIN=auto). edge/go.mod takes enginedj-eaas from
+github.com/lesleyxyz/enginedj-eaas (go downloads it); point its replace directive at a local
+checkout (e.g. ../../rea-enginedj-eaas) to build against that instead.
 
 .PARAMETER Os
 Target GOOS, for example linux or windows. Default: this machine.
@@ -79,10 +80,11 @@ if (-not (Test-Path -LiteralPath $GoMod -PathType Leaf)) {
     Fail "$GoMod not found"
 }
 
-# A missing enginedj-eaas checkout is the most likely failure: say so before go does.
+# When the replace directive points at a local checkout, a missing one is the most likely
+# failure: say so before go does. A module path (github.com/...) is downloaded by go.
 $replace = Select-String -LiteralPath $GoMod -Pattern '^replace\s+enginedj-eaas\s+=>\s+(\S+)' |
     Select-Object -First 1
-if ($replace) {
+if ($replace -and $replace.Matches[0].Groups[1].Value -match '^(\.|/|\\|[A-Za-z]:)') {
     $libPath = $replace.Matches[0].Groups[1].Value
     if ([System.IO.Path]::IsPathRooted($libPath)) {
         $libDir = $libPath

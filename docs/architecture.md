@@ -41,8 +41,8 @@ anonymous web-player client: catalog search, public and followed playlists), `ma
 ## Components
 
 **hub-edge** (`edge/`, module `engine-link/edge`) is a thin adapter. It runs the `server`
-package of enginedj-eaas (the EAAS library checked out next to this repository as
-`../rea-enginedj-eaas`, validated against Engine DJ 5.1.0 and a real SC LIVE 4), whose
+package of enginedj-eaas (the EAAS library at [lesleyxyz/enginedj-eaas](https://github.com/lesleyxyz/enginedj-eaas),
+validated against Engine DJ 5.1.0 and a real SC LIVE 4), whose
 only backend is `backend.Backend`: one bridge call per player request. It keeps only the
 library identity, the media sizes of the last GetTrack and thumbnails by artwork id. It
 long-polls the core's change feed and turns changes into EventStream events, so players

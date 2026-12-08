@@ -933,6 +933,64 @@ def test_secrets_keyring_switches(
     capsys.readouterr()
 
 
+class FakeKeyring:
+    def __init__(self) -> None:
+        self.items: dict[tuple[str, str], str] = {}
+
+    def get_password(self, service: str, name: str) -> str | None:
+        return self.items.get((service, name))
+
+    def set_password(self, service: str, name: str, value: str) -> None:
+        self.items[(service, name)] = value
+
+    def delete_password(self, service: str, name: str) -> None:
+        self.items.pop((service, name), None)
+
+
+def test_secrets_move_to_another_computer(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    isolated_environment: list[int],
+) -> None:
+    """export-to-file on the old computer, copy the data directory, import-to-keyring on the
+    new one: same secrets, in the new keyring, and the file is empty again."""
+    old, new = FakeKeyring(), FakeKeyring()
+    monkeypatch.delenv(main.KEYRING_ENV)
+    monkeypatch.setattr("hub.storage.secrets._usable_keyring", lambda: old)
+    old.set_password("engine-link-hub", "beatport.username", "dj-name")
+    old.set_password("engine-link-hub", "beatport.token", '{"access_token": "t"}')
+    old.set_password("engine-link-hub", "spotify.login_pending", "half")
+    monkeypatch.setenv("SPOTIFY_CLIENT_ID", "from-env")
+    config = str(write_config(tmp_path))
+    secrets_file = tmp_path / "data" / "secrets.json"
+
+    assert cli(["secrets", "export-to-file", "--config", config]) == 0
+    out, err = capsys.readouterr()
+    assert "Copied 2 secret(s)" in out and "dj-name" not in out
+    assert "SPOTIFY_CLIENT_ID" in err
+    assert json.loads(secrets_file.read_text(encoding="utf-8")) == {
+        "beatport.username": "dj-name",
+        "beatport.token": '{"access_token": "t"}',
+    }
+    assert old.get_password("engine-link-hub", "beatport.username") == "dj-name"  # kept
+
+    monkeypatch.delenv("SPOTIFY_CLIENT_ID")
+    monkeypatch.setattr("hub.storage.secrets._usable_keyring", lambda: new)
+    assert cli(["secrets", "import-to-keyring", "--config", config]) == 0
+    assert "Moved 2 secret(s)" in capsys.readouterr().out
+    assert new.get_password("engine-link-hub", "beatport.username") == "dj-name"
+    assert new.get_password("engine-link-hub", "beatport.token") == '{"access_token": "t"}'
+    assert json.loads(secrets_file.read_text(encoding="utf-8")) == {}
+
+    # Without a usable keyring the secrets stay in the file, where the hub reads them.
+    secrets_file.write_text('{"beatport.password": "pw"}', encoding="utf-8")
+    monkeypatch.setattr("hub.storage.secrets._usable_keyring", lambda: None)
+    assert cli(["secrets", "import-to-keyring", "--config", config]) == 1
+    assert "stay in" in capsys.readouterr().err
+    assert json.loads(secrets_file.read_text(encoding="utf-8")) == {"beatport.password": "pw"}
+
+
 async def seed_wanted(db_path: Path) -> None:
     db = Database(db_path)
     await db.open()
