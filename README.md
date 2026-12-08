@@ -38,6 +38,7 @@ Python core   hub run
    ├─ providers ........ Local · Engine DJ · YouTube · Spotify · Beatport
    ├─ core ............. federated search · stable ids · caches · Search History · Wanted · History
    ├─ download layer ... local · cache · beatportdl · ytdlp · ytmatch · command
+   ├─ party mode ....... guest page · DJ page · cloudflared tunnel   (hub run --party)
    └─ storage .......... SQLite (WAL) · audio cache · secrets
 ```
 
@@ -46,6 +47,8 @@ server) and answers every player request by asking the core over the bridge
 ([docs/bridge-api.md](docs/bridge-api.md)). `hub run` starts the core and the bridge,
 then starts hub-edge and supervises it. On the player the library looks like this:
 
+- **Requests** (party mode only): the songs guests requested from their phones, ordered
+  by votes ([Party mode](#party-mode))
 - **Search History**: one playlist per recent search (the last 50), newest first. A search
   is added once you stop typing for 1.5 s or load or open one of its results
 - **Wanted**: tracks you tried to load that have no audio yet
@@ -235,7 +238,7 @@ command takes `--config PATH`; the default is `$HUB_CONFIG`, else `./config.toml
 
 | Command | What it does |
 | --- | --- |
-| `hub run` | Runs the hub: storage, providers, resolvers, the core, the bridge, then hub-edge. `hub` alone does the same. Ctrl-C (SIGINT, SIGTERM, Ctrl-Break) stops it cleanly; a second one exits at once. |
+| `hub run [--party]` | Runs the hub: storage, providers, resolvers, the core, the bridge, party mode (with `--party` or `[party] enabled`), then hub-edge. `hub` alone does the same. Ctrl-C (SIGINT, SIGTERM, Ctrl-Break) stops it cleanly; a second one exits at once. |
 | `hub check-config` | Validates the config, every `[providers.*]` and `[resolvers.*]` section, the server addresses and the hub-edge binary. Exit code 1 on errors. |
 | `hub secrets list` | The secrets the hub uses and where each is set (`env`, `keyring`, `file`); never values. |
 | `hub secrets set NAME [--value-stdin]` | Stores a secret: prompts without echo, or reads standard input. |
@@ -244,7 +247,7 @@ command takes `--config PATH`; the default is `$HUB_CONFIG`, else `./config.toml
 | `hub beatport-login [--username U] [--password-stdin \| --paste-token]` | Logs in to Beatport and stores the API token. |
 | `hub spotify-login [--no-browser] [--paste-url URL] [--client-id ID]` | Logs in to your Spotify account (your own developer app, PKCE) and stores the token. `--no-browser` prints the URL and asks for the address the browser ends on. |
 | `hub spotify-logout` | Removes the stored Spotify login. |
-| `hub tools status` | Where ffmpeg, Deno and beatportdl come from (configured, system, managed, missing). |
+| `hub tools status` | Where ffmpeg, Deno, beatportdl and cloudflared come from (configured, system, managed, missing). |
 | `hub tools install [NAME ...] [--force]`, `hub tools update [NAME ...]` | Downloads the tools (pinned, SHA-256 verified), or moves managed ones to the pinned version. Exit code 1 when one failed. |
 | `hub wanted [--limit N]` | The Wanted list with status, request count, notes and where each track was loaded from. |
 | `hub get URL [URL ...] [--name NAME] [--dry-run]` | Downloads whole lists into the audio cache through the download layer: Beatport charts, releases, tracks and playlists (yours, or public ones), Spotify playlists, albums and tracks, YouTube playlists and videos. Each link becomes a playlist in the Downloads folder (with `--name`, all of them go into the list of that name, added to when it exists). One line per track, then a summary: downloaded, already had, failed with the reason; failed tracks go on Wanted. `--dry-run` lists what would be fetched. With `hub run` running, the hub does the work and the player sees the tracks arrive; otherwise the core runs in this command. Exit code 1 when a link could not be read or a track failed. |
@@ -265,6 +268,7 @@ Secrets come from, in this order: environment variables (`beatport.password` is
 | `beatport.username`, `beatport.password` | The Beatport provider (password login) and beatportdl downloads |
 | `spotify.client_id` | Your Spotify app's Client ID, unless it is in `[providers.spotify] client_id` |
 | `spotify.sp_dc` | Only `[providers.spotify] web = "cookie"` |
+| `party.tunnel_token` | Only party mode with a named tunnel (`[party.tunnel] mode = "named"`) |
 
 The hub manages `beatport.token` and `spotify.token` itself (`hub beatport-login`,
 `hub spotify-login` and every refresh write them): never set them. `hub secrets list` shows
@@ -385,16 +389,17 @@ Know the limits:
 ### External tools
 
 ytdlp and ytmatch run ffmpeg and a JavaScript runtime (Deno or Node.js); beatportdl runs
-the beatportdl binary. `hub run` puts the tools it manages first on PATH and, in the
-background, downloads the missing ones that a resolver in `[resolve] order` needs. Startup
-and the player never wait for a download; an acquisition that runs before its tool has
-landed fails that attempt and is retried later.
+the beatportdl binary; party mode's tunnel runs cloudflared. `hub run` puts the tools it
+manages first on PATH and, in the background, downloads the missing ones that a resolver
+in `[resolve] order` needs, and cloudflared when party mode runs a tunnel. Startup and the
+player never wait for a download; an acquisition that runs before its tool has landed
+fails that attempt and is retried later, and the tunnel starts once cloudflared is there.
 
 - **Where**: `[tools] dir`, default `<data_dir>/tools`, as `<tool>/<version>/` with a
   `manifest.json`. Meant for one hub process.
 - **Verification**: every download is a pinned build checked against its SHA-256 before
-  anything is unpacked; ffmpeg and Deno are then run once (`-version`); beatportdl is never
-  run as a check. `hub tools status` reports an install as verified when its files match
+  anything is unpacked; ffmpeg, Deno and cloudflared are then run once (`-version`,
+  `--version`); beatportdl is never run as a check. `hub tools status` reports an install as verified when its files match
   the manifest by name and size.
 - **prefer_system** (default true): a tool already on PATH wins, and Deno is not
   downloaded when Node.js is on PATH. `[tools.<name>] path` points at your own
@@ -402,10 +407,37 @@ landed fails that attempt and is retried later.
   downloads (use `hub tools install`).
 - `hub tools status` shows what is used; `hub check-config` reports missing tools without
   downloading; `hub tools update` moves managed installs to the pinned version.
+  `hub tools install` without names downloads every enabled tool, cloudflared (about
+  55 MB) included; `[tools.cloudflared] enabled = false` leaves it out.
 
 The hub orchestrates tools you installed with accounts and plans you hold; it removes no
 copy protection. The services' terms still apply to you: see
 [docs/download-layer.md](docs/download-layer.md#legal-and-terms-of-service).
+
+## Party mode
+
+Song requests from the dance floor. Guests scan a QR code, give their name, and search
+and request songs on their phone; the requests become the **Requests** playlist on the
+players (first in the tree, ordered by votes, with who asked and their message in the
+comment column), and their audio is fetched the moment they are requested. A DJ page on
+the hub's computer moderates: decline, pin, mark played, block a guest, pause requests,
+announce, start a new party.
+
+```sh
+uv run hub run --party        # or [party] enabled = true
+```
+
+The hub prints the DJ link (`http://127.0.0.1:8771/dj?t=...`, which signs you in: keep it
+to yourself) and, once the tunnel is up, the guest link with its QR code. The poster at
+`http://127.0.0.1:8771/dj/poster` shows the QR code for printing or a screen.
+
+The guest page reaches the phones through a [cloudflared](https://github.com/cloudflare/cloudflared)
+tunnel: cloudflared on this computer connects out to Cloudflare (port 7844), so nothing
+is opened for incoming traffic and guests can use the venue's Wi-Fi or mobile data. A
+quick tunnel needs no account but gets a new address at every start; a named tunnel on
+your own domain keeps one. The DJ page answers on 127.0.0.1 only and is never tunnelled.
+[docs/party.md](docs/party.md) has the configuration, the tunnel modes, what guests and
+the DJ see, the HTTP API and the security model.
 
 ## Docker
 
@@ -472,6 +504,11 @@ docker compose logs -f hub
   better choice at a gig. Engine OS does not support WPA3-only networks: use WPA2 or
   WPA2/WPA3 mixed mode. A small travel router gives the hub and the player their own
   network anywhere.
+- **Party mode** needs no incoming port: cloudflared connects out to Cloudflare on port
+  7844 (TCP with the default `http2`, UDP with `quic`). A network that lets only web
+  traffic out blocks it ([docs/party.md](docs/party.md#when-the-network-is-strict)). With
+  `[party] lan = true`, allow TCP 8770 (the guest page) from the LAN. The DJ page (8771)
+  listens on 127.0.0.1 only.
 - **One EAAS host per machine**: never run the hub on a computer where Engine DJ, another
   EAAS source (eaasd, eaas-probe, a reference server) or a second hub runs. They use the
   same ports; the discovery socket is shared, so players would see both, and hub-edge
@@ -569,3 +606,8 @@ cd edge && go vet ./... && go test ./...  # hub-edge, including edge/e2e
   hub-edge. Keep `.env`, `data/` and YouTube cookie files private.
 - Downloaders run without a shell, with track metadata passed as single arguments, and
   yt-dlp never fetches code from the network unless you allow it (`remote_components`).
+- Party mode puts its guest page on the internet while the tunnel runs. That server
+  serves only the guest page and its API, treats everything it receives as hostile
+  (limits per guest and per address, strict bodies and headers, no HTML from guests) and
+  never moderates; the DJ page is a second server on 127.0.0.1 only, behind the DJ token.
+  See [docs/party.md](docs/party.md#security).

@@ -6,6 +6,14 @@ search rows (``core/display.py``), artwork thumbnails (``core/artwork.py``), blo
 for GetTrack and the media endpoint, Wanted, History (``core/plays.py``), the Downloads of
 ``hub get`` (``core/downloads.py``), and the change feed (``core/changes.py``).
 
+Party mode (``hub/party``, docs/party.md) plugs in through ``set_party``: the party's
+``RequestsSource`` becomes the Requests playlist, first in the tree, its rows in queue
+order with the party's text before each row's own comment, and every load is reported to
+it. ``HubCore`` is the party's ``PartyCore``: a request goes into the catalog and to the
+resolvers (``party_acquire``: ready at once, or on Wanted with its acquisition queued), and
+acquisition results refresh the Requests list. A failing or slow party never fails or
+holds up a player's call.
+
 Every call answers within its budget from what is cached or already known. Provider calls
 that overrun keep going in the background (the registry and the artwork service own them)
 and land in the caches for the next call. Wire ids come from ``IdRegistry`` only, so they
@@ -103,6 +111,8 @@ from hub.core.sources import TrackSources
 from hub.core.text import normalize_query, sanitize, strip_accents
 from hub.core.trackmeta import MatchedMetadata, TrackMetadata, apply_metadata
 from hub.core.tree import (
+    REQUESTS_REF,
+    REQUESTS_TITLE,
     WANTED_REF,
     ProviderTrees,
     assemble_tree,
@@ -111,6 +121,7 @@ from hub.core.tree import (
     played_day_ref,
 )
 from hub.core.wanted import WantedList, WantedStatus
+from hub.party.models import Availability, PlayerRow, RequestsSource
 from hub.providers.base import PerformanceSource, ProviderError, ProviderPerformance
 from hub.resolve.base import (
     AUDIO_EXTENSIONS,
@@ -146,6 +157,21 @@ _CACHE_RESOLVER = "cache"
 _FACET_FIELDS: tuple[FilterField, ...] = ("genre", "artist", "album", "bpm", "key")
 _FACET_LIMIT = 500
 _MAX_NOTE_CHARS = 240
+_READ_CHUNK = 500  # bound parameters per IN (...) list
+# The party's text in a Requests row's comment column, at most (guests' names and
+# messages are in it; the row's own comment follows).
+_MAX_PARTY_COMMENT_CHARS = 200
+_PARTY_SEPARATOR = " · "
+# Bidirectional embeddings, overrides and isolates: in a guest's name they would reverse
+# the rest of the row's comment on the player's screen.
+_BIDI_CONTROL_RE = re.compile("[\u202a-\u202e\u2066-\u2069]")
+# Wanted's statuses as the party shows a request's audio.
+_AVAILABILITY_OF: dict[str, Literal["ready", "fetching", "failed"]] = {
+    "wanted": "fetching",
+    "preparing": "fetching",
+    "failed": "failed",
+    "resolved": "ready",
+}
 
 Hit = tuple[str, AudioSource]
 
@@ -284,6 +310,26 @@ def _camelot_order(key: MusicalKey) -> tuple[int, int]:
     return key.number, 0 if key.minor else 1
 
 
+def _with_party_comment(party: str | None, own: str | None) -> str | None:
+    """A Requests row's comment column: the party's text ("NEXT · 3 votes · Anna"), then
+    the row's own comment ("[SP] ← YT"). Both sanitized: guests wrote part of it."""
+    head = sanitize(_BIDI_CONTROL_RE.sub("", party or ""), max_len=_MAX_PARTY_COMMENT_CHARS)
+    tail = sanitize(own)
+    if head and tail:
+        return f"{head}{_PARTY_SEPARATOR}{tail}"
+    return head or tail or None
+
+
+def _party_comments(rows: Iterable[object]) -> dict[str, str]:
+    """``ref -> party text`` of the Requests rows that carry one (first row per ref)."""
+    out: dict[str, str] = {}
+    for row in rows:
+        ref, comment = getattr(row, "ref", None), getattr(row, "comment", None)
+        if isinstance(ref, str) and isinstance(comment, str) and comment and ref not in out:
+            out[ref] = comment
+    return out
+
+
 class HubCore:
     """``CoreAPI`` implementation. ``start()`` after the registry and the resolver chain
     have started; ``stop()`` before them. The components passed in are owned by the
@@ -308,6 +354,11 @@ class HubCore:
     # Audio sources recorded closer together than this share one content change.
     rows_debounce_s: ClassVar[float] = 1.0
     test_tracks_poll_s: ClassVar[float] = 5.0  # how soon "hub test-m4a" shows up
+    # Party mode: a call into the party (its count, its rows, a load) is waited for this
+    # long at most; a load it is told about keeps going in the background past it.
+    party_timeout_s: ClassVar[float] = 1.0
+    # A guest's request asks the resolvers this long at most (the guest page waits).
+    party_resolve_s: ClassVar[float] = 1.5
 
     def __init__(
         self,
@@ -413,6 +464,9 @@ class HubCore:
         self._rows_timer: asyncio.TimerHandle | None = None
         # The registered hub test files (testtracks.fingerprint), polled.
         self._test_files: tuple[tuple[str, int, int], ...] = ()
+        # Party mode (set_party): the Requests playlist's rows, and its title.
+        self._party: RequestsSource | None = None
+        self._party_title = REQUESTS_TITLE
 
     @property
     def trees(self) -> ProviderTrees:
@@ -764,6 +818,7 @@ class HubCore:
             (pid, self._trees.title(pid), self._trees.subtree(pid))
             for pid in self._trees.folder_providers()
         ]
+        requests = await self._requests_entry()
         history = await self._history.list()
         wanted_count = await self._wanted.count()
         played = await self._plays.days()
@@ -779,6 +834,7 @@ class HubCore:
             played=played,
             tests=len(tests) if tests or self._config.debug.test_tracks else None,
             downloads=downloads,
+            requests=requests,
         )
         previous = self._snapshot
         self._snapshot = nodes
@@ -815,13 +871,17 @@ class HubCore:
         wanted_filters = engine_filters(filters)
         if unsatisfiable(wanted_filters):
             return []  # e.g. a key index that does not exist: Engine DJ lists nothing
+        # The party's text per row of the Requests list (filled by _node_tracks).
+        comments: dict[str, str] = {}
         if playlist_id is None or playlist_id in COLLECTION_IDS:
-            tracks, context, record = await self._collection_tracks(deadline)
+            tracks, context, record = await self._collection_tracks(deadline, comments=comments)
         else:
             resolved = await self._ids.resolve(playlist_id)
             if resolved is None or resolved[0] != "node":
                 return []
-            tracks, context, record = await self._node_tracks(resolved[1], deadline)
+            tracks, context, record = await self._node_tracks(
+                resolved[1], deadline, comments=comments
+            )
         if wanted_filters:
             # On the values the rows show (a player's analysis, a match): Match works for
             # tracks the provider had no BPM or key for.
@@ -829,24 +889,40 @@ class HubCore:
             tracks = [t for t in tracks if t.ref in shown]
         tracks = _dedupe(tracks)
         if sort:
-            tracks = sort_tracks(tracks, sort, comment=await self._comment_sort(tracks, sort))
+            tracks = sort_tracks(
+                tracks, sort, comment=await self._comment_sort(tracks, sort, comments)
+            )
         tracks = tracks[: self._list_limit(page_size)]
-        return await self._views(tracks, deadline=deadline, record=record, context=context)
+        return await self._views(
+            tracks, deadline=deadline, record=record, context=context, comments=comments
+        )
 
-    async def _collection_tracks(self, deadline: float) -> tuple[list[Track], str | None, bool]:
+    async def _collection_tracks(
+        self, deadline: float, *, comments: dict[str, str] | None = None
+    ) -> tuple[list[Track], str | None, bool]:
         """Engine's collection: the list of ``browse.collection`` (normally the Local
         provider's "All tracks", the playable library)."""
         ref = self._collection_ref()
         if ref is None:
             return [], None, False
-        return await self._node_tracks(ref, deadline)
+        return await self._node_tracks(ref, deadline, comments=comments)
 
-    async def _node_tracks(self, ref: str, deadline: float) -> tuple[list[Track], str | None, bool]:
+    async def _node_tracks(
+        self, ref: str, deadline: float, *, comments: dict[str, str] | None = None
+    ) -> tuple[list[Track], str | None, bool]:
         """``(tracks, catalog context, record)`` for a node ref. ``record`` is False for
-        lists read from the catalog itself (history entries, Wanted, History days)."""
+        lists read from the catalog itself (history entries, Wanted, History days, the
+        party's Requests). For Requests, ``comments`` receives the party's text per ref,
+        which goes before each row's own comment."""
         per_list = self._per_list()
         hub = parse_hub_ref(ref)
         if hub is not None:
+            if hub.kind == "requests":
+                rows = (await self._requests_rows())[:per_list]
+                if comments is not None:
+                    comments.update(_party_comments(rows))
+                # The context names the list, so thumbnails that land late refresh it.
+                return await self._from_catalog([r.ref for r in rows]), REQUESTS_REF, False
             if hub.kind == "history_entry" and hub.query_norm is not None:
                 entry = await self._history.get(hub.query_norm)
                 refs = entry.track_refs if entry is not None else []
@@ -956,10 +1032,12 @@ class HubCore:
         deadline: float,
         record: bool,
         context: str | None,
+        comments: Mapping[str, str] | None = None,
     ) -> list[TrackView]:
         """Wire ids, the catalog (before returning: GetTrack answers from it), artwork for
         the first rows within the remaining budget, every row's artwork id (from the
-        thumbnail cache, after those fetches), then the display rules."""
+        thumbnail cache, after those fetches), then the display rules. ``comments``
+        (ref -> text) goes before a row's own comment (the party's Requests)."""
         storable = [t for t in tracks if _is_utf8(t.ref)]
         if len(storable) != len(tracks):
             self._log.warning(
@@ -990,17 +1068,19 @@ class HubCore:
             image = None
             if position < rows and track.artwork is not None:
                 image = art.get(artwork_key(track.artwork))
-            views.append(
-                self._row(
-                    apply_metadata(track, matched.get(track.ref)),
-                    wire_id,
-                    tags[track.provider],
-                    image,
-                    versions,
-                    source=sources.get(track.ref),
-                    analysis=analysed.get(track.ref),
-                )
+            view = self._row(
+                apply_metadata(track, matched.get(track.ref)),
+                wire_id,
+                tags[track.provider],
+                image,
+                versions,
+                source=sources.get(track.ref),
+                analysis=analysed.get(track.ref),
             )
+            note = comments.get(track.ref) if comments else None
+            if note:
+                view = view.model_copy(update={"comment": _with_party_comment(note, view.comment)})
+            views.append(view)
         return views
 
     def _row(
@@ -1074,17 +1154,24 @@ class HubCore:
             self._rows_changed(track_ref)
 
     async def _comment_sort(
-        self, tracks: Sequence[Track], sort: Sequence[SortSpec]
+        self,
+        tracks: Sequence[Track],
+        sort: Sequence[SortSpec],
+        comments: Mapping[str, str] | None = None,
     ) -> Callable[[Track], str | None] | None:
-        """The comment column of each track, for a sort by comment; None without one."""
+        """The comment column of each track, for a sort by comment; None without one.
+        ``comments``: the party's text that goes before it (Requests rows)."""
         if not any(spec.field == "comment" for spec in sort):
             return None
         sources = await self._sources_of(tracks)
         display = self._config.display
         trees = self._trees
+        party = comments or {}
 
         def comment(track: Track) -> str | None:
-            return display_comment(trees.tag(track.provider), sources.get(track.ref), display)
+            own = display_comment(trees.tag(track.provider), sources.get(track.ref), display)
+            note = party.get(track.ref)
+            return _with_party_comment(note, own) if note else own
 
         return comment
 
@@ -1396,6 +1483,7 @@ class HubCore:
             decoded={"track_id": track_id, "ref": ref},
         )
         await self._record_play(ref, peer)
+        await self._party_loaded(ref, peer)
 
     async def _record_play(self, ref: str, peer: str | None) -> None:
         """Add the load to today's History playlist and refresh it (debounced, like row
@@ -1519,7 +1607,15 @@ class HubCore:
             return None
 
     async def _on_stream_result(self, track: Track, note: str | None) -> None:
-        """A stream on load is complete (``note`` None) or was given up."""
+        """A stream on load is complete (``note`` None) or was given up. Either changes
+        what the party shows for the track (its availability)."""
+        try:
+            await self._stream_result(track, note)
+        finally:
+            if self._party is not None:
+                self.party_changed()
+
+    async def _stream_result(self, track: Track, note: str | None) -> None:
         if note is None:
             # Its source was recorded when its audio was acquired; the rows showing it
             # are refreshed now that it plays from the cache.
@@ -1863,7 +1959,15 @@ class HubCore:
 
     async def on_prepare_outcome(self, track: Track, outcome: PrepareOutcome) -> None:
         """``ResolverChain(on_outcome=...)``: reflect a prepare run in Wanted, and
-        remember where the audio of a resolved track came from."""
+        remember where the audio of a resolved track came from. During a party, the
+        Requests list is refreshed too (a request's availability is in its comment)."""
+        try:
+            await self._prepare_outcome(track, outcome)
+        finally:
+            if self._party is not None:
+                self.party_changed()
+
+    async def _prepare_outcome(self, track: Track, outcome: PrepareOutcome) -> None:
         ref = getattr(outcome, "track_ref", None) or track.ref
         status = getattr(outcome, "status", None)
         if status == "resolved" and ref == track.ref:
@@ -1893,6 +1997,185 @@ class HubCore:
             return
         if new == "resolved":
             self._wanted_changed()
+
+    # -- party mode (hub/party): the Requests playlist and PartyCore -----------------------
+
+    def set_party(self, source: RequestsSource | None, *, title: str) -> None:
+        """Party mode on (``source``: the party's Requests) or off (None). The tree is
+        rebuilt: the Requests playlist, titled ``title`` (``[party] playlist_title``),
+        comes first while a party is set."""
+        self._party = source
+        self._party_title = sanitize(title) or REQUESTS_TITLE
+        self.party_changed()
+
+    async def _requests_entry(self) -> tuple[str, int] | None:
+        """``(title, rows)`` of the Requests playlist for the tree; None without a party.
+        A party that cannot count shows an empty list rather than no tree at all."""
+        party = self._party
+        if party is None:
+            return None
+        count = 0
+        try:
+            async with asyncio.timeout(self.party_timeout_s):
+                value = await party.player_count()
+            if isinstance(value, int) and not isinstance(value, bool):
+                count = value
+        except TimeoutError:
+            self._log.warning("the party did not count its requests in time")
+        except Exception:
+            self._log.exception("could not count the party's requests")
+        return self._party_title, count
+
+    async def _requests_rows(self) -> list[PlayerRow]:
+        """The Requests playlist's rows in queue order; empty without a party or when the
+        party fails (a player's list never fails for it)."""
+        party = self._party
+        if party is None:
+            return []
+        try:
+            async with asyncio.timeout(self.party_timeout_s):
+                rows = await party.player_list()
+            return [row for row in rows if isinstance(getattr(row, "ref", None), str)]
+        except TimeoutError:
+            self._log.warning("the party did not list its requests in time")
+        except Exception:
+            self._log.exception("could not list the party's requests")
+        return []
+
+    async def _party_loaded(self, ref: str, peer: str | None) -> None:
+        """Tell the party a player loaded ``ref`` (a request is played). It runs in the
+        background and is waited for briefly: a slow party never holds up the player."""
+        party = self._party
+        if party is None:
+            return
+        try:
+            task = self._background.spawn(
+                self._tell_party_loaded(party, ref, peer), name=f"party: {ref} loaded"
+            )
+            await asyncio.wait({task}, timeout=self.party_timeout_s)
+        except Exception:
+            self._log.exception("could not tell the party about the load of %s", ref)
+
+    async def _tell_party_loaded(self, party: RequestsSource, ref: str, peer: str | None) -> None:
+        try:
+            await party.on_loaded(ref, peer)
+        except Exception:
+            self._log.exception("the party failed on the load of %s", ref)
+
+    def party_changed(self) -> None:
+        """``PartyCore``: the Requests list changed. One content change for it, with the
+        row changes of the next ``rows_debounce_s``, and the tree's count follows (a count
+        is no hierarchy change)."""
+        try:
+            self._lists_changed(REQUESTS_REF)
+            self._mark_tree_dirty()
+        except Exception:
+            self._log.exception("could not announce the Requests list")
+
+    async def party_shown(self, tracks: Sequence[Track]) -> list[Track]:
+        """``PartyCore``: the BPM and key the players' rows show for ``tracks``."""
+        return await self._shown(tracks)
+
+    async def party_lookup(self, ref: str) -> Track | None:
+        """``PartyCore``: the catalog's track for ``ref``, or None."""
+        try:
+            return await self._catalog.get(ref)
+        except Exception:
+            self._log.exception("catalog lookup of %r failed", sanitize(ref, max_len=200))
+            return None
+
+    def provider_title(self, provider_id: str) -> str:
+        """``PartyCore``: a provider's display name, its id when unknown."""
+        try:
+            return self._trees.title(provider_id) or provider_id
+        except Exception:
+            return provider_id
+
+    async def party_availability(self, tracks: Sequence[Track]) -> dict[str, Availability]:
+        """``PartyCore``: whether each track's audio is there, from what is known without
+        asking a provider or resolver: playable tracks and tracks with a recorded audio
+        source are ready, then Wanted says fetching, failed (with its note) or ready, else
+        unknown. Batched reads; never raises (unknown for whatever could not be read)."""
+        out: dict[str, Availability] = {}
+        try:
+            await self._availability(tracks, out)
+        except Exception:
+            self._log.exception("looking up the availability of %d tracks failed", len(tracks))
+        unknown = Availability("unknown")
+        return {track.ref: out.get(track.ref, unknown) for track in tracks}
+
+    async def _availability(self, tracks: Sequence[Track], out: dict[str, Availability]) -> None:
+        ready = Availability("ready")
+        pending: list[str] = []
+        for track in tracks:
+            if track.playable or track.provider == testtracks.TEST_PROVIDER:
+                out[track.ref] = ready
+            elif _is_utf8(track.ref):  # anything else cannot be in the database
+                pending.append(track.ref)
+        pending = [ref for ref in dict.fromkeys(pending) if ref not in out]
+        if not pending:
+            return
+        for ref in await self._sources.get_many(pending):
+            out[ref] = ready
+        rest = [ref for ref in pending if ref not in out]
+        for start in range(0, len(rest), _READ_CHUNK):
+            chunk = rest[start : start + _READ_CHUNK]
+            marks = ",".join("?" * len(chunk))
+            rows = await self._db.fetchall(
+                f"SELECT ref, status, note FROM wanted WHERE ref IN ({marks})", chunk
+            )
+            for row in rows:
+                status = _AVAILABILITY_OF.get(row["status"])
+                if status is None:
+                    continue
+                note = sanitize(row["note"], max_len=_MAX_NOTE_CHARS) or None
+                out[row["ref"]] = Availability(status, note if status == "failed" else None)
+
+    async def party_acquire(self, track: Track) -> Availability:
+        """``PartyCore``: a guest requested ``track``. Into the catalog (context
+        ``hub/requests``, so its row changes refresh the Requests list); ready when it is
+        playable or a resolver has its audio now (asked for ``party_resolve_s`` at most,
+        no eager acquisition: the guest page waits); else onto Wanted with its acquisition
+        queued at once, whatever ``[resolve] prepare_on_wanted`` says (fetching). Never
+        raises: unknown when something failed."""
+        try:
+            return await self._party_acquire(track)
+        except Exception:
+            self._log.exception("could not get the requested %s", track.ref)
+            return Availability("unknown")
+
+    async def _party_acquire(self, track: Track) -> Availability:
+        await self._catalog.put_many([track], context=REQUESTS_REF)
+        if track.playable:
+            return Availability("ready")
+        hit = await self._party_resolve(track)
+        if hit is not None:
+            resolver_id, source = hit
+            await self._mark_resolved(track.ref)
+            await self._note_source(track, served_by(resolver_id, source))
+            return Availability("ready")
+        await self._wanted_miss(track, prepare=False)
+        try:
+            if not self._resolvers.enqueue_prepare(track):
+                self._log.info("%s stays on Wanted: the acquisition queue is full", track.ref)
+        except Exception:
+            self._log.exception("could not queue %s for preparation", track.ref)
+        return Availability("fetching")
+
+    async def _party_resolve(self, track: Track) -> Hit | None:
+        """The resolver chain's hit for ``track`` within ``party_resolve_s`` (bounded like
+        GetTrack's), or None."""
+        budget = max(0.0, min(self.party_resolve_s, self._config.eaas.resolve_budget_ms / 1000))
+        try:
+            return self._usable(
+                await self._bounded(self._resolvers.resolve(track, budget_s=budget), budget),
+                track,
+            )
+        except TimeoutError:
+            self._log.warning("the resolver chain overran its %.2f s for %s", budget, track.ref)
+        except Exception:
+            self._log.exception("resolving the requested %s failed", track.ref)
+        return None
 
     # -- /health -------------------------------------------------------------------------
 

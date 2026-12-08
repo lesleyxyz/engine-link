@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!--
+  Party mode: the guest page (docs/party.md, "What guests see"). Served at / by the guest
+  server, on the internet through the tunnel. The CSP allows only this origin's scripts
+  and styles: no inline script, no style attribute, no event-handler attribute here.
+  app.js fills the page; every text from the server goes in with textContent.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f0a1f">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<title>Song requests</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<p id="offline" class="offline" role="status" hidden>Offline. Trying again…</p>
+
+<main id="loading" class="screen loading" aria-busy="true">
+  <div class="spinner" aria-hidden="true"></div>
+  <p id="loading-text" class="loading-text">Loading…</p>
+  <noscript><p class="loading-text">This page needs JavaScript.</p></noscript>
+</main>
+
+<main id="join" class="screen join" hidden>
+  <div class="join-card">
+    <img class="join-logo" src="/assets/icon.svg" alt="" width="88" height="88">
+    <h1 id="join-title" class="party-title">Song requests</h1>
+    <p class="join-lead">Request a song for the dance floor</p>
+    <form id="join-form" class="join-form" novalidate>
+      <label for="join-name" class="join-label">What's your name?</label>
+      <input id="join-name" class="field" name="name" type="text" maxlength="24"
+             autocomplete="nickname" autocapitalize="words" spellcheck="false"
+             enterkeyhint="go" required aria-describedby="join-error">
+      <button id="join-button" class="btn btn-primary btn-big" type="submit">Join</button>
+      <p id="join-error" class="form-error" role="alert" hidden></p>
+    </form>
+    <p id="join-nocode" class="nocode" role="alert" hidden>Scan the QR code at the party to join.</p>
+    <p class="how">Search for a song, request it, and give a +1 to what others asked for. The DJ sees the list.</p>
+  </div>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <div class="topbar-row">
+      <h1 id="party-title" class="party-title party-title-small">Song requests</h1>
+      <button id="me-button" class="me" type="button">
+        <span id="me-name" class="me-name"></span>
+        <svg class="me-edit" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+        </svg>
+      </button>
+    </div>
+    <div id="tabs" class="tabs" role="tablist" aria-label="Sections">
+      <button id="tab-search" class="tab" type="button" role="tab" aria-controls="panel-search" aria-selected="true">Search</button>
+      <button id="tab-queue" class="tab" type="button" role="tab" aria-controls="panel-queue" aria-selected="false" tabindex="-1">Queue <span id="queue-count" class="tab-count"></span></button>
+      <button id="tab-tonight" class="tab" type="button" role="tab" aria-controls="panel-tonight" aria-selected="false" tabindex="-1">Tonight</button>
+    </div>
+  </header>
+
+  <div class="banners" aria-live="polite">
+    <div id="banner-celebrate" class="banner banner-celebrate" role="alert" hidden>
+      <div class="banner-body">
+        <p class="banner-title">Your song is up!</p>
+        <p id="celebrate-text" class="banner-text"></p>
+      </div>
+      <button id="celebrate-close" class="banner-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="banner-next" class="banner banner-next" hidden>
+      <p class="banner-body"><span class="banner-title">You're next!</span> <span id="next-text" class="banner-text"></span></p>
+    </div>
+    <div id="banner-paused" class="banner banner-paused" hidden>
+      <p class="banner-body"><span class="banner-title">Requests are paused</span> <span class="banner-text">You can still search and vote.</span></p>
+    </div>
+    <div id="banner-blocked" class="banner banner-blocked" hidden>
+      <p class="banner-body"><span class="banner-title">Requests are off for you tonight.</span></p>
+    </div>
+    <div id="banner-announce" class="banner banner-announce" hidden>
+      <div class="banner-body">
+        <p class="banner-kicker">From the DJ</p>
+        <p id="announce-text" class="banner-text announce-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <section id="panel-search" class="panel" role="tabpanel" aria-labelledby="tab-search">
+    <form id="search-form" class="search" role="search">
+      <label for="search-input" class="visually-hidden">Search for a song</label>
+      <input id="search-input" class="field search-field" type="search" maxlength="80"
+             placeholder="Artist or song" autocomplete="off" autocorrect="off"
+             autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    </form>
+    <p id="limits-search" class="limits"></p>
+    <p id="search-status" class="status" role="status">Find a song: type an artist or a title.</p>
+    <ul id="results" class="cards" aria-label="Search results"></ul>
+  </section>
+
+  <section id="panel-queue" class="panel" role="tabpanel" aria-labelledby="tab-queue" hidden>
+    <div id="now-card" class="now" hidden>
+      <p class="now-kicker">Now playing</p>
+      <div id="now-body" class="now-body"></div>
+    </div>
+    <p id="limits-queue" class="limits"></p>
+    <h2 class="section-title">Queue</h2>
+    <ol id="queue-list" class="cards" aria-label="Queue"></ol>
+    <p id="queue-empty" class="empty" hidden>Nothing in the queue yet. Be the first: search for a song.</p>
+    <div id="mine-section" hidden>
+      <h2 class="section-title">My requests</h2>
+      <ul id="mine-list" class="cards" aria-label="My requests"></ul>
+    </div>
+  </section>
+
+  <section id="panel-tonight" class="panel" role="tabpanel" aria-labelledby="tab-tonight" hidden>
+    <h2 class="section-title">Played tonight</h2>
+    <ol id="played-list" class="cards" aria-label="Played tonight"></ol>
+    <p id="played-empty" class="empty" hidden>Nothing from the requests played yet.</p>
+  </section>
+</div>
+
+<dialog id="request-sheet" class="sheet" aria-labelledby="request-sheet-title">
+  <form id="request-form" class="sheet-inner" novalidate>
+    <h2 id="request-sheet-title" class="sheet-title">Request this song?</h2>
+    <div id="request-track" class="sheet-track"></div>
+    <div id="request-message-wrap" class="sheet-field">
+      <label for="request-message" class="sheet-label">A message for the DJ <span class="optional">(optional)</span></label>
+      <textarea id="request-message" class="field textarea" rows="2" maxlength="80"
+                placeholder="For Jan's birthday!" aria-describedby="request-counter"></textarea>
+      <p id="request-counter" class="counter" aria-live="polite">0/80</p>
+    </div>
+    <p id="request-error" class="form-error" role="alert" hidden></p>
+    <div class="sheet-actions">
+      <button id="request-cancel" class="btn" type="button">Cancel</button>
+      <button id="request-send" class="btn btn-primary" type="submit" autofocus>Send request</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="name-sheet" class="sheet" aria-labelledby="name-sheet-title">
+  <form id="name-form" class="sheet-inner" novalidate>
+    <h2 id="name-sheet-title" class="sheet-title">Your name</h2>
+    <div class="sheet-field">
+      <label for="name-input" class="visually-hidden">Your name</label>
+      <input id="name-input" class="field" type="text" maxlength="24" autocomplete="nickname"
+             autocapitalize="words" spellcheck="false" enterkeyhint="done">
+    </div>
+    <p id="name-error" class="form-error" role="alert" hidden></p>
+    <div class="sheet-actions">
+      <button id="name-cancel" class="btn" type="button">Cancel</button>
+      <button id="name-save" class="btn btn-primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

@@ -7,9 +7,9 @@
 # that provider or resolver.
 #
 # SECRETS NEVER GO IN THIS FILE. The Beatport username and password, the Beatport token, the
-# Spotify login and cookie come from the environment, the OS keyring or <data_dir>/secrets.json, and
-# this file has no key for any of them. Store them with `hub secrets set NAME`; see
-# docs/credentials.md.
+# Spotify login and cookie, and the Cloudflare tunnel token of party mode come from the
+# environment, the OS keyring or <data_dir>/secrets.json, and this file has no key for any
+# of them. Store them with `hub secrets set NAME`; see docs/credentials.md.
 #
 # Windows paths: a TOML "string" treats backslashes as escapes. Write 'D:\Music' (single
 # quotes: a literal string) or "D:/Music".
@@ -212,9 +212,11 @@ data_dir = "data"
 
 # ---------------------------------------------------------------------------------------
 [tools]
-# ffmpeg, deno and beatportdl, which the ytdlp, ytmatch and beatportdl resolvers run.
+# ffmpeg, deno and beatportdl, which the ytdlp, ytmatch and beatportdl resolvers run, and
+# cloudflared, which party mode's tunnel runs ([party.tunnel]).
 # `hub run` puts the installed ones first on PATH and downloads missing ones in the
-# background (only those a resolver in [resolve] order needs; startup never waits).
+# background (only those a resolver in [resolve] order needs, and cloudflared when party
+# mode runs a tunnel without [party.tunnel] binary; startup never waits).
 # Downloads are pinned builds, checked against their SHA-256 before anything is unpacked,
 # and installed to <dir>/<tool>/<version>/ with a manifest.json. `hub tools status` shows
 # where each tool comes from; `hub tools install` / `hub tools update` do it by hand.
@@ -232,13 +234,14 @@ data_dir = "data"
 # Size caps for one download and for everything taken out of its archive, in bytes.
 # max_download_bytes = 536870912
 # max_extract_bytes = 1073741824
-# Run "<tool> -version" once after verifying a download (never for beatportdl).
+# Run "<tool> -version" (or --version) once after verifying a download (never for
+# beatportdl).
 # smoke_check = true
 # smoke_timeout_s = 30.0
 # After a failed download, wait this long before trying again, in seconds.
 # retry_after_s = 900.0
 
-# Per tool: [tools.ffmpeg], [tools.deno], [tools.beatportdl].
+# Per tool: [tools.ffmpeg], [tools.deno], [tools.beatportdl], [tools.cloudflared].
 # [tools.ffmpeg]
 # false: never located or downloaded by the hub.
 # enabled = true
@@ -320,6 +323,84 @@ order = ["local", "cache", "beatportdl", "ytdlp", "ytmatch"]
 # list_timeout_s = 180.0
 # Tracks taken from one link, at most.
 # max_tracks = 2000
+
+# ---------------------------------------------------------------------------------------
+[party]
+# Party mode: song requests from the dance floor (docs/party.md). Guests scan a QR code,
+# give their name, search and request songs from their phone; the requests become the
+# Requests playlist on the players (first in the tree, ordered by votes) and their audio
+# is fetched at once. The DJ page on this computer moderates. The guest page reaches the
+# guests' phones through a cloudflared tunnel ([party.tunnel]).
+# true: on at every `hub run`. `hub run --party` turns it on for one run.
+# enabled = false
+# The party's title on every page (1 to 60 characters; the DJ page can rename it), and the
+# playlist's title on the players (1 to 40 characters).
+# title = "Song requests"
+# playlist_title = "Requests"
+# The guest page listens on 127.0.0.1:<guest_port>, the tunnel's origin. 0: any free port.
+# guest_port = 8770
+# The DJ page and the poster listen on 127.0.0.1:<dj_port> only and are never tunnelled.
+# The DJ link that signs you in is printed on hub run's console, never in the log.
+# dj_port = 8771
+# Also serve the guest page on the LAN (on [server] bind_ip, or every interface when it
+# is unset), for guests on this network. Allow TCP <guest_port> in from the LAN.
+# lan = false
+# Guests join with the party code the QR link carries (?k=<code>); a new party gets a new
+# code. false: anyone with the address can join.
+# require_code = true
+# The providers guests search. Empty: every provider that searches.
+# search_providers = ["engine", "local", "beatport", "spotify"]
+# Results a guest sees per search (1-100), and how long a search waits for the providers,
+# in milliseconds (200-15000). Providers that answer later show on the page's second try.
+# max_results = 30
+# search_deadline_ms = 2500
+# Searches per guest per minute (1-600).
+# searches_per_minute = 30
+# Requests of one guest waiting to be played, at most (1-50), and the seconds between two
+# requests of a guest (0-3600; withdrawing a request does not reset it). Upvotes are free.
+# max_open_per_guest = 3
+# cooldown_s = 45
+# A message with a request ("for Jan's birthday!"), shown to the DJ and in the player's
+# comment column; at most max_message_chars characters (1-280).
+# allow_messages = true
+# max_message_chars = 80
+# Guests see who requested what, and each other's messages (the DJ always sees both).
+# show_requesters = true
+# show_messages = false
+# A request loaded onto a deck (the same song from any provider) is marked played.
+# mark_played_on_load = true
+# Leave out tracks a provider marks explicit (Spotify does).
+# hide_explicit = false
+# Names and messages containing one of these (ignoring case) are refused.
+# blocked_words = []
+# Open the DJ page in a browser when the hub starts.
+# open_browser = false
+
+[party.tunnel]
+# The cloudflared tunnel that puts the guest page on the internet. cloudflared keeps
+# outgoing connections to Cloudflare (port 7844); nothing has to be opened for incoming
+# traffic. It is downloaded like ffmpeg ([tools.cloudflared]) unless `binary` is set.
+# "quick": a free https://<random>.trycloudflare.com address, no account; it changes at
+# every start, so show the poster page (/dj/poster, it follows the address) or print it
+# once the hub runs. "named": a tunnel of your Cloudflare account with a fixed hostname;
+# its token is the secret party.tunnel_token (`hub secrets set party.tunnel_token`).
+# "off": no tunnel; with lan = true the QR code carries the LAN address.
+# mode = "quick"
+# "http2" (TCP 7844), "quic" (UDP 7844) or "auto" (quic, else http2).
+# protocol = "http2"
+# named: the public hostname you routed to http://127.0.0.1:<guest_port> in Cloudflare's
+# dashboard (the links and the QR code use it).
+# hostname = "requests.example.com"
+# cloudflared itself. Unset: [tools.cloudflared], then cloudflared on PATH. A relative
+# path is relative to this file.
+# binary = 'C:\Tools\cloudflared.exe'
+# Seconds for cloudflared to register a connection before it is restarted.
+# ready_timeout_s = 45.0
+# The first restart delay after a failure, doubling up to restart_max_s, in seconds.
+# restart_initial_s = 2.0
+# restart_max_s = 60.0
+# How long a graceful stop may take before it is killed, in seconds.
+# stop_timeout_s = 5.0
 
 # ---------------------------------------------------------------------------------------
 [debug]

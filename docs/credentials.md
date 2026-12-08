@@ -56,7 +56,8 @@ printf '%s' "$SP_DC" | hub secrets set spotify.sp_dc --value-stdin
 ```
 
 `list` shows the names you set (`beatport.username`, `beatport.password`,
-`spotify.client_id`, `spotify.sp_dc`), then, under "Managed by the hub (login)", the ones
+`spotify.client_id`, `spotify.sp_dc`, `party.tunnel_token`), then, under "Managed by the
+hub (login)", the ones
 the hub writes itself (`beatport.token`, `spotify.token`, `spotify.login_pending`), then
 any other name that is set. `list` never prints values, and `set` notes when an environment variable will override
 what it just stored.
@@ -91,6 +92,7 @@ leaves them in `secrets.json`, which the hub reads as well.
 | `spotify.login_pending` | - | `hub spotify-login --no-browser` | Written by a half-finished headless login (the PKCE verifier); removed when it completes |
 | `spotify.sp_dc` | `SPOTIFY_SP_DC` | Spotify provider | Only with `[providers.spotify] web = "cookie"` |
 | `spotify.totp_secret` | `SPOTIFY_TOTP_SECRET` | Spotify provider, web backend | Only when Spotify rotated its web player secret and the log asks for it |
+| `party.tunnel_token` | `PARTY_TUNNEL_TOKEN` | Party mode's tunnel (cloudflared) | Only `[party.tunnel] mode = "named"`: see [Party mode](#party-mode) |
 
 Needing nothing:
 
@@ -100,6 +102,8 @@ Needing nothing:
   holds your YouTube login: keep it readable by the hub's user only.
 - **Spotify catalog search** (`web = "anonymous"`, the default): an anonymous web player
   token. Your own Liked Songs and playlists need a login: see [Spotify](#spotify).
+- **Party mode with a quick tunnel** (`[party.tunnel] mode = "quick"`, the default): no
+  Cloudflare account.
 
 ### One Beatport account for both
 
@@ -142,6 +146,30 @@ docker compose exec hub hub secrets set beatport.username
 docker compose exec hub hub secrets set beatport.password
 docker compose exec hub hub secrets list
 ```
+
+## Party mode
+
+**The tunnel token** (`party.tunnel_token`) is the token of a Cloudflare tunnel of your
+account, for `[party.tunnel] mode = "named"` (a fixed address for the guest page;
+[party.md](party.md#a-fixed-address-named-tunnel) has the dashboard steps). Copy it from
+the install command the Zero Trust dashboard shows for the tunnel (the long value after
+`--token`), then:
+
+```sh
+hub secrets set party.tunnel_token      # paste the token; not echoed
+```
+
+The hub reads it when party mode starts (a change needs a restart) and hands it to
+cloudflared in cloudflared's own environment as `TUNNEL_TOKEN`, never on its command line;
+it is masked in the hub's log, cloudflared's lines included. Anyone holding it can run
+your tunnel, that is, serve their own content at your hostname: treat it like a password.
+If it leaks, delete the tunnel in the dashboard and create a new one. Without it a named tunnel does not start
+(the DJ page says so), and the party runs on without a public address.
+
+**The DJ token** is not a secret you set. The hub makes it the first time party mode
+starts and keeps it in the database (`kv`); `hub run` prints the DJ link
+(`http://127.0.0.1:<dj_port>/dj?t=<token>`) on its console, never in the log. The DJ page
+answers on 127.0.0.1 only, but the link signs in: do not share it.
 
 ## Beatport login
 

@@ -87,6 +87,16 @@ def tar_xz_bytes(files: dict[str, bytes], *, symlinks: dict[str, str] | None = N
     return buf.getvalue()
 
 
+def tar_gz_bytes(files: dict[str, bytes]) -> bytes:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+        for name, data in files.items():
+            info = tarfile.TarInfo(name)
+            info.size, info.mode = len(data), 0o755
+            tf.addfile(info, io.BytesIO(data))
+    return buf.getvalue()
+
+
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -854,6 +864,42 @@ async def test_unsupported_platform(
     put_exe(empty_path, "deno")
     assert await tools.ensure("deno") == empty_path / "deno"
     assert router.calls.call_count == 0
+
+
+async def test_installs_a_tar_gz_build(
+    tmp_path: Path, router: respx.MockRouter, http: httpx.AsyncClient, empty_path: Path
+) -> None:
+    # cloudflared's macOS builds: a .tgz holding the executable at its root.
+    mac = HostPlatform("darwin", "arm64")
+    body = tar_gz_bytes({"cloudflared": b"fake cloudflared"})
+    url = f"{BASE_URL}/v1.0.0/cloudflared-darwin-arm64.tgz"
+    router.get(url).mock(return_value=httpx.Response(200, content=body))
+    asset = Asset(
+        url=url,
+        sha256=sha(body),
+        archive="tar.gz",
+        size=len(body),
+        members={"cloudflared": "cloudflared"},
+    )
+    catalog = {
+        "cloudflared": dataclasses.replace(
+            CATALOG["cloudflared"], version="v1.0.0", assets={mac.key: asset}
+        )
+    }
+    runner = FakeRunner(output="cloudflared version 1.0.0 (built 2026-12-08)")
+    tools = ToolManager(
+        tmp_path / "tools",
+        settings=settings(smoke_check=True),
+        http=http,
+        log=LOG,
+        platform=mac,
+        catalog=catalog,
+        runner=runner,
+    )
+    path = await tools.ensure("cloudflared")
+    assert path == tmp_path / "tools" / "cloudflared" / "v1.0.0" / "cloudflared"
+    assert path.read_bytes() == b"fake cloudflared"
+    assert [argv[1:] for argv, _, _ in runner.calls] == [["--version"]]
 
 
 # --------------------------------------------------------------------------------------

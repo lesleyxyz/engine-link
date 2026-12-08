@@ -315,6 +315,115 @@ class EdgeConfig(_Section):
         return self
 
 
+class PartyTunnelConfig(_Section):
+    """``[party.tunnel]``: the cloudflared tunnel that makes the guest page reachable from
+    the guests' phones whatever the venue's firewall does (``hub/party/tunnel.py``).
+
+    - ``quick``: a free trycloudflare.com tunnel, no account needed. Its address is new at
+      every start (and after cloudflared restarts), so show the QR code of the poster
+      page (``/dj/poster``, it follows the address) or print it once the hub runs.
+    - ``named``: a tunnel of your Cloudflare account with a fixed hostname; the token is the
+      secret ``party.tunnel_token`` and ``hostname`` the public hostname routed to the guest
+      port. A printed QR code stays valid.
+    - ``off``: no tunnel; the guest page is reachable only where ``guest_port`` is (with
+      ``lan = true``: on the LAN).
+    """
+
+    mode: Literal["quick", "named", "off"] = "quick"
+    # Both reach Cloudflare on port 7844: http2 over TCP, quic over UDP (more often blocked).
+    protocol: Literal["http2", "quic", "auto"] = "http2"
+    hostname: str = ""  # named: e.g. "requests.example.com" (links and QR code)
+    # None: the managed tool ([tools.cloudflared]) or cloudflared on PATH. A relative path
+    # is relative to the config file.
+    binary: Path | None = None
+    ready_timeout_s: float = Field(default=45.0, gt=0)  # starting, before it counts as down
+    restart_initial_s: float = Field(default=2.0, gt=0)  # first restart delay; doubles
+    restart_max_s: float = Field(default=60.0, gt=0)
+    stop_timeout_s: float = Field(default=5.0, gt=0)  # graceful stop, then it is killed
+
+    @field_validator("binary", mode="before")
+    @classmethod
+    def _blank_is_auto(cls, value: Any) -> Any:
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
+    @field_validator("hostname", mode="before")
+    @classmethod
+    def _bare_hostname(cls, value: Any) -> Any:
+        if not isinstance(value, str):
+            return value
+        value = value.strip().lower()
+        for scheme in ("https://", "http://"):
+            if value.startswith(scheme):
+                value = value[len(scheme) :]
+        return value.rstrip("/")
+
+    @model_validator(mode="after")
+    def _backoff_order(self) -> PartyTunnelConfig:
+        if self.restart_max_s < self.restart_initial_s:
+            raise ValueError("restart_max_s must not be smaller than restart_initial_s")
+        return self
+
+
+class PartyConfig(_Section):
+    """``[party]``: song requests from the dance floor (``hub/party/``, docs/party.md).
+
+    Guests open the guest page (a QR code), give their name, search and request songs;
+    the requests become the "Requests" playlist on the players, their audio is fetched
+    at once, and the DJ page (loopback only) moderates. ``hub run --party`` turns it on for
+    one run."""
+
+    enabled: bool = False
+    title: str = Field(default="Song requests", min_length=1, max_length=60)  # on every page
+    playlist_title: str = Field(default="Requests", min_length=1, max_length=40)  # player
+    # The guest page listens on 127.0.0.1:<guest_port>, the tunnel's origin; 0 = any free
+    # port. The DJ page listens on 127.0.0.1:<dj_port> only and is never tunnelled.
+    guest_port: int = Field(default=8770, ge=0, le=65535)
+    dj_port: int = Field(default=8771, ge=0, le=65535)
+    # Also serve the guest page on the LAN (server.bind_ip, or every interface), for guests
+    # on the same network when there is no tunnel.
+    lan: bool = False
+    # Guests join with the party code carried by the QR link (?k=<code>); a new party gets
+    # a new code. Off: anyone with the address can join.
+    require_code: bool = True
+    # The providers guests search; empty: every provider that searches.
+    search_providers: list[str] = Field(default_factory=list)
+    max_results: int = Field(default=30, ge=1, le=100)
+    search_deadline_ms: int = Field(default=2500, ge=200, le=15_000)
+    searches_per_minute: int = Field(default=30, ge=1, le=600)  # per guest
+    max_open_per_guest: int = Field(default=3, ge=1, le=50)  # requests waiting to be played
+    cooldown_s: int = Field(default=45, ge=0, le=3600)  # between two requests of a guest
+    allow_messages: bool = True  # a dedication or note with a request
+    max_message_chars: int = Field(default=80, ge=1, le=280)
+    show_requesters: bool = True  # guests see who requested what
+    show_messages: bool = False  # guests see each other's messages (the DJ always does)
+    mark_played_on_load: bool = True  # a request loaded on a deck counts as played
+    hide_explicit: bool = False  # leave out tracks a provider marks explicit
+    # Names and messages containing one of these (case-insensitive) are refused.
+    blocked_words: list[str] = Field(default_factory=list)
+    open_browser: bool = False  # open the DJ page when the hub starts
+    tunnel: PartyTunnelConfig = Field(default_factory=PartyTunnelConfig)
+
+    @field_validator("title", "playlist_title", mode="before")
+    @classmethod
+    def _strip(cls, value: Any) -> Any:
+        return value.strip() if isinstance(value, str) else value
+
+    @field_validator("search_providers", "blocked_words", mode="before")
+    @classmethod
+    def _clean_list(cls, value: Any) -> Any:
+        if not isinstance(value, list):
+            return value
+        return [v.strip() for v in value if isinstance(v, str) and v.strip()]
+
+    @model_validator(mode="after")
+    def _distinct_ports(self) -> PartyConfig:
+        if self.guest_port and self.guest_port == self.dj_port:
+            raise ValueError("guest_port and dj_port must differ")
+        return self
+
+
 class HubConfig(_Section):
     server: ServerConfig = Field(default_factory=ServerConfig)
     search: SearchConfig = Field(default_factory=SearchConfig)
@@ -328,6 +437,7 @@ class HubConfig(_Section):
     logging: LoggingConfig = Field(default_factory=LoggingConfig)
     edge: EdgeConfig = Field(default_factory=EdgeConfig)
     debug: DebugConfig = Field(default_factory=DebugConfig)
+    party: PartyConfig = Field(default_factory=PartyConfig)
     # [tools]: ffmpeg, deno and beatportdl, found or downloaded (hub/tools/manager.py).
     tools: ToolsSettings = Field(default_factory=ToolsSettings)
     providers: dict[str, dict[str, Any]] = Field(default_factory=dict)
@@ -372,7 +482,8 @@ def load_config(path: Path | str | None = None) -> HubConfig:
             binary = (path.parent / binary).resolve()
         config.edge.binary = binary
     config.tools.dir = _relative_to(path, config.tools.dir)
-    for name in ("ffmpeg", "deno", "beatportdl"):
+    config.party.tunnel.binary = _relative_to(path, config.party.tunnel.binary)
+    for name in ("ffmpeg", "deno", "beatportdl", "cloudflared"):
         override = config.tools.tool(name)
         override.path = _relative_to(path, override.path)
     return config

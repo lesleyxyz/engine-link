@@ -2,10 +2,12 @@
 
 Commands (``hub <command> --help`` for the details):
 
-- ``hub run [--config PATH]`` starts the hub: storage, providers, resolvers, the core, the
-  loopback bridge and the supervised ``hub-edge`` (``[edge]``, ``hub/edge_process.py``).
-  ``hub`` alone does the same. SIGINT and SIGTERM (Ctrl-C), and Ctrl-Break on Windows, stop
-  it gracefully; a second one exits at once.
+- ``hub run [--config PATH] [--party]`` starts the hub: storage, providers, resolvers, the
+  core, the loopback bridge, party mode when ``[party] enabled`` or ``--party`` (song
+  requests: the guest and DJ pages and the cloudflared tunnel, docs/party.md; never fatal)
+  and the supervised ``hub-edge`` (``[edge]``, ``hub/edge_process.py``). ``hub`` alone
+  does the same. SIGINT and SIGTERM (Ctrl-C), and Ctrl-Break on Windows, stop it
+  gracefully; a second one exits at once.
 - ``hub check-config [--config PATH]`` validates the config, every ``[providers.<id>]``
   and ``[resolvers.<id>]`` section against its plugin's ``config_model``, and checks that
   the hub-edge binary is there and runs, and reports the external tools (never
@@ -20,7 +22,8 @@ Commands (``hub <command> --help`` for the details):
   user's Spotify account (PKCE, the user's own developer app) and stores the token;
   ``hub spotify-logout`` removes it (``hub.providers.spotify.auth``).
 - ``hub tools status | install [NAME ...] [--force] | update [NAME ...]`` shows, downloads
-  or updates the external tools (ffmpeg, deno, beatportdl; ``[tools]``, ``hub/tools``).
+  or updates the external tools (ffmpeg, deno, beatportdl, cloudflared; ``[tools]``,
+  ``hub/tools``).
 - ``hub wanted [--limit N]`` lists the Wanted tracks with their status and notes.
 - ``hub get URL [URL ...] [--name NAME] [--dry-run] | --list | --remove NAME`` downloads
   whole lists (playlists, charts, releases, albums, tracks) into the audio cache, through
@@ -54,6 +57,7 @@ import sys
 import threading
 import time
 import tomllib
+import webbrowser
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from importlib.metadata import entry_points
@@ -91,6 +95,7 @@ from hub.edge_process import (
     refresh_edge_binary,
 )
 from hub.logs import forget_secret, register_secret, setup_logging
+from hub.party.models import PartyApi, TunnelStatus
 from hub.providers.base import Provider, ProviderConfig, ProviderError
 from hub.providers.http import ProviderHttpClient, make_shared_client
 from hub.resolve.audio_cache import AudioCache
@@ -113,6 +118,9 @@ RUNNER_THREAD_PREFIX = "hub-sync"
 RUNNER_GRACE_S = 5.0  # shutdown waits this long for sync calls still running
 STOP_STEP_TIMEOUT_S = 30.0  # one component's stop(), at most
 BEATPORT_RATE_LIMIT_PER_S = 2.0  # the brief's starting rate for Beatport
+PARTY_TUNNEL_SECRET = "party.tunnel_token"
+# The external tools in catalogue order (hub/tools/catalog.py): lists of them follow it.
+TOOL_ORDER: tuple[str, ...] = ("ffmpeg", "deno", "beatportdl", "cloudflared")
 
 # The secrets a user sets, by store name ("<namespace>.<name>").
 KNOWN_SECRETS: dict[str, str] = {
@@ -121,6 +129,7 @@ KNOWN_SECRETS: dict[str, str] = {
     "spotify.client_id": "Client ID of your Spotify developer app, if not in"
     " [providers.spotify] client_id",
     "spotify.sp_dc": 'Spotify sp_dc cookie ([providers.spotify] web = "cookie")',
+    PARTY_TUNNEL_SECRET: 'Cloudflare tunnel token for [party.tunnel] mode = "named"',
 }
 # The secrets the hub writes itself when you log in: never set them by hand.
 MANAGED_SECRETS: dict[str, str] = {
@@ -145,7 +154,8 @@ ReadyCallback = Callable[["HubHandle"], Awaitable[None] | None]
 class HubHandle:
     """What ``run_hub`` hands to ``ready`` once everything is up. ``edge_ports`` and
     ``edge_pid`` describe the edge's first run (None: disabled or not ready); ``edge`` is
-    the live supervisor."""
+    the live supervisor. ``party`` is the party service while party mode runs (None: off,
+    or it failed to start), with the ports its guest and DJ pages listen on."""
 
     core: HubCore
     registry: ProviderRegistry
@@ -159,6 +169,9 @@ class HubHandle:
     edge_pid: int | None
     edge: EdgeProcess | None = None
     admin_token: str = field(default="", repr=False)  # the bridge's /admin/ (hub get)
+    party: PartyApi | None = None
+    guest_port: int | None = None  # 127.0.0.1 (and the LAN with [party] lan)
+    dj_port: int | None = None  # 127.0.0.1 only
 
 
 def keyring_enabled(environ: Mapping[str, str] | None = None) -> bool:
@@ -218,8 +231,9 @@ async def run_hub(
     """Run the hub until ``stop_event`` is set (or this task is cancelled).
 
     Startup: storage, providers (failures are logged, never fatal), resolvers, the core,
-    the bridge on ``127.0.0.1``, then hub-edge (unless ``edge`` is False; None follows
-    ``[edge] enabled``), whose READY line it waits for. ``ready(handle)`` runs once all of
+    the bridge on ``127.0.0.1``, party mode with ``[party] enabled`` (never fatal either),
+    then hub-edge (unless ``edge`` is False; None follows ``[edge] enabled``), whose READY
+    line it waits for. ``ready(handle)`` runs once all of
     that is up, also when the edge did not get ready (``handle.edge_ports`` is None then;
     the supervisor keeps trying). Shutdown runs in reverse, also after a failed or aborted
     startup. ``provider_factories`` / ``resolver_factories`` replace the entry points;
@@ -484,6 +498,21 @@ async def _start_hub(
         stack.callback(remove_run_file, data_dir, bridge.admin_token)
         log.info("run file: %s", path)
 
+    # Party mode, before the edge: players see the Requests playlist from their first
+    # GetLibrary. A party that fails to start costs only the party.
+    party: _Party | None = None
+    if config.party.enabled:
+        party = await _start_party(
+            config,
+            stack,
+            core=core,
+            db=db,
+            registry=registry,
+            secrets=secrets,
+            background=background,
+            clock=clock,
+        )
+
     # The edge, last: players only find a hub that can answer them.
     edge_process: EdgeProcess | None = None
     ports: dict[str, int] | None = None
@@ -508,10 +537,11 @@ async def _start_hub(
                 f" ({edge_process.failure})" if edge_process.gave_up else "; retrying",
             )
     log.info(
-        "hub running: providers %s; resolvers %s; bridge %s; hub-edge %s",
+        "hub running: providers %s; resolvers %s; bridge %s; party %s; hub-edge %s",
         ", ".join(registry.ids()) or "none",
         ", ".join(chain.ids()) or "none",
         bridge.url,
+        "off" if party is None else f"guest port {party.guest_port}, DJ port {party.dj_port}",
         "off" if edge_process is None else (f"pid {edge_process.pid}" if ports else "not ready"),
     )
     return HubHandle(
@@ -527,7 +557,263 @@ async def _start_hub(
         edge_pid=None if edge_process is None else edge_process.pid,
         edge=edge_process,
         admin_token=bridge.admin_token,
+        party=None if party is None else party.service,
+        guest_port=None if party is None else party.guest_port,
+        dj_port=None if party is None else party.dj_port,
     )
+
+
+# --------------------------------------------------------------------------------------
+# Party mode (hub/party, docs/party.md)
+# --------------------------------------------------------------------------------------
+
+
+@dataclass
+class _Party:
+    """What ``_start_party`` started."""
+
+    service: PartyApi
+    guest_port: int
+    dj_port: int
+
+
+def with_party(config: HubConfig) -> HubConfig:
+    """``config`` with ``[party] enabled`` on (``hub run --party``); ``config`` itself is
+    left as it is."""
+    return config.model_copy(update={"party": config.party.model_copy(update={"enabled": True})})
+
+
+async def _start_party(
+    config: HubConfig,
+    stack: contextlib.AsyncExitStack,
+    *,
+    core: HubCore,
+    db: Database,
+    registry: ProviderRegistry,
+    secrets: SecretsStore,
+    background: BackgroundTasks,
+    clock: Clock,
+) -> _Party | None:
+    """Start party mode: the party service, the Requests playlist in the core, the guest
+    and DJ pages and the tunnel. Never fatal: when any step fails (a port in use, a
+    broken module), what did start is stopped again and the hub runs on without the
+    party (None)."""
+    steps = contextlib.AsyncExitStack()
+    # Pushed first: a startup cancelled midway still stops what did start.
+    stack.push_async_callback(steps.aclose)
+    try:
+        return await _party_steps(
+            config,
+            steps,
+            core=core,
+            db=db,
+            registry=registry,
+            secrets=secrets,
+            background=background,
+            clock=clock,
+        )
+    except Exception:
+        log.exception("party mode could not start; the hub runs on without it")
+        await steps.aclose()
+        return None
+
+
+async def _party_steps(
+    config: HubConfig,
+    stack: contextlib.AsyncExitStack,
+    *,
+    core: HubCore,
+    db: Database,
+    registry: ProviderRegistry,
+    secrets: SecretsStore,
+    background: BackgroundTasks,
+    clock: Clock,
+) -> _Party:
+    # Imported here: only a hub with a party needs the web servers, the tunnel and QR
+    # codes, and a broken party module must not keep the hub from starting.
+    from hub.party.qr import qr_terminal
+    from hub.party.service import PartyService
+    from hub.party.tunnel import Tunnel, find_cloudflared
+    from hub.party.web import DjServer, GuestServer
+
+    party = config.party
+    service = PartyService(
+        config=config,
+        db=db,
+        core=core,
+        registry=registry,
+        clock=clock,
+        log=logging.getLogger("hub.party"),
+    )
+    stack.push_async_callback(_stop_step, "party", service.stop)
+    await service.start()
+    core.set_party(service, title=party.playlist_title)
+    stack.callback(core.set_party, None, title=party.playlist_title)
+    dj_token = await service.dj_token()
+    register_secret(dj_token)
+    stack.callback(forget_secret, dj_token)
+
+    # The guest page on loopback (the tunnel's origin) and, with lan = true, on the LAN
+    # address (every interface when server.bind_ip is not set, loopback included).
+    hosts = ["127.0.0.1"]
+    lan_host: str | None = None
+    if party.lan:
+        lan_host = str(config.server.bind_ip) if config.server.bind_ip is not None else "0.0.0.0"
+        hosts = [lan_host] if lan_host == "0.0.0.0" else list(dict.fromkeys([*hosts, lan_host]))
+    guest = GuestServer(service, config=party, log=logging.getLogger("hub.party.guest"))
+    stack.push_async_callback(_stop_step, "party guest page", guest.stop)
+    guest_port = await guest.start(hosts, party.guest_port)
+    dj = DjServer(service, config=party, log=logging.getLogger("hub.party.dj"))
+    stack.push_async_callback(_stop_step, "party DJ page", dj.stop)
+    dj_port = await dj.start(party.dj_port)
+    local_url = f"http://127.0.0.1:{guest_port}"
+    lan_url: str | None = None
+    if lan_host is not None:
+        address = lan_host if lan_host != "0.0.0.0" else await asyncio.to_thread(_lan_address)
+        lan_url = f"http://{address}:{guest_port}" if address else None
+    service.set_local_urls(local_url, lan_url)
+    log.info(
+        "party: guest page on %s%s; DJ page on http://127.0.0.1:%d/dj",
+        local_url,
+        f" and {lan_url}" if lan_url else "",
+        dj_port,
+    )
+
+    # The DJ link carries the DJ token: on the console only, never in the log.
+    dj_link = f"http://127.0.0.1:{dj_port}/dj?t={dj_token}"
+    _console(
+        f"\nParty mode: the DJ page is {dj_link}\n"
+        "  (open it on this computer; the link signs you in, keep it to yourself)"
+    )
+    if party.open_browser:
+        threading.Thread(
+            target=_open_browser, args=(dj_link,), name="hub-party-browser", daemon=True
+        ).start()
+
+    async def announce() -> None:
+        await _announce_guest_link(service, qr_terminal)
+
+    tunnel_config = party.tunnel
+    if tunnel_config.mode == "off":
+        service.set_tunnel(TunnelStatus(mode="off", state="off"))
+        await announce()  # the LAN link, if there is one
+        return _Party(service=service, guest_port=guest_port, dj_port=dj_port)
+
+    last_url: str | None = None
+
+    def on_change(status: TunnelStatus) -> None:
+        # Called by the tunnel's supervisor: never raises into it.
+        nonlocal last_url
+        try:
+            service.set_tunnel(status)
+        except Exception:
+            log.exception("party: could not record the tunnel's state")
+        if status.url and status.url != last_url:
+            last_url = status.url
+            try:
+                background.spawn(announce(), name="party: guest link")
+            except Exception:
+                log.exception("party: could not announce the guest link")
+
+    token: str | None = None
+    if tunnel_config.mode == "named":
+        token = await _read_secret(secrets, PARTY_TUNNEL_SECRET)
+        if token is None:
+            log.warning(
+                '[party.tunnel] mode = "named" needs the secret %s (hub secrets set %s)',
+                PARTY_TUNNEL_SECRET,
+                PARTY_TUNNEL_SECRET,
+            )
+        else:
+            register_secret(token)
+            stack.callback(forget_secret, token)
+    tunnel = Tunnel(
+        config=tunnel_config,
+        origin_url=local_url,
+        token=token,
+        find_binary=lambda: find_cloudflared(config),
+        on_change=on_change,
+        log=logging.getLogger("hub.party.tunnel"),
+        # Like hub-edge: the hub's environment minus its own secret variables.
+        env=edge_base_environment(),
+    )
+    stack.push_async_callback(_stop_step, "party tunnel", tunnel.stop)
+    await tunnel.start()
+    return _Party(service=service, guest_port=guest_port, dj_port=dj_port)
+
+
+async def _read_secret(secrets: SecretsStore, name: str) -> str | None:
+    try:
+        value = await secrets.get(name)
+    except Exception as exc:
+        log.warning("could not read the secret %s (%s)", name, type(exc).__name__)
+        return None
+    return value or None
+
+
+async def _announce_guest_link(service: PartyApi, qr: Callable[[str], str]) -> None:
+    """Log the guest link (what the QR code encodes) and show it with its QR code on the
+    console: stderr, not the log, whose lines may be JSON."""
+    try:
+        link = await service.guest_link()
+    except Exception:
+        log.exception("party: could not build the guest link")
+        return
+    if not link:
+        return
+    log.info("party: guest link %s", link)
+    try:
+        code = qr(link)
+    except Exception:
+        log.exception("party: could not draw the guest link's QR code")
+        code = ""
+    plain = f"\nParty mode: guests open\n  {link}"
+    if not code:
+        _console(plain)
+        return
+    _console(f"\nParty mode: guests scan this QR code, or open\n  {link}\n{code}", plain=plain)
+
+
+def _console(text: str, *, plain: str | None = None) -> None:
+    """``text`` on stderr for the person running ``hub run``. When the stream cannot
+    encode it (a redirected stream in a legacy Windows code page cannot encode the QR
+    code's blocks), ``plain`` instead, else ``text`` with "?" for what it cannot show.
+    Never fails."""
+    fallback = text if plain is None else plain
+    variants = [text, *([plain] if plain is not None else [])]
+    variants.append(fallback.encode("ascii", "replace").decode("ascii"))
+    for variant in variants:
+        try:
+            print(variant, file=sys.stderr, flush=True)
+        except UnicodeEncodeError:
+            continue
+        except (OSError, ValueError):
+            pass  # no console (a closed or missing stream)
+        return
+
+
+def _open_browser(url: str) -> None:
+    try:
+        webbrowser.open(url)
+    except Exception as exc:
+        log.warning("party: could not open the DJ page in a browser (%s)", type(exc).__name__)
+
+
+def _lan_address() -> str | None:
+    """This computer's address on the network its default route uses, or None. A UDP
+    connect only picks the route: nothing is sent."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+            sock.connect(("10.254.254.254", 1))
+            address = str(sock.getsockname()[0])
+    except OSError:
+        return None
+    return None if address.startswith(("0.", "127.")) else address
+
+
+# --------------------------------------------------------------------------------------
+# External tools
+# --------------------------------------------------------------------------------------
 
 
 TOOLS_FOR_RESOLVER: dict[str, tuple[str, ...]] = {
@@ -544,7 +830,23 @@ def tools_for_resolvers(config: HubConfig) -> list[str]:
         wanted.update(TOOLS_FOR_RESOLVER.get(rid, ()))
         if rid == "beatportdl" and config.resolver_section(rid).get("quality") == "medium-hls":
             wanted.add("ffmpeg")  # beatportdl remuxes the HLS stream with ffmpeg
-    return [name for name in ("ffmpeg", "deno", "beatportdl") if name in wanted]
+    return [name for name in TOOL_ORDER if name in wanted]
+
+
+def party_needs_cloudflared(config: HubConfig) -> bool:
+    """Party mode runs a tunnel with the managed (or PATH) cloudflared: ``[party]`` on,
+    ``[party.tunnel] mode`` not "off" and no ``[party.tunnel] binary`` of its own."""
+    party = config.party
+    return party.enabled and party.tunnel.mode != "off" and party.tunnel.binary is None
+
+
+def tools_needed(config: HubConfig) -> list[str]:
+    """The tools ``hub run`` makes sure of, in catalogue order: the resolvers' tools,
+    plus cloudflared for party mode's tunnel."""
+    wanted = set(tools_for_resolvers(config))
+    if party_needs_cloudflared(config):
+        wanted.add("cloudflared")
+    return [name for name in TOOL_ORDER if name in wanted]
 
 
 def tools_dir(config: HubConfig, data_dir: Path) -> Path:
@@ -567,7 +869,8 @@ async def _start_tools(
     except Exception:
         log.exception("the tool manager could not be started; using tools on PATH only")
         return None
-    names = [n for n in tools_for_resolvers(config) if config.tools.tool(n).enabled]
+    # Only tools the manager's catalogue knows (a tool it lacks is looked up on PATH).
+    names = [n for n in tools_needed(config) if n in tools.names and config.tools.tool(n).enabled]
     task: asyncio.Task[None] | None = None
     if names and config.tools.auto_download:
         task = asyncio.create_task(_ensure_tools(tools, names), name="hub-tools-ensure")
@@ -850,6 +1153,12 @@ def build_parser() -> argparse.ArgumentParser:
     run = commands.add_parser(
         "run", parents=[common, keyring], help="start the hub (core, bridge and hub-edge)"
     )
+    run.add_argument(
+        "--party",
+        action="store_true",
+        help="party mode for this run: song requests from the guests' phones ([party]"
+        " enabled, docs/party.md)",
+    )
     run.set_defaults(handler=_cmd_run)
 
     check = commands.add_parser(
@@ -947,21 +1256,23 @@ def build_parser() -> argparse.ArgumentParser:
     tools = commands.add_parser(
         "tools",
         parents=[common],
-        help="show, download or update ffmpeg, deno and beatportdl",
-        description="External tools the resolvers run. Downloads are pinned and verified"
-        " (SHA-256) and go to [tools] dir (default <data_dir>/tools).",
+        help="show, download or update ffmpeg, deno, beatportdl and cloudflared",
+        description="External tools the resolvers (and party mode's tunnel) run. Downloads"
+        " are pinned and verified (SHA-256) and go to [tools] dir (default"
+        " <data_dir>/tools).",
     )
+    tool_names = ", ".join(TOOL_ORDER)
     t_actions = tools.add_subparsers(dest="action", metavar="ACTION", required=True)
     t_actions.add_parser("status", parents=[common], help="where each tool comes from")
     t_install = t_actions.add_parser(
         "install", parents=[common], help="download the tools (default: all enabled)"
     )
-    t_install.add_argument("names", nargs="*", metavar="NAME", help="ffmpeg, deno, beatportdl")
+    t_install.add_argument("names", nargs="*", metavar="NAME", help=tool_names)
     t_install.add_argument("--force", action="store_true", help="download again")
     t_update = t_actions.add_parser(
         "update", parents=[common], help="move managed tools to the pinned version"
     )
-    t_update.add_argument("names", nargs="*", metavar="NAME", help="ffmpeg, deno, beatportdl")
+    t_update.add_argument("names", nargs="*", metavar="NAME", help=tool_names)
     tools.set_defaults(handler=_cmd_tools)
 
     wanted = commands.add_parser(
@@ -1199,8 +1510,11 @@ def _cmd_run(args: argparse.Namespace) -> int:
     config, source = loaded
     if getattr(args, "no_keyring", False):
         os.environ[KEYRING_ENV] = "0"  # run_hub reads it, like a value from the shell
+    party = bool(getattr(args, "party", False))
+    if party:
+        config = with_party(config)
     setup_logging(config.logging)
-    log.info("config: %s", source)
+    log.info("config: %s%s", source, " (party mode: --party)" if party else "")
     code = 0
     try:
         asyncio.run(_serve(config))
@@ -1422,7 +1736,7 @@ def _check_tools(config: HubConfig, report: _Report) -> None:
     except Exception as exc:
         report.error(f"cannot inspect the tools ({type(exc).__name__}: {_one_line(exc)})")
         return
-    needed = set(tools_for_resolvers(config))
+    needed = set(tools_needed(config))
     for row in rows:
         name = row["name"]
         note = row.get("note") or ""
@@ -1434,6 +1748,8 @@ def _check_tools(config: HubConfig, report: _Report) -> None:
             report.ok(f"{name}{version}: {row['source']}, {row['path']}")
         elif config.tools.prefer_system and "on PATH" in (row.get("note") or ""):
             report.ok(f"{name}: not needed{note}")
+        elif name not in needed and name == "cloudflared":
+            report.off(f"{name}: not installed; only party mode's tunnel needs it")
         elif name not in needed:
             report.off(f"{name}: not installed; no resolver in resolve.order needs it")
         elif config.tools.auto_download:

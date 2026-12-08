@@ -1,0 +1,353 @@
+/*
+ * Party mode: the poster. On screen it fills the window (sizes in vmin): one column in
+ * portrait, title and steps beside the QR code on a landscape TV. Printed it is one A4
+ * page in portrait, black on white with a little colour, the QR code about 12 cm wide so
+ * it scans from a few steps away. The Print button never prints.
+ */
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+:root {
+  --night: #0f0a1f;
+  --pink: #ff4fa3;
+  --pink-deep: #d81f78;
+  --violet: #7c3aed;
+  --text: #f6f2ff;
+  --muted: #cfc5ec;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(80% 60% at 0% 0%, rgba(216, 31, 120, 0.4), transparent 70%),
+    radial-gradient(70% 60% at 100% 100%, rgba(124, 58, 237, 0.45), transparent 70%),
+    var(--night);
+  color: var(--text);
+}
+
+p,
+h1 {
+  margin: 0;
+}
+
+/* ---- screen: portrait, one column ---------------------------------------------------- */
+
+.poster {
+  display: grid;
+  grid-template-areas:
+    "head"
+    "qr"
+    "steps";
+  align-content: center;
+  justify-items: center;
+  gap: 4vmin;
+  min-height: 100vh;
+  padding: 5vmin;
+  text-align: center;
+}
+
+.poster-head {
+  grid-area: head;
+}
+
+.title {
+  font-size: clamp(2.4rem, 9vmin, 9rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+}
+
+.lead {
+  margin-top: 1.5vmin;
+  color: #ffc2e2;
+  font-size: clamp(1.4rem, 5vmin, 4.5rem);
+  font-weight: 800;
+}
+
+.poster-qr {
+  grid-area: qr;
+  display: grid;
+  justify-items: center;
+  gap: 2.5vmin;
+}
+
+.qr-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(58vmin, 86vw);
+  aspect-ratio: 1;
+  padding: 2.5vmin;
+  border-radius: 3vmin;
+  background: #fff;
+  box-shadow: 0 2vmin 6vmin rgba(0, 0, 0, 0.45);
+}
+
+.qr {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.waiting {
+  padding: 4vmin;
+  color: #3b3352;
+  font-size: clamp(1rem, 3.4vmin, 2.4rem);
+  font-weight: 700;
+}
+
+.url {
+  max-width: 90vw;
+  color: var(--muted);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
+  font-size: clamp(0.95rem, 2.6vmin, 2rem);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.steps {
+  grid-area: steps;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3vmin;
+  width: min(100%, 150vmin);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  justify-items: center;
+  gap: 0.8vmin;
+}
+
+.step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8vmin;
+  height: 8vmin;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-deep), var(--violet));
+  color: #fff;
+  font-size: clamp(1.2rem, 4vmin, 3.2rem);
+  font-weight: 900;
+}
+
+.step-title {
+  font-size: clamp(1.1rem, 3.6vmin, 3rem);
+  font-weight: 850;
+}
+
+.step-text {
+  color: var(--muted);
+  font-size: clamp(0.85rem, 2.2vmin, 1.8rem);
+}
+
+/* ---- screen: landscape TV, title and steps left, QR right ----------------------------- */
+
+@media screen and (orientation: landscape) and (min-aspect-ratio: 5/4) {
+  .poster {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head qr"
+      "steps qr";
+    align-items: center;
+    justify-items: start;
+    column-gap: 7vmin;
+    padding: 6vmin 7vmin;
+    text-align: left;
+  }
+
+  .poster-head {
+    align-self: end;
+  }
+
+  .qr-box {
+    width: min(72vh, 46vw);
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    align-self: start;
+    gap: 3vmin;
+  }
+
+  .step {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "num title"
+      "num text";
+    justify-items: start;
+    column-gap: 2.5vmin;
+    row-gap: 0;
+  }
+
+  .step-num {
+    grid-area: num;
+  }
+
+  .step-title {
+    grid-area: title;
+  }
+
+  .step-text {
+    grid-area: text;
+  }
+}
+
+/* ---- the Print button and the sign-in notice ------------------------------------------ */
+
+.print-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(15, 10, 31, 0.6);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  opacity: 0.35;
+  cursor: pointer;
+}
+
+.print-btn:hover,
+.print-btn:focus-visible {
+  opacity: 1;
+}
+
+.notice {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  max-width: 90vw;
+  padding: 10px 16px;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: #4a3a10;
+  color: #ffe7a8;
+  font-weight: 700;
+}
+
+/* ---- print: one A4 page ---------------------------------------------------------------- */
+
+@media print {
+  html,
+  body {
+    min-height: 0;
+    background: #fff;
+    color: #000;
+  }
+
+  .poster {
+    grid-template-columns: none;
+    grid-template-areas:
+      "head"
+      "qr"
+      "steps";
+    align-content: space-between;
+    justify-items: center;
+    gap: 8mm;
+    height: 270mm;
+    min-height: 0;
+    padding: 4mm 0 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+
+  .title {
+    color: #000;
+    font-size: 40pt;
+  }
+
+  .lead {
+    margin-top: 3mm;
+    color: var(--pink-deep);
+    font-size: 24pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .poster-qr {
+    gap: 4mm;
+  }
+
+  .qr-box {
+    width: 125mm;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .waiting {
+    color: #000;
+    font-size: 14pt;
+  }
+
+  .url {
+    max-width: 180mm;
+    color: #000;
+    font-size: 13pt;
+  }
+
+  .steps {
+    width: 180mm;
+    gap: 6mm;
+  }
+
+  .step {
+    gap: 1.5mm;
+  }
+
+  .step-num {
+    width: 13mm;
+    height: 13mm;
+    min-width: 0;
+    min-height: 0;
+    font-size: 18pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .step-title {
+    color: #000;
+    font-size: 15pt;
+  }
+
+  .step-text {
+    color: #333;
+    font-size: 10.5pt;
+  }
+
+  .print-btn,
+  .notice {
+    display: none !important;
+  }
+}

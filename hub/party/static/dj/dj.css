@@ -1,0 +1,807 @@
+/*
+ * Party mode: the DJ page. A laptop screen next to the decks: dark, dense, readable at a
+ * glance. The CSP forbids inline styles, so every state is a class or the hidden attribute.
+ * Fit colours: great green, good teal, ok amber, clash red, unknown grey.
+ */
+
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --panel: #161b22;
+  --panel-2: #1f2631;
+  --line: #2b3442;
+  --text: #e6edf3;
+  --muted: #9aa6b2;
+  --accent: #ff4fa3;
+  --cyan: #3ee0e8;
+  --great: #22c55e;
+  --good: #14b8a6;
+  --ok: #f59e0b;
+  --clash: #ef4444;
+  --unknown: #4b5563;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.35;
+}
+
+p,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+
+h2 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+a {
+  color: var(--cyan);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.offscreen {
+  position: fixed;
+  top: -1000px;
+  left: -1000px;
+  opacity: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Guests' names and messages: keep any right-to-left run inside its element. */
+.name,
+.msg,
+.voters,
+.note,
+.track-title,
+.track-artist,
+.tunnel-problem {
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+
+/* ---- buttons, inputs, badges ---------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: #46536a;
+  background: #273041;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn-small {
+  min-height: 26px;
+  padding: 0 8px;
+  font-size: 0.85rem;
+}
+
+.btn-danger {
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fca5a5;
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--muted);
+}
+
+.btn-pin {
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+#pause.is-on {
+  border-color: var(--ok);
+  background: var(--ok);
+  color: #2b1a00;
+}
+
+.input {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.badge-paused {
+  background: var(--ok);
+  color: #2b1a00;
+}
+
+.badge-blocked {
+  margin-left: 6px;
+  background: var(--clash);
+  color: #2a0707;
+}
+
+.tunnel-up {
+  background: var(--great);
+  color: #04210f;
+}
+
+.tunnel-starting {
+  background: var(--ok);
+  color: #2b1a00;
+}
+
+.tunnel-down,
+.tunnel-error {
+  background: var(--clash);
+  color: #2a0707;
+}
+
+.tunnel-off {
+  background: var(--unknown);
+  color: #f3f4f6;
+}
+
+/* ---- top bar ------------------------------------------------------------------------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.title-btn {
+  max-width: 40vw;
+  padding: 2px 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-size: 1.4rem;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title-btn:hover {
+  background: var(--panel-2);
+}
+
+.tunnel {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tunnel-url {
+  overflow: hidden;
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tunnel-problem {
+  max-width: 40ch;
+  overflow: hidden;
+  color: #fca5a5;
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lost,
+.signin {
+  margin: 0;
+  padding: 10px 16px;
+  font-weight: 700;
+}
+
+.lost {
+  background: #5b1d1d;
+  color: #ffd7d7;
+}
+
+.signin {
+  background: #4a3a10;
+  color: #ffe7a8;
+}
+
+/* ---- share strip --------------------------------------------------------------------- */
+
+.share {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(300px, 440px);
+  align-items: start;
+  gap: 18px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.qr-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 160px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.qr {
+  display: block;
+  width: 148px;
+  height: 148px;
+}
+
+.qr-empty {
+  color: #555;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.links {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.link-row .label {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.guest-url {
+  font-size: 1.05rem;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.link-row-small a {
+  font-size: 0.85rem;
+  word-break: break-all;
+}
+
+.waiting {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.stats {
+  margin-top: 6px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.announce {
+  display: grid;
+  gap: 6px;
+}
+
+.announce-row {
+  display: flex;
+  gap: 6px;
+}
+
+.announce-row .input {
+  flex: 1;
+  min-width: 0;
+}
+
+#announce-current {
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+}
+
+/* ---- layout and panels --------------------------------------------------------------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 16px;
+  padding: 16px;
+}
+
+.main,
+.side {
+  display: grid;
+  /* Not the implicit auto column: its min-content width (a wide table) would push the
+     panels under the guests column instead of letting the table scroll. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.panel {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+details.panel > summary {
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+details.panel > summary h2 {
+  display: inline;
+}
+
+details[open].panel > summary {
+  margin-bottom: 8px;
+}
+
+.count {
+  margin-left: 4px;
+  color: var(--text);
+}
+
+.empty {
+  padding: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---- reference ----------------------------------------------------------------------- */
+
+.reference-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.reference-pick select {
+  max-width: 520px;
+}
+
+.reference-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.reference-names .track-title {
+  font-size: 1.15rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+
+.fact dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fact dd {
+  font-size: 1.05rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- tables -------------------------------------------------------------------------- */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.grid th {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.grid td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.grid tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.grid tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.grid .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.grid .key {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.grid .votes {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.grid .age {
+  color: var(--muted);
+}
+
+.pos {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.pin {
+  display: block;
+  margin-top: 2px;
+  color: var(--ok);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+tr.is-pinned td {
+  background: rgba(245, 158, 11, 0.07);
+}
+
+tr.is-blocked .name {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.track {
+  min-width: 200px;
+}
+
+.track-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--panel-2);
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.track-names {
+  min-width: 0;
+}
+
+.track-title {
+  font-weight: 700;
+}
+
+.track-artist {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.track-source {
+  color: #6f7b88;
+}
+
+.who {
+  min-width: 150px;
+  max-width: 280px;
+}
+
+.supporter + .supporter {
+  margin-top: 3px;
+}
+
+.supporter .name {
+  font-weight: 700;
+}
+
+.supporter .msg {
+  display: block;
+  color: #f0d7ff;
+  font-style: italic;
+}
+
+.voters {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.note {
+  color: var(--muted);
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.actions .btn + .btn {
+  margin-left: 4px;
+}
+
+.btn-icon {
+  min-width: 26px;
+  padding: 0 6px;
+  font-size: 1rem;
+}
+
+.guest-name {
+  max-width: 160px;
+}
+
+/* ---- fit and availability ------------------------------------------------------------ */
+
+.fit {
+  white-space: nowrap;
+}
+
+.fit-badge {
+  display: inline-block;
+  min-width: 46px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.fit-great {
+  background: var(--great);
+  color: #04210f;
+}
+
+.fit-good {
+  background: var(--good);
+  color: #03201d;
+}
+
+.fit-ok {
+  background: var(--ok);
+  color: #2b1a00;
+}
+
+.fit-clash {
+  background: var(--clash);
+  color: #2a0707;
+}
+
+.fit-unknown {
+  background: var(--unknown);
+  color: #f3f4f6;
+}
+
+.fit-delta {
+  margin-left: 6px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Under the badge: keeps the column narrow. */
+.fit-rel {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.avail-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.avail-ready {
+  border-color: rgba(34, 197, 94, 0.55);
+  color: #86efac;
+}
+
+.avail-fetching {
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #fcd34d;
+}
+
+.avail-failed {
+  border-color: rgba(239, 68, 68, 0.6);
+  color: #fca5a5;
+  cursor: help;
+}
+
+.avail-unknown {
+  color: var(--muted);
+}
+
+/* ---- toast --------------------------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 20;
+  max-width: 420px;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #e6edf3;
+  color: #0d1117;
+  font-weight: 700;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+
+.toast-error {
+  background: #fecaca;
+  color: #450a0a;
+}
+
+/* ---- narrower laptops ---------------------------------------------------------------- */
+
+/* The queue matters more than the guests: below this width the guests go under it, so
+   the queue's action buttons stay in view without scrolling the table sideways. */
+@media (max-width: 1399px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1200px) {
+  .share {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .announce {
+    grid-column: 1 / -1;
+  }
+}
+

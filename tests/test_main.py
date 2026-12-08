@@ -879,6 +879,7 @@ def test_secrets_commands(
         "beatport.password",
         "spotify.client_id",
         "spotify.sp_dc",
+        "party.tunnel_token",
     }
     managed = lines.index("Managed by the hub (login):")
     assert lines.index("To set (hub secrets set <name>):") == 0

@@ -13,6 +13,7 @@ import sys
 import tarfile
 import zipfile
 from pathlib import Path
+from typing import Literal
 
 import pytest
 from pydantic import ValidationError
@@ -52,14 +53,18 @@ LINUX = HostPlatform("linux", "amd64")
 # --------------------------------------------------------------------------------------
 
 
-def test_catalogue_has_the_three_tools() -> None:
-    assert set(CATALOG) == {"ffmpeg", "deno", "beatportdl"}
+def test_catalogue_has_the_four_tools() -> None:
+    assert set(CATALOG) == {"ffmpeg", "deno", "beatportdl", "cloudflared"}
     assert CATALOG["ffmpeg"].executables == ("ffmpeg", "ffprobe")
     assert CATALOG["deno"].alternatives == ("node",)
     # beatportdl's first run is an interactive setup and login: never smoke-run it.
     assert CATALOG["beatportdl"].smoke_args is None
     assert CATALOG["ffmpeg"].smoke_args == ("-version",)
     assert CATALOG["deno"].smoke_args == ("--version",)
+    assert CATALOG["cloudflared"].smoke_args == ("--version",)
+
+
+PINNED_ON = {"cloudflared": "2026-12-08"}
 
 
 @pytest.mark.parametrize("name", sorted(CATALOG))
@@ -68,7 +73,7 @@ def test_catalogue_entries_are_complete(name: str) -> None:
     assert VERSION_RE.fullmatch(spec.version)
     assert version_key(spec.version) is not None
     assert spec.api_url.startswith("https://api.github.com/repos/")
-    assert spec.pinned_on == "2026-10-25"
+    assert spec.pinned_on == PINNED_ON.get(name, "2026-10-25")
     for key in REQUIRED_PLATFORMS:
         assert key in spec.assets, f"{name} has no {key} build"
     for key, asset in spec.assets.items():
@@ -141,6 +146,33 @@ def test_beatportdl_pins() -> None:
     )
 
 
+def test_cloudflared_pins() -> None:
+    spec = CATALOG["cloudflared"]
+    assert spec.version == "2026.12.0"
+    assert spec.smoke_expect == "cloudflared version"
+    base = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/"
+    assert {k: a.url.removeprefix(base) for k, a in spec.assets.items()} == {
+        "windows-amd64": "cloudflared-windows-amd64.exe",
+        "linux-amd64": "cloudflared-linux-amd64",
+        "linux-arm64": "cloudflared-linux-arm64",
+        "darwin-amd64": "cloudflared-darwin-amd64.tgz",
+        "darwin-arm64": "cloudflared-darwin-arm64.tgz",
+    }
+    windows = spec.assets["windows-amd64"]
+    assert windows.members == {"cloudflared.exe": "cloudflared-windows-amd64.exe"}
+    assert (windows.archive, windows.size) == ("raw", 55_584_112)
+    assert windows.sha256 == "d0e5ea55d46d0d28e5b55029f5a960b08751594634eb75e43652aeeb0082bcba"
+    for key in ("darwin-amd64", "darwin-arm64"):
+        assert spec.assets[key].archive == "tar.gz"
+        assert spec.assets[key].members == {"cloudflared": "cloudflared"}
+    # GitHub's digests, not the release notes' (they differ for the macOS tarballs).
+    assert spec.assets["darwin-arm64"].sha256 == (
+        "898c3fbb9660b56c1badc03e9cb978e9c503c206dc9ce611126da681de726d60"
+    )
+    # Windows on Arm runs the x64 build.
+    assert spec.asset_for(HostPlatform("windows", "arm64")) is windows
+
+
 # --------------------------------------------------------------------------------------
 # Checksum files, versions, archive types
 # --------------------------------------------------------------------------------------
@@ -208,6 +240,8 @@ def test_is_newer() -> None:
         ("https://x.test/a/tool.ZIP?token=1", "zip"),
         ("https://x.test/a/tool.tar.xz", "tar.xz"),
         ("https://x.test/a/tool.txz#frag", "tar.xz"),
+        ("https://x.test/a/tool.tgz", "tar.gz"),
+        ("https://x.test/a/tool.tar.gz?x=1", "tar.gz"),
         ("https://x.test/a/tool-linux-arm64", "raw"),
         ("https://x.test/a/tool.exe", "raw"),
     ],
@@ -400,8 +434,9 @@ def make_tar_xz(
     hardlinks: dict[str, str] | None = None,
     devices: tuple[str, ...] = (),
     dirs: tuple[str, ...] = (),
+    mode: Literal["w:xz", "w:gz"] = "w:xz",
 ) -> Path:
-    with tarfile.open(path, "w:xz") as tf:
+    with tarfile.open(path, mode) as tf:
         for d in dirs:
             info = tarfile.TarInfo(d)
             info.type, info.mode = tarfile.DIRTYPE, 0o755
@@ -435,13 +470,19 @@ FF_FILES = {
 }
 
 
-@pytest.mark.parametrize("kind", ["zip", "tar.xz"])
+@pytest.mark.parametrize("kind", ["zip", "tar.xz", "tar.gz"])
 def test_extract_members_takes_only_the_executables(tmp_path: Path, kind: str) -> None:
     archive = tmp_path / f"a.{kind}"
     if kind == "zip":
         make_zip(archive, FF_FILES, dirs=("top", "top/bin"))
     else:
-        make_tar_xz(archive, FF_FILES, dirs=("top", "top/bin"), symlinks={"top/bin/ff": "ffmpeg"})
+        make_tar_xz(
+            archive,
+            FF_FILES,
+            dirs=("top", "top/bin"),
+            symlinks={"top/bin/ff": "ffmpeg"},
+            mode="w:xz" if kind == "tar.xz" else "w:gz",
+        )
     staging = tmp_path / "staging"
     staging.mkdir()
     files = extract_members(

@@ -3,7 +3,8 @@
 The hub is two processes on one machine. **hub-edge** (Go) speaks Engine's EAAS protocol to
 the players. The **Python core** (`hub run`) does everything else: providers, search,
 stable ids, caches, Wanted and the download layer. They talk over a loopback HTTP API,
-the bridge.
+the bridge. In party mode a third process, **cloudflared**, carries the guests' song
+requests from the internet to the core's guest page.
 
 ```text
  SC LIVE 4 / Engine OS players                         (LAN)
@@ -23,10 +24,19 @@ the bridge.
    providers/  local · youtube · spotify · beatport      (hub.providers entry points)
    resolve/    ResolverChain + local · cache · beatportdl · ytdlp · ytmatch · command
                AudioCache                                       (hub.resolvers entry points)
-   tools/    ToolManager: ffmpeg · deno · beatportdl found on PATH or downloaded (pinned,
-             SHA-256 verified) into <data_dir>/tools; run_hub puts them first on PATH
+   party/    party mode (hub run --party): PartyService (rules) · PartyStore (tables)
+             GuestServer 127.0.0.1:8770 (public through the tunnel) · DjServer
+             127.0.0.1:8771 (DJ token) · Tunnel (supervised cloudflared) · fit · qr
+   tools/    ToolManager: ffmpeg · deno · beatportdl · cloudflared found on PATH or
+             downloaded (pinned, SHA-256 verified) into <data_dir>/tools; run_hub puts
+             them first on PATH
    storage/  SQLite in WAL mode (db.py, migrations/) · SecretsStore (secrets.py)
    main.py (CLI, run_hub) · edge_process.py (supervision) · logs.py · config.py
+
+ guests' phones ──https──▶ Cloudflare ◀── cloudflared (outgoing, port 7844)
+                                            │ http://127.0.0.1:<guest_port>
+                                            ▼
+                                          GuestServer (party/)
 ```
 
 The earlier Python EAAS edge (`hub/eaas/`) and its Phase 0 tooling were retired on 2026-10-25;
@@ -86,6 +96,21 @@ They never touch sockets, protobuf or the database; everything comes through the
 **The download layer** (`hub/resolve/`) turns a track into audio: see
 [download-layer.md](download-layer.md).
 
+**Party mode** (`hub/party/`, [party.md](party.md)) runs only with `hub run --party` or
+`[party] enabled`. `PartyService` holds the rules (joining, searching, requests, votes,
+limits, the queue order, the DJ's actions) over its own tables (`store.py`). Two aiohttp
+servers call it: the guest server, the cloudflared tunnel's origin, and the DJ server,
+loopback only. The core and the party meet through two small interfaces
+(`party/models.py`): `HubCore` is the party's `PartyCore` (a request goes into the
+catalog with the context `hub/requests` and to the resolvers, ready at once or onto
+Wanted with its acquisition queued; the BPM and key the players show; availability from
+sources and Wanted), and the party is the core's `RequestsSource` (the Requests
+playlist, `hub/requests`, first in the tree, its rows in queue order with the party's text
+in the comment column; every load is reported to it, which marks a request played). Guest
+searches go through the `ProviderRegistry`, never into Search History. Calls into the
+party are bounded (1 s): a failing or slow party gives an empty Requests list, never a
+failed player call.
+
 ## The bridge
 
 [bridge-api.md](bridge-api.md) is the contract. In short:
@@ -106,9 +131,10 @@ They never touch sockets, protobuf or the database; everything comes through the
 1. The SC LIVE 4 broadcasts a discovery request to `255.255.255.255:11224` every 2
    seconds. hub-edge's beacon answers with the announced name (`server.display_name`), the
    source id (the library UUID) and `grpc://<address>:50010`.
-2. The user picks the source: CreateTrust (granted), GetLibrary (`GET /playlists`: Search
-   History, Wanted, History, then one folder per provider), then GetTracks for Engine's collection
-   (`POST /list` with id `""`, served from `browse.collection`).
+2. The user picks the source: CreateTrust (granted), GetLibrary (`GET /playlists`:
+   Requests in party mode, Search History, Wanted, History, then one folder per
+   provider), then GetTracks for Engine's collection (`POST /list` with id `""`, served
+   from `browse.collection`).
 3. Opening a playlist: GetTracks, `POST /list`. hub-edge pages the list to the player.
 4. Typing a search: SearchTracks, `POST /search`, answered within the search deadline.
 5. Loading a track: GetTrack, `POST /track` with purpose `get_track`. With audio, the
@@ -127,9 +153,24 @@ They never touch sockets, protobuf or the database; everything comes through the
 ## Process supervision
 
 `hub run` starts, in this order: storage, the providers (a failing one is skipped and
-logged, never fatal), the resolvers, the core, the bridge, and hub-edge last, so players
-never find a half-started source. Shutdown runs in reverse. SIGINT and SIGTERM (Ctrl-C),
-and Ctrl-Break on Windows, stop the hub gracefully; a second one exits at once.
+logged, never fatal), the resolvers, the core, the bridge, party mode when it is on
+(never fatal either: a party that fails to start is torn down and the hub runs on without
+it), and hub-edge last, so players never find a half-started source. Shutdown runs in
+reverse. SIGINT and SIGTERM (Ctrl-C), and Ctrl-Break on Windows, stop the hub gracefully;
+a second one exits at once.
+
+Party mode starts the party service, the Requests playlist in the core, the guest server,
+the DJ server, then the tunnel (`hub/party/tunnel.py`, `[party.tunnel]`): cloudflared is
+`[party.tunnel] binary`, else `[tools.cloudflared]`, else cloudflared on PATH, looked up
+again before every start, so a background download is picked up. It runs in its own
+process group (Windows, without a console window) or session (POSIX), with the hub's
+environment minus the hub's settings, its secret variables and `TUNNEL_*`; a named
+tunnel's token goes in `TUNNEL_TOKEN`, never on the command line. Its output is logged
+(masked); the first "Registered tunnel connection" makes it `up`, and a quick tunnel's
+address is read from its output. No connection within `ready_timeout_s` (45 s): it is
+killed and restarted. Restarts wait `restart_initial_s` (2 s), doubling up to
+`restart_max_s` (60 s); a run up for a minute starts the backoff over. Stop: terminate,
+then kill after `stop_timeout_s` (5 s).
 
 hub-edge (`hub/edge_process.py`, `[edge]`):
 
@@ -187,8 +228,12 @@ the audio cache's manifest and links, the acquisition jobs, and where each track
 audio came from (`track_sources`, shown in the comment column), the BPM/key of a
 Beatport match (`track_metadata`), and what players wrote back (`performance`: beat
 grids, waveforms, cues, loops and analysed BPM/key per track and audio, with the last
-writes as received in `performance_writes`). Migrations in
-`hub/storage/migrations/` run at startup.
+writes as received in `performance_writes`). Party mode adds its parties
+(`party_sessions`, at most one current), their guests (`party_guests`, keyed by the
+SHA-256 of the guest's cookie token, never the token), the requests (`party_requests`,
+one per song and party, with the track as requested) and who backs each one
+(`party_supporters`: requesters and upvotes), plus the DJ token in `kv`
+([party.md](party.md#data)). Migrations in `hub/storage/migrations/` run at startup.
 
 Back up the whole directory with the hub stopped. The database is what keeps ids
 stable: without it every track gets a new id and the players see a new library. The
@@ -232,5 +277,23 @@ and records the outcome in the Wanted entry (`wanted`, `preparing`, `resolved`,
   a file path from a request.
 - The bridge listens on 127.0.0.1 only, behind a random bearer token compared in constant
   time; the token is masked in the hub's logs.
+- Party mode's guest server is public while the tunnel runs: cloudflared forwards the
+  internet to it on 127.0.0.1 (with `[party] lan`, the LAN reaches it directly). It serves
+  only the guest page and its API and has no moderation. Guests are a random token in an
+  HttpOnly cookie (the database keeps its SHA-256); writes need the `X-Party` header (and
+  POSTs a JSON body) and a matching `Origin`; bodies are strict and capped at 16 KiB;
+  limits apply per guest and per client address (`Cf-Connecting-IP`, believed only from
+  a loopback peer); a guest can request only tracks the server returned to a search or
+  has in its catalog; a strict Content-Security-Policy and text-only rendering keep
+  guests' names and messages from becoming markup. Nothing a guest sends reaches the
+  players except through the Requests playlist.
+- Party mode's DJ server listens on 127.0.0.1 only and the tunnel never points at it. It
+  needs the DJ token (a cookie set by the DJ link, or a bearer token; the token is kept in
+  the database, compared in constant time, printed on the console and never logged), and
+  refuses non-loopback clients, requests carrying proxy headers (`Cf-Connecting-IP`,
+  `Cf-Ray`, `Cf-Visitor`, `Cdn-Loop`, `X-Forwarded-For`) and any `Host` that is not a
+  loopback name.
+- cloudflared gets neither the hub's secrets nor its settings in its environment, only
+  the named tunnel's own token.
 - Secrets never live in the config (see [credentials.md](credentials.md)); log lines
   mask them, and hub-edge does not inherit them.

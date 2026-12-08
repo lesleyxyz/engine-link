@@ -1,8 +1,10 @@
-"""The library tree Engine browses: Search History, Wanted, History, Downloads, then one
-folder per provider.
+"""The library tree Engine browses: Requests (party mode only), Search History, Wanted,
+History, Downloads, then one folder per provider.
 
 Hub-owned nodes use the reserved provider ``hub``:
 
+- ``hub/requests``: the party's Requests playlist (``hub/party``, docs/party.md), first,
+  and only while party mode runs; its title is ``[party] playlist_title``.
 - ``hub/search-history``: the Search History folder; ``hub/search-history/<query_norm>``
   is one playlist per history entry.
 - ``hub/wanted``: the Wanted playlist.
@@ -29,9 +31,9 @@ children); a provider that never built shows an empty folder. Rebuilds run at st
 ``browse.tree_refresh_s``, after a provider's change notification (debounced) and when a
 subtree is found stale; failed ones are retried with backoff.
 
-``assemble_tree`` turns the subtrees, the history entries, the Wanted count, the played
-days and the download lists into the
-``TreeNode`` list GetLibrary answers with, with every wire id from one ``wire_ids`` batch.
+``assemble_tree`` turns the party's Requests count, the subtrees, the history entries, the
+Wanted count, the played days and the download lists into the ``TreeNode`` list GetLibrary
+answers with, with every wire id from one ``wire_ids`` batch.
 """
 
 from __future__ import annotations
@@ -67,11 +69,13 @@ from hub.core.plays import PlayedDay, day_title, month_title
 from hub.core.registry import ProviderRegistry
 from hub.core.text import sanitize
 
+REQUESTS_REF = "hub/requests"
 SEARCH_HISTORY_REF = "hub/search-history"
 WANTED_REF = "hub/wanted"
 TESTS_REF = "hub/tests"
 PLAYED_REF = "hub/played"
 DOWNLOADS_REF = "hub/downloads"
+REQUESTS_TITLE = "Requests"  # when [party] playlist_title sanitizes to nothing
 SEARCH_HISTORY_TITLE = "Search History"
 WANTED_TITLE = "Wanted"
 PLAYED_TITLE = "History"
@@ -159,6 +163,7 @@ def _is_utf8(text: str) -> bool:
 
 
 HubRefKind = Literal[
+    "requests",
     "history",
     "history_entry",
     "wanted",
@@ -187,6 +192,8 @@ class HubRef:
 def parse_hub_ref(ref: str) -> HubRef | None:
     """What a hub-owned node ref names, or None for anything else (including refs of
     other providers and malformed hub refs)."""
+    if ref == REQUESTS_REF:
+        return HubRef("requests")
     if ref == SEARCH_HISTORY_REF:
         return HubRef("history")
     if ref == WANTED_REF:
@@ -820,8 +827,10 @@ async def assemble_tree(
     tests: int | None = None,
     played: Sequence[PlayedDay] | None = None,
     downloads: Sequence[DownloadsEntry] = (),
+    requests: tuple[str, int] | None = None,
 ) -> list[TreeNode]:
-    """The top-level GetLibrary entries: Search History (one playlist per entry, in the
+    """The top-level GetLibrary entries: when ``requests`` is ``(title, count)`` (party
+    mode), the Requests playlist first; then Search History (one playlist per entry, in the
     order given, newest first), Wanted, then, when ``played`` is not None, History (one
     folder per month, one playlist per day, in the order given, newest first), then, when
     there are ``downloads``, Downloads (one playlist per list, in the order given), then one
@@ -830,7 +839,8 @@ async def assemble_tree(
     ``wire_ids`` batch."""
     cap = max(0, max_tracks_per_list)
     entries = [e for e in history if e.query_norm and _is_utf8(e.query_norm)]
-    refs: list[str] = [SEARCH_HISTORY_REF, *(history_ref(e.query_norm) for e in entries)]
+    refs: list[str] = [REQUESTS_REF] if requests is not None else []
+    refs.extend([SEARCH_HISTORY_REF, *(history_ref(e.query_norm) for e in entries)])
     refs.append(WANTED_REF)
     months: dict[str, list[PlayedDay]] = {}
     if played is not None:
@@ -875,7 +885,18 @@ async def assemble_tree(
         )
         for pid, title, subtree in providers
     ]
-    nodes = [history_node, wanted_node]
+    nodes: list[TreeNode] = []
+    if requests is not None:
+        # First: what the dance floor asked for is what the DJ looks for during a party.
+        title, count = requests
+        nodes.append(
+            TreeNode(
+                wire_id=wire[REQUESTS_REF],
+                title=sanitize(title) or REQUESTS_TITLE,
+                track_count=min(max(0, count), cap),
+            )
+        )
+    nodes.extend([history_node, wanted_node])
     if played is not None:
         nodes.append(
             TreeNode(

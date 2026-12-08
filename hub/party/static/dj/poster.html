@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  Party mode: the poster (docs/party.md). Served at /dj/poster by the DJ server, behind the
+  DJ cookie. Prints on one A4 page (portrait), and fills a TV or a tablet next to the
+  booth. poster.js follows the guest link: a quick tunnel's address changes when
+  cloudflared restarts. No inline script or style (CSP).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Request a song</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23160d2e'/%3E%3Cg fill='%23ff4fa3'%3E%3Cpath d='M24 17 L50 11 V18.5 L24 24.5 Z'/%3E%3Crect x='24' y='17' width='4' height='28'/%3E%3Crect x='46' y='11' width='4' height='29'/%3E%3Cellipse cx='20' cy='45' rx='8' ry='6' transform='rotate(-20 20 45)'/%3E%3Cellipse cx='42' cy='40' rx='8' ry='6' transform='rotate(-20 42 40)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dj/assets/poster.css">
+<script src="/dj/assets/poster.js" defer></script>
+</head>
+<body>
+<main class="poster">
+  <header class="poster-head">
+    <h1 id="title" class="title">Song requests</h1>
+    <p class="lead">Request a song</p>
+  </header>
+
+  <section class="poster-qr" aria-label="QR code">
+    <div class="qr-box">
+      <img id="qr" class="qr" alt="QR code: scan it to request a song" hidden>
+      <p id="waiting" class="waiting">Waiting for the tunnel…</p>
+    </div>
+    <p id="url" class="url"></p>
+  </section>
+
+  <ol class="steps">
+    <li class="step">
+      <span class="step-num" aria-hidden="true">1</span>
+      <span class="step-title">Scan</span>
+      <span class="step-text">the code with your phone's camera</span>
+    </li>
+    <li class="step">
+      <span class="step-num" aria-hidden="true">2</span>
+      <span class="step-title">Your name</span>
+      <span class="step-text">so the DJ knows who asked</span>
+    </li>
+    <li class="step">
+      <span class="step-num" aria-hidden="true">3</span>
+      <span class="step-title">Search &amp; request</span>
+      <span class="step-text">and +1 what others picked</span>
+    </li>
+  </ol>
+</main>
+
+<p id="notice" class="notice" role="alert" hidden></p>
+<button id="print" class="print-btn" type="button">Print</button>
+</body>
+</html>

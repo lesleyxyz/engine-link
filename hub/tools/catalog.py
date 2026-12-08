@@ -1,12 +1,15 @@
-"""Pinned downloads of the external tools the resolvers run: ffmpeg (and ffprobe), deno and
-beatportdl.
+"""Pinned downloads of the external tools the hub runs: ffmpeg (and ffprobe), deno and
+beatportdl for the resolvers, cloudflared for the party's tunnel.
 
 Every asset is pinned by exact version, URL and SHA-256. The values were taken from the
 GitHub release API on 2026-10-25 (the ``api_url`` of each tool) and checked three ways: the
 API's own ``digest`` field where GitHub has one, a SHA-256 computed over the downloaded
 file, and the project's published checksum file where there is one. beatportdl's release
 predates GitHub's digests and publishes no checksums, so its pins were computed twice, over
-the browser download and over the API asset endpoint, with the same result.
+the browser download and over the API asset endpoint, with the same result. cloudflared was
+pinned on 2026-12-08 from GitHub's asset digests (the Windows build also downloaded and
+hashed): its release notes list other SHA-256s for the macOS ``.tgz`` files, but GitHub's
+digests are those of the files GitHub serves, which is what the installer checks.
 
 - ffmpeg: BtbN/FFmpeg-Builds, the GPL static build of the n9.0 release branch from the
   month-end auto-build of September 2026. BtbN keeps the last build of each month for two
@@ -16,6 +19,8 @@ the browser download and over the API asset endpoint, with the same result.
   challenges; node works too when it is already installed.
 - beatportdl: the raw release executables. The tool has no version flag, and running it
   starts its interactive setup and login, so it gets no smoke check.
+- cloudflared: Cloudflare's release builds, raw executables except on macOS (a ``.tgz``
+  holding ``cloudflared``). Only ``hub run`` with a party tunnel needs it, never a resolver.
 
 ``[tools.<name>]`` may replace an entry's ``url``, ``sha256`` and ``version`` (see
 ``ToolOverride`` in ``manager.py``); the archive type follows the URL.
@@ -31,7 +36,7 @@ import sys
 from dataclasses import dataclass, field
 from typing import Literal
 
-ArchiveType = Literal["raw", "zip", "tar.xz"]
+ArchiveType = Literal["raw", "zip", "tar.xz", "tar.gz"]
 
 # Platform keys: "<system>-<arch>".
 WINDOWS_AMD64 = "windows-amd64"
@@ -163,6 +168,8 @@ def archive_type_for(url: str) -> ArchiveType:
         return "zip"
     if path.endswith((".tar.xz", ".txz")):
         return "tar.xz"
+    if path.endswith((".tar.gz", ".tgz")):
+        return "tar.gz"
     return "raw"
 
 
@@ -368,7 +375,73 @@ BEATPORTDL = ToolSpec(
     description="downloads Beatport tracks with the user's streaming plan",
 )
 
-CATALOG: dict[str, ToolSpec] = {spec.name: spec for spec in (FFMPEG, DENO, BEATPORTDL)}
+# --------------------------------------------------------------------------------------
+# cloudflared (checked 2026-12-08)
+# --------------------------------------------------------------------------------------
+
+_CLOUDFLARED_VERSION = "2026.12.0"
+_CLOUDFLARED_BASE = (
+    f"https://github.com/cloudflare/cloudflared/releases/download/{_CLOUDFLARED_VERSION}"
+)
+
+
+def _cloudflared_asset(name: str, sha256: str, size: int) -> Asset:
+    url = f"{_CLOUDFLARED_BASE}/{name}"
+    if name.endswith(".tgz"):
+        # The macOS builds: a gzipped tarball with the executable at its root.
+        return Asset(
+            url=url,
+            sha256=sha256,
+            archive="tar.gz",
+            size=size,
+            members={"cloudflared": "cloudflared"},
+        )
+    exe = "cloudflared.exe" if name.endswith(".exe") else "cloudflared"
+    return Asset(url=url, sha256=sha256, archive="raw", size=size, members={exe: name})
+
+
+CLOUDFLARED = ToolSpec(
+    name="cloudflared",
+    version=_CLOUDFLARED_VERSION,
+    executables=("cloudflared",),
+    assets={
+        WINDOWS_AMD64: _cloudflared_asset(
+            "cloudflared-windows-amd64.exe",
+            "d0e5ea55d46d0d28e5b55029f5a960b08751594634eb75e43652aeeb0082bcba",
+            55_584_112,
+        ),
+        LINUX_AMD64: _cloudflared_asset(
+            "cloudflared-linux-amd64",
+            "55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef",
+            40_420_102,
+        ),
+        LINUX_ARM64: _cloudflared_asset(
+            "cloudflared-linux-arm64",
+            "113022beb797eb4bb1fa4a32f451aac7ea013dbfad1a55ee22b59c424bf2d373",
+            37_846_263,
+        ),
+        DARWIN_AMD64: _cloudflared_asset(
+            "cloudflared-darwin-amd64.tgz",
+            "09d1bf18ac1659e14d008e4111be2e312b0227173ace39f96219c8e1fa3bf5a7",
+            21_901_409,
+        ),
+        DARWIN_ARM64: _cloudflared_asset(
+            "cloudflared-darwin-arm64.tgz",
+            "898c3fbb9660b56c1badc03e9cb978e9c503c206dc9ce611126da681de726d60",
+            19_979_778,
+        ),
+    },
+    api_url=(
+        "https://api.github.com/repos/cloudflare/cloudflared/releases/tags/" + _CLOUDFLARED_VERSION
+    ),
+    pinned_on="2026-12-08",
+    homepage="https://github.com/cloudflare/cloudflared",
+    smoke_args=("--version",),
+    smoke_expect="cloudflared version",
+    description="publishes the party guest page through a Cloudflare tunnel",
+)
+
+CATALOG: dict[str, ToolSpec] = {spec.name: spec for spec in (FFMPEG, DENO, BEATPORTDL, CLOUDFLARED)}
 TOOL_NAMES: tuple[str, ...] = tuple(CATALOG)
 
 

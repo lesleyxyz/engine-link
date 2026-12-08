@@ -11,12 +11,14 @@ A download:
 2. is checked against its pinned SHA-256 before anything reads it as an archive or runs it
    (a mismatch deletes it);
 3. is unpacked into a staging directory next to the target, taking only the executables
-   (and a licence file): every archive member is checked first, and absolute paths, ``..``,
-   drive letters and links pointing out of the archive reject the whole archive;
+   (and a licence file) from a .zip, .tar.xz or .tar.gz: every archive member is checked
+   first, and absolute paths, ``..``, drive letters and links pointing out of the archive
+   reject the whole archive;
 4. gets a ``manifest.json`` (version, SHA-256, source URL, install time, each file's size
    and SHA-256) and, on POSIX, mode 0755;
-5. may be smoke-checked (``ffmpeg -version``, ``deno --version``; never beatportdl, whose
-   first run is an interactive login) from the staging directory;
+5. may be smoke-checked (``ffmpeg -version``, ``deno --version``, ``cloudflared
+   --version``; never beatportdl, whose first run is an interactive login) from the staging
+   directory;
 6. is moved to ``<base_dir>/<name>/<version>/`` in one rename. A version directory without a
    valid manifest is ignored, so a crash never leaves a half install in use.
 
@@ -44,6 +46,7 @@ import subprocess
 import tarfile
 import time
 import zipfile
+import zlib
 from collections.abc import Awaitable, Callable, Iterable, Iterator, Mapping, MutableMapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -209,6 +212,8 @@ class ToolsSettings(BaseModel):
     ffmpeg: ToolOverride = Field(default_factory=ToolOverride)
     deno: ToolOverride = Field(default_factory=ToolOverride)
     beatportdl: ToolOverride = Field(default_factory=ToolOverride)
+    # Only hub run with a party tunnel ([party.tunnel]) uses it.
+    cloudflared: ToolOverride = Field(default_factory=ToolOverride)
 
     def tool(self, name: str) -> ToolOverride:
         value = getattr(self, name, None)
@@ -452,8 +457,8 @@ def extract_members(
     max_bytes: int,
     optional: Mapping[str, str] | None = None,
 ) -> dict[str, dict[str, Any]]:
-    """Copy the members named in ``wanted`` (file name -> path hint) from a zip or tar.xz
-    into ``staging`` as flat files; returns each file's size and SHA-256.
+    """Copy the members named in ``wanted`` (file name -> path hint) from a zip, tar.xz or
+    tar.gz into ``staging`` as flat files; returns each file's size and SHA-256.
 
     Every member is checked, wanted or not: one unsafe path or link rejects the archive. A
     wanted file is the member at its hinted path, else the only regular file with that
@@ -468,8 +473,9 @@ def extract_members(
         if kind == "zip":
             zf = stack.enter_context(zipfile.ZipFile(archive))
             entries: Iterator[_Entry] = _zip_entries(zf)
-        elif kind == "tar.xz":
-            tf = stack.enter_context(tarfile.open(archive, mode="r:xz"))
+        elif kind in ("tar.xz", "tar.gz"):
+            mode: Literal["r:xz", "r:gz"] = "r:xz" if kind == "tar.xz" else "r:gz"
+            tf = stack.enter_context(tarfile.open(archive, mode=mode))
             entries = _tar_entries(tf)
         else:
             raise ToolError(f"not an archive type: {kind}")
@@ -567,7 +573,7 @@ async def run_program(argv: list[str], timeout: float, cwd: Path | None) -> tupl
 
 
 class ToolManager:
-    """Keeps ffmpeg, deno and beatportdl available (see the module docstring)."""
+    """Keeps the catalogue's tools available (see the module docstring)."""
 
     def __init__(
         self,
@@ -623,7 +629,7 @@ class ToolManager:
             if archive == "raw" and len(executables) > 1:
                 raise ToolError(
                     f"{name}: a single-file download cannot hold {', '.join(executables)};"
-                    " point url at a .zip or .tar.xz"
+                    " point url at a .zip, .tar.xz or .tar.gz"
                 )
             return Plan(
                 name=name,
@@ -998,7 +1004,14 @@ class ToolManager:
             if self.settings.smoke_check and spec.smoke_args is not None:
                 await self._smoke(spec, staging / self._primary(spec))
             await asyncio.to_thread(self._commit, staging, target, spec.name, plan.sha256, force)
-        except (OSError, zipfile.BadZipFile, tarfile.TarError, lzma.LZMAError, EOFError) as exc:
+        except (
+            OSError,
+            zipfile.BadZipFile,
+            tarfile.TarError,
+            lzma.LZMAError,
+            zlib.error,
+            EOFError,
+        ) as exc:
             # Disk full, permissions, a corrupt (yet hash-matching override) archive:
             # callers only ever see ToolError, so ensure() backs off and never raises.
             raise ToolError(f"{spec.name} {plan.version}: install failed: {exc}") from exc

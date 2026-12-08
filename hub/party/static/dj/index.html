@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+  Party mode: the DJ page (docs/party.md, "What the DJ sees"). Served at /dj by the DJ
+  server on 127.0.0.1 only, behind the DJ cookie. The CSP allows only this origin's
+  scripts and styles: no inline script, no style attribute, no event-handler attribute.
+  dj.js fills the page; guests' names and messages go in with textContent only.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>DJ · Song requests</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23160d2e'/%3E%3Cg fill='%23ff4fa3'%3E%3Cpath d='M24 17 L50 11 V18.5 L24 24.5 Z'/%3E%3Crect x='24' y='17' width='4' height='28'/%3E%3Crect x='46' y='11' width='4' height='29'/%3E%3Cellipse cx='20' cy='45' rx='8' ry='6' transform='rotate(-20 20 45)'/%3E%3Cellipse cx='42' cy='40' rx='8' ry='6' transform='rotate(-20 42 40)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dj/assets/dj.css">
+<script src="/dj/assets/dj.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <button id="title" class="title-btn" type="button" title="Rename the party">Song requests</button>
+    <span id="paused-badge" class="badge badge-paused" hidden>Requests paused</span>
+  </div>
+  <div class="tunnel" aria-live="polite">
+    <span id="tunnel-badge" class="badge tunnel-off">Tunnel</span>
+    <a id="tunnel-url" class="tunnel-url" target="_blank" rel="noopener noreferrer" hidden></a>
+    <span id="tunnel-error" class="tunnel-problem" hidden></span>
+  </div>
+  <div class="top-actions">
+    <button id="pause" class="btn" type="button" aria-pressed="false">Pause requests</button>
+    <a class="btn" href="/dj/poster" target="_blank" rel="noopener">Print poster</a>
+    <a class="btn" href="/dj/api/export.csv" download>Export CSV</a>
+    <button id="new-party" class="btn btn-danger" type="button">New party</button>
+  </div>
+</header>
+
+<p id="lost" class="lost" role="alert" hidden>The hub does not answer. Retrying…</p>
+<p id="signin" class="signin" role="alert" hidden>This browser is not signed in to the DJ page: open the DJ link that <code>hub run</code> printed (it ends in <code>/dj?t=…</code>), then reload.</p>
+
+<section class="share" aria-label="Guest link">
+  <div class="qr-frame">
+    <img id="qr" class="qr" alt="QR code of the guest link" width="148" height="148" hidden>
+    <p id="qr-empty" class="qr-empty">No link yet</p>
+  </div>
+  <div class="links">
+    <div class="link-row">
+      <span class="label">Guest link</span>
+      <a id="guest-url" class="guest-url" target="_blank" rel="noopener noreferrer" hidden></a>
+      <span id="guest-waiting" class="waiting">Waiting for the tunnel…</span>
+      <button id="copy" class="btn btn-small" type="button" disabled>Copy</button>
+    </div>
+    <div class="link-row link-row-small">
+      <span class="label">This computer</span>
+      <a id="local-url" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+    <div id="lan-row" class="link-row link-row-small" hidden>
+      <span class="label">LAN</span>
+      <a id="lan-url" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+    <p id="stats" class="stats"></p>
+  </div>
+  <form id="announce-form" class="announce" novalidate>
+    <label for="announce-input" class="label">Announcement to every guest</label>
+    <div class="announce-row">
+      <input id="announce-input" class="input" type="text" maxlength="200" autocomplete="off"
+             placeholder="Last call for requests at 1:00!">
+      <button class="btn" type="submit">Send</button>
+      <button id="announce-clear" class="btn" type="button">Clear</button>
+    </div>
+    <p id="announce-current" class="muted"></p>
+  </form>
+</section>
+
+<div class="layout">
+  <main class="main">
+    <section class="panel reference" aria-labelledby="reference-heading">
+      <div class="panel-head">
+        <h2 id="reference-heading">Fits against</h2>
+        <label class="reference-pick">
+          <span class="label">Reference</span>
+          <select id="reference-select" class="input"></select>
+        </label>
+      </div>
+      <div id="reference-body" class="reference-body"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="queue-heading">
+      <div class="panel-head">
+        <h2 id="queue-heading">Queue <span id="queue-count" class="count"></span></h2>
+      </div>
+      <div class="table-wrap">
+        <table class="grid queue">
+          <thead>
+            <tr>
+              <th scope="col" class="num">#</th>
+              <th scope="col">Track</th>
+              <th scope="col" class="num">BPM</th>
+              <th scope="col">Key</th>
+              <th scope="col" class="num">Length</th>
+              <th scope="col">Fit</th>
+              <th scope="col" class="num">Votes</th>
+              <th scope="col">Requested by</th>
+              <th scope="col">Audio</th>
+              <th scope="col" class="num">Age</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="queue-body"></tbody>
+        </table>
+      </div>
+      <p id="queue-empty" class="empty" hidden>No requests waiting.</p>
+    </section>
+
+    <details class="panel" id="played-panel">
+      <summary><h2>Played <span id="played-count" class="count"></span></h2></summary>
+      <div class="table-wrap">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th scope="col" class="num">Played</th>
+              <th scope="col">Track</th>
+              <th scope="col" class="num">BPM</th>
+              <th scope="col">Key</th>
+              <th scope="col" class="num">Votes</th>
+              <th scope="col">Requested by</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="played-body"></tbody>
+        </table>
+      </div>
+      <p id="played-empty" class="empty" hidden>Nothing played from the requests yet.</p>
+    </details>
+
+    <details class="panel" id="declined-panel">
+      <summary><h2>Declined <span id="declined-count" class="count"></span></h2></summary>
+      <div class="table-wrap">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th scope="col">Track</th>
+              <th scope="col">Note to the guest</th>
+              <th scope="col" class="num">Votes</th>
+              <th scope="col">Requested by</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="declined-body"></tbody>
+        </table>
+      </div>
+      <p id="declined-empty" class="empty" hidden>Nothing declined.</p>
+    </details>
+  </main>
+
+  <aside class="side">
+    <section class="panel" aria-labelledby="guests-heading">
+      <div class="panel-head">
+        <h2 id="guests-heading">Guests <span id="guests-count" class="count"></span></h2>
+      </div>
+      <div class="table-wrap">
+        <table class="grid guests">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col" class="num" title="Requests">Req</th>
+              <th scope="col" class="num" title="Upvotes given">Votes</th>
+              <th scope="col" class="num">Seen</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="guests-body"></tbody>
+        </table>
+      </div>
+      <p id="guests-empty" class="empty" hidden>No guests yet.</p>
+    </section>
+  </aside>
+</div>
+
+<p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>
