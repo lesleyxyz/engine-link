@@ -1,0 +1,645 @@
+# SC Live 4 Discovery Hub: example configuration
+#
+# Copy this file to config.toml next to it (or anywhere, then pass --config PATH or set
+# HUB_CONFIG), edit it and check it with `hub check-config`. Every option is listed; a
+# commented-out line shows the default. Unknown keys are errors, so a typo is reported
+# instead of being ignored; in a [providers.*] or [resolvers.*] section it disables only
+# that provider or resolver.
+#
+# SECRETS NEVER GO IN THIS FILE. The Beatport username and password, the Beatport token, the
+# Spotify login and cookie come from the environment, the OS keyring or <data_dir>/secrets.json, and
+# this file has no key for any of them. Store them with `hub secrets set NAME`; see
+# docs/credentials.md.
+#
+# Windows paths: a TOML "string" treats backslashes as escapes. Write 'D:\Music' (single
+# quotes: a literal string) or "D:/Music".
+
+# ---------------------------------------------------------------------------------------
+[server]
+# The name on the SC LIVE 4's source picker, and the library's title.
+display_name = "Hub"
+
+# This machine's LAN address. hub-edge then serves only on it and answers discovery only
+# on that interface. Set it on a machine with several network interfaces (Wi-Fi and
+# Ethernet, VPN, Docker or Hyper-V adapters). Unset: every interface.
+# bind_ip = "192.168.1.50"
+
+# The players allowed to connect, as IPv4 networks or addresses; loopback is always
+# allowed. Set it to your LAN. Empty: everyone (hub-edge logs a warning).
+# allow_clients = ["192.168.1.0/24"]
+
+# The database, the audio cache, secrets.json and the providers' and resolvers' own files.
+# A relative path is relative to this file's directory. In Docker: "/data".
+# Back this directory up: the track ids and the library identity players remember are in
+# its database, and a new database looks like a new library to them.
+data_dir = "data"
+
+# The library id in GetLibraries. When it is a UUID it is also the library UUID that
+# Engine's track ids and the announced source id carry; otherwise the hub generates one
+# once and keeps it in the database. Changing it makes players see a new library.
+# library_id = "engine-link-hub"
+
+# ---------------------------------------------------------------------------------------
+[search]
+# The time budget of one search's fan-out to the providers, in milliseconds. Results
+# that arrive later are added to that query's Search History entry.
+# deadline_ms = 2500
+# Rows in one merged result list.
+# max_results = 60
+# Result order: owned (playable) tracks first, then tracks whose artist and title hold
+# every word of the query, then some, then none. Within each group the providers take
+# turns, each in its own ranking, in this order.
+# provider_priority = ["local", "engine", "beatport", "spotify", "youtube"]
+# Rows one provider may place before the other providers' rows, so one provider with many
+# loose matches cannot push out the others' exact ones. Its further rows go to the end
+# of the list. Owned tracks are never capped. 0: no cap.
+# max_per_provider = 20
+# A search starting with a prefix ("yt: daft punk", "bp:high note") asks that provider
+# only; Search History keeps the whole text. Every provider's id and tag work as a prefix
+# ("youtube:", "yt:"); these are extra names (prefix without the colon = provider id).
+# provider_prefixes = { yt = "youtube", youtube = "youtube", bp = "beatport", beatport = "beatport", sp = "spotify", spotify = "spotify", local = "local" }
+# Shorter queries are not searched.
+# min_query_chars = 2
+# true: return at most the request's page_size rows (25 from the SC LIVE 4). false: up to
+# max_results rows, which hub-edge sends page by page as Engine DJ does.
+# honor_page_size = false
+# How long providers that missed the deadline may keep running, in seconds.
+# late_result_timeout_s = 30.0
+# Search History keeps this many queries.
+# history_size = 50
+# A query that extends the newest history entry within this many seconds replaces it, so
+# typing "da", "daf", "daft" leaves one entry.
+# coalesce_window_s = 10.0
+# Two copies of a track (same artist and title) count as duplicates only when their
+# lengths differ by at most this many milliseconds.
+# dedupe_duration_tolerance_ms = 2000
+# false: duplicates collapse within one provider only, so the same track from Spotify,
+# YouTube and Beatport is three rows, each with its own tag. true: one row (the owned
+# copy, else the one of the provider first in provider_priority).
+# cross_provider_dedupe = false
+# A query goes into Search History only once it has settled: no newer search for this
+# many milliseconds, or a track loaded or opened. Players search on every keystroke. 0:
+# record every search at once.
+# history_settle_ms = 1500
+# Providers that answer from this machine and are asked at once.
+# local_providers = ["local", "engine"]
+# The other (remote) providers are asked only after this many milliseconds, so a
+# keystroke the player supersedes in the meantime never reaches Beatport or YouTube.
+# 0: ask every provider at once.
+# remote_debounce_ms = 300
+
+# ---------------------------------------------------------------------------------------
+[browse]
+# The time budget for opening a list when a provider has to be asked, in milliseconds.
+# Lists are answered from cache whenever possible.
+# deadline_ms = 2500
+# The longest list served. Longer playlists are cut, or split (next option).
+# max_tracks_per_list = 5000
+# Split playlists longer than max_tracks_per_list into numbered parts, "Name (1/3)", ...
+# split_large_playlists = false
+# The list players show right after the source is selected (Engine's collection), as a
+# node ref "<provider>/<key>". "local/all" is Local's "All tracks". Empty: none.
+# collection = "local/all"
+# true: cap a list at the request's page_size. Lists have no offset and players read
+# every page (hub-edge pages them), so that would cut lists short.
+# honor_page_size = false
+# The order of the provider folders after Search History, Wanted and History; providers
+# left out follow alphabetically.
+# provider_order = ["local", "engine", "youtube", "spotify", "beatport"]
+# Only the first rows of a list carry their artwork inline (the edge fetches the rest).
+# artwork_rows = 50
+# The time one list may spend making missing thumbnails, in milliseconds.
+# artwork_budget_ms = 800
+# Rebuild each provider's folder tree this often, in seconds.
+# tree_refresh_s = 3600
+# Limits for one provider's folder tree.
+# max_tree_depth = 6
+# max_tree_nodes_per_provider = 2000
+
+# ---------------------------------------------------------------------------------------
+[display]
+# Where the provider tag of a discovered track goes: "comment", "title", "artist" or
+# "none". Local tracks carry no tag.
+# tag_field = "comment"
+# {tag} is the provider's short tag: YT (YouTube), SP (Spotify) or BP (Beatport).
+# tag_format = "[{tag}] "
+# Where the audio comes from, appended to the comment once a track has audio:
+# "[SP] ← YT" (matched and downloaded from YouTube), "[SP] ← BP" (from its Beatport match),
+# "[BP] ← BP" (beatportdl), "[BP] ← local" (your own file of the same recording). {source}
+# is YT (ytdlp, ytmatch), BP (beatportdl), local, cmd (command), or another resolver's id.
+# A stream-on-load WAV shows the source it was decoded from. "": not shown.
+# source_format = " ← {source}"
+# Only the retired Python edge read this ("camelot" 8A, "openkey" 1m, "text" A min).
+# hub-edge sends Engine's key index; players show keys in their own notation.
+# key_format = "camelot"
+
+# ---------------------------------------------------------------------------------------
+[history]
+# The History folder: the tracks loaded onto the decks, one folder per month with one
+# playlist per day, newest first, each in load order. Rows are the original tracks (same
+# ids, so cues and other write-back apply).
+# The local time a day starts at ("HH:MM"): a load before it counts for the day before,
+# so a gig past midnight stays one playlist.
+# day_starts_at = "06:00"
+# The same track loaded again on the same player within this many seconds (a reload) is
+# not listed again. 0: list every load.
+# dedupe_window_s = 120
+# Keep the last N days (today included). 0: keep every day.
+# keep_days = 0
+
+# ---------------------------------------------------------------------------------------
+[cache]
+# How long provider answers stay fresh, in seconds. Stale entries are still served (and
+# refreshed in the background), for stale_grace_s more, whenever a provider cannot answer.
+# ttl_search_s = 86400      # searches: 24 h
+# ttl_charts_s = 21600      # Beatport Top 100s and charts: 6 h
+# ttl_library_s = 3600      # folders and playlists: 1 h
+# ttl_lookup_s = 604800     # single-track lookups: 7 days
+# ttl_artwork_s = 2592000   # thumbnails: 30 days
+# stale_grace_s = 2592000   # 30 days
+# Entries kept in memory in front of the database.
+# memory_items = 512
+
+# ---------------------------------------------------------------------------------------
+[eaas]
+# The software version hub-edge announces in discovery (HUB_EDGE_VERSION). Engine does
+# not appear to check it.
+# software_version = "1.0.0"
+# The per-file size cap in bytes. Engine's file_size is 32 bits and MimicDJ documents
+# 250,000,000 bytes as the limit; larger files are never offered.
+# max_file_size = 250000000
+# GetTrack's time budget when a request carries none (hub-edge always sends the player's
+# remaining deadline), in milliseconds. Players cancel GetTrack after about 5 s.
+# gettrack_budget_ms = 4000
+# The resolver chain's share of a GetTrack, in milliseconds.
+# resolve_budget_ms = 1000
+# The TrackBlobUrl.url template the core fills in for GetTrack.
+# blob_url_template = '<C:\hub\{token}.{ext}>'
+# discovery_reply, gettrack_miss_status, event_stream_mode, record_dir and
+# max_message_bytes were read only by the retired Python edge: they are ignored with a warning.
+
+# ---------------------------------------------------------------------------------------
+[edge]
+# hub-edge, the Go process that speaks EAAS to the players. `hub run` starts it once the
+# core is ready, restarts it with backoff when it exits, and stops it on shutdown.
+# false: run the core and the bridge without it (the players see nothing).
+# enabled = true
+# The binary. Unset: <repo>/edge/hub-edge (hub-edge.exe on Windows), then
+# <repo>/bin/hub-edge, then hub-edge on PATH. A relative path is relative to this file.
+# Build it with scripts/build-edge.sh or scripts/build-edge.ps1.
+# binary = "/usr/local/bin/hub-edge"     # Windows: 'C:\Tools\hub-edge.exe'
+# With Go on PATH, `hub run` rebuilds the repo-local binary (<repo>/edge/hub-edge[.exe])
+# before starting it when a Go source (*.go, go.mod, go.sum under edge/ or the
+# enginedj-eaas module its replace directive points at) is newer: `go build`, up to 5
+# minutes. Without Go, after a failed build, or for any other binary ([edge] binary,
+# Docker, a Pi with a copied binary) it logs a warning and starts the binary as it is.
+# `hub check-config` reports a stale binary.
+# auto_build = true
+# How long to wait for its HUB_EDGE_READY line, in seconds.
+# ready_timeout_s = 20.0
+# The first restart delay after it exits, doubling up to restart_max_s, in seconds.
+# restart_initial_s = 1.0
+# restart_max_s = 60.0
+# How long a graceful stop may take before it is killed, in seconds.
+# stop_timeout_s = 5.0
+# Its log level: "debug", "info", "warn" or "error". Its log lines go into the hub's log.
+# log_level = "info"
+# Keep what the players write back after analysing a track (beat grid, waveforms, the
+# analysed BPM and key) and every hot cue, loop and grid edit, and serve it on the next
+# load of the same audio, on any player and after restarts: no re-analysis, cues back.
+# The analysed BPM/key also become the track's BPM/key in lists, filters and Match.
+# write_back = true
+
+# ---------------------------------------------------------------------------------------
+[tools]
+# ffmpeg, deno and beatportdl, which the ytdlp, ytmatch and beatportdl resolvers run.
+# `hub run` puts the installed ones first on PATH and downloads missing ones in the
+# background (only those a resolver in [resolve] order needs; startup never waits).
+# Downloads are pinned builds, checked against their SHA-256 before anything is unpacked,
+# and installed to <dir>/<tool>/<version>/ with a manifest.json. `hub tools status` shows
+# where each tool comes from; `hub tools install` / `hub tools update` do it by hand.
+# false: never download; use what is on PATH or configured below.
+# auto_download = true
+# A tool already on PATH wins over a managed install. deno is not downloaded when node is
+# on PATH (yt-dlp uses either).
+# prefer_system = true
+# Managed installs. Unset: <data_dir>/tools. Relative paths are relative to this file.
+# Meant for one hub process.
+# dir = "/srv/hub-tools"
+# One whole download, and no bytes for this long, in seconds.
+# download_timeout_s = 900.0
+# stall_timeout_s = 60.0
+# Size caps for one download and for everything taken out of its archive, in bytes.
+# max_download_bytes = 536870912
+# max_extract_bytes = 1073741824
+# Run "<tool> -version" once after verifying a download (never for beatportdl).
+# smoke_check = true
+# smoke_timeout_s = 30.0
+# After a failed download, wait this long before trying again, in seconds.
+# retry_after_s = 900.0
+
+# Per tool: [tools.ffmpeg], [tools.deno], [tools.beatportdl].
+# [tools.ffmpeg]
+# false: never located or downloaded by the hub.
+# enabled = true
+# An executable to use as is (ffprobe is expected next to ffmpeg).
+# path = "/opt/ffmpeg/bin/ffmpeg"
+# Another build than the pinned one: url and sha256 together; version names its folder.
+# url = "https://example.org/ffmpeg.tar.xz"
+# sha256 = "<64 hex digits>"
+# version = "custom"
+
+# ---------------------------------------------------------------------------------------
+[resolve]
+# The download layer (docs/download-layer.md). Resolvers in the order a GetTrack asks
+# them and the background acquisition tries them; the first one that makes a track
+# playable wins. local: your own files. cache: everything acquired so far. beatportdl:
+# Beatport tracks with your Beatport streaming plan (docs/beatportdl.md), and Spotify
+# tracks through their ISRC's Beatport match. ytdlp: YouTube tracks. ytmatch: Spotify and
+# Beatport tracks through their YouTube match. Add "command" for a downloader of your own
+# (see [resolvers.command]). Default: ["local"].
+# Each track tries its own service first, then the others (docs/download-layer.md,
+# "Download fallbacks"): YouTube: ytdlp, another upload (ytmatch), Beatport (beatportdl);
+# Beatport: beatportdl, ytmatch; Spotify: beatportdl by ISRC, ytmatch.
+order = ["local", "cache", "beatportdl", "ytdlp", "ytmatch"]
+# Play another provider's track from your own file of the same recording: a Local file (by
+# ISRC, else artist, title and length), else an Engine DJ library file (strict: artists,
+# title, mix and length within 3 s, or the ISRC from its tags; never an ambiguous one).
+# match_owned_files = true
+# Start acquiring a track as soon as a player fails to load it (it is added to Wanted).
+# false: tracks only go on the Wanted list.
+# prepare_on_wanted = true
+# Acquisitions running at once.
+# prepare_workers = 2
+# An acquisition that fails for a passing reason (network, rate limit, timeout) is tried
+# up to max_attempts times in all. The second try comes retry_base_s seconds after the
+# first and each wait doubles (longer when a service asks for it; at most a day).
+# max_attempts = 5
+# retry_base_s = 300.0
+# The audio cache's size limit in bytes; the least recently used files are evicted.
+# Files are kept in the format the source delivered, as
+# <data_dir>/audio/<youtube|beatport|other>/<Artist(s)> - <Title> (<Mix>) [<id>].<ext>.
+# audio_cache_max_bytes = 21474836480   # 20 GiB
+# Stream on load (docs/download-layer.md): the first load of a track without audio but
+# with a known length plays. GetTrack answers at once with a file of fixed size; while the
+# audio is acquired the player's download is kept alive by trickling its padding, then
+# the audio follows at full speed. For AAC sources (YouTube, Beatport "high"/"medium") it
+# is an M4A with free boxes and the original's samples (no WAV at all; later loads play
+# the stored original); for anything else a WAV (16-bit, 44.1 kHz, stereo).
+# stream_on_load = true
+# "auto" (as above), "m4a" or "wav" (one format for every track).
+# stream_format = "auto"
+# The M4A's leading free box in bytes. The time the acquisition may take is free_bytes
+# divided by trickle_bytes_per_s (400000 / 1500 = about 4.4 minutes); past it the download
+# is aborted and the track stays on Wanted.
+# free_bytes = 400000
+# The M4A's announced size: the track's length at the source's highest bitrate (YouTube
+# 130 kbps, Beatport "high" 256 kbps) times this. Audio that needs more aborts that load
+# (the download is kept and plays from the next load).
+# stream_margin = 1.06
+# The WAV's padding chunk in bytes (its time budget: junk_bytes / trickle_bytes_per_s).
+# junk_bytes = 400000
+# Padding bytes per second while waiting. The SC LIVE 4 gives up below 1,000 bytes/s
+# over 10 s; at least 1200.
+# trickle_bytes_per_s = 1500
+# The padding chunk: "JUNK", or "LIST" (a LIST/INFO chunk with one ICMT comment of
+# zeros) if the player turns out not to skip JUNK. `hub test-wav` writes a test file.
+# junk_chunk = "JUNK"
+# Abort when the audio is longer or shorter than the track's length by more than this
+# (the wrong recording was matched).
+# max_length_diff_s = 2.0
+
+# ---------------------------------------------------------------------------------------
+[downloads]
+# `hub get URL...`: whole playlists, charts, releases, albums or single tracks fetched into
+# the audio cache through the resolvers above, one playlist per list in the Downloads
+# folder on the player (docs/download-layer.md, "hub get").
+# Tracks downloaded at once, over every list. 0: prepare_workers above.
+# workers = 0
+# The longest a provider may take to read one link (a long YouTube playlist, an album).
+# list_timeout_s = 180.0
+# Tracks taken from one link, at most.
+# max_tracks = 2000
+
+# ---------------------------------------------------------------------------------------
+[debug]
+# Always show the "Hub tests" playlist at the end of the library, with the stream-on-load
+# test files (an M4A and a WAV tone in the padded layouts); the hub writes them at
+# startup (the M4A needs ffmpeg). Without this, `hub test-m4a` writes them and the
+# playlist shows while they exist (`hub test-m4a --remove` deletes them).
+# test_tracks = false
+
+# ---------------------------------------------------------------------------------------
+[logging]
+# "DEBUG", "INFO", "WARNING" or "ERROR".
+# level = "INFO"
+# One JSON object per line on stderr. false: readable text, nicer in a terminal.
+# json_logs = true
+
+# =======================================================================================
+# Providers. Each section is optional, and every provider below runs unless its section
+# says enabled = false. Three options exist in every section:
+#
+#   enabled = true
+#   rate_limit_per_s = 2.0   # requests per second to the service; unset: the provider's own
+#   timeout_s = 8.0          # ceiling for one call; unset: the provider's own
+# =======================================================================================
+
+[providers.local]
+# Your music folders (MP3, M4A/AAC, FLAC, WAV, AIFF, OGG), browsable and playable.
+# enabled = true
+# Rescan for changes this often, in seconds. 0: scan once at start.
+# rescan_interval_s = 300
+# follow_symlinks = false
+# Larger files are skipped (never above 250000000).
+# max_file_size = 250000000
+# Cover image files looked for next to the music when a file has no embedded artwork.
+# artwork_filenames = ["cover.jpg", "folder.jpg", "front.jpg", "cover.png", "folder.png"]
+# Reading one file's tags may take this long, in seconds.
+# tag_timeout_s = 5.0
+
+# One [[providers.local.paths]] table per music folder. Give every folder an explicit
+# name: the name is its folder title on the SC LIVE 4 AND the first part of the id of
+# every track below it. Changing a name (or leaving it unset, so it defaults to the
+# directory's name, and then moving the music to a directory named differently) gives all
+# its tracks new ids, and players' references to the old ones stop working. A track's id
+# also follows its path inside the folder. Keep names unique (ignoring case): a duplicate
+# becomes "Music-2", which depends on the order of the tables. Use absolute paths; in
+# Docker, paths inside the container (under /music).
+[[providers.local.paths]]
+path = "/srv/music"         # Windows: 'D:\Music'
+name = "Music"
+
+# [[providers.local.paths]]
+# path = "/mnt/usb/house"
+# name = "USB House"
+
+# ---------------------------------------------------------------------------------------
+[providers.engine]
+# Your Engine DJ library: its playlists and folders in Engine's order, plus All tracks,
+# searchable and playable (the files are served as they are). The library is only ever
+# read: the database is opened read-only, nothing is written next to it, and Engine DJ
+# may stay open. Its tracks are owned files too: a Beatport, Spotify or YouTube track that
+# is the same recording as one of them (same artists, title, mix and length within 3 s,
+# or the same ISRC) plays from it instead of being downloaded ("[BP] ← EN"). Engine's
+# beat grids, cues and loops come along for that very file.
+# enabled = true
+# The "Engine Library" folder, the one holding Database2/m.db. Unset: the provider idles.
+# library = 'C:\Users\you\Music\Engine Library'
+# Check the database for changes this often, in seconds (re-read only when it changed).
+# 0: read it at start only.
+# refresh_s = 60
+# true: list tracks whose file is missing (and streaming tracks) as unavailable instead
+# of leaving them out.
+# include_missing = false
+# The tag in the comment column ("[EN]") and of matched files ("← EN").
+# tag = "EN"
+# One read of the whole database, and reading one file's tags (its ISRC, for matching),
+# at most, in seconds.
+# read_timeout_s = 60.0
+# tag_timeout_s = 2.0
+
+# ---------------------------------------------------------------------------------------
+[providers.youtube]
+# YouTube Music songs (ytmusicapi) and YouTube videos (yt-dlp), unauthenticated. Both are
+# unofficial and break when YouTube changes things: keep them updated (`uv sync` after
+# a dependency update).
+# enabled = true
+# "ytmusic": songs with clean metadata; "ytdlp": plain videos (DJ edits, bootlegs, sets).
+# backends = ["ytmusic", "ytdlp"]
+# Playlists to show under the YouTube folder: URLs or ids, or tables with a title.
+# playlists = [
+#   "https://www.youtube.com/playlist?list=PLxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+#   { url = "https://music.youtube.com/playlist?list=PLyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy", title = "Warm-up" },
+# ]
+# Songs asked of YouTube Music per search (1-100), videos asked of yt-dlp (1-50).
+# search_limit = 20
+# ytdlp_search_count = 15
+# One backend call's timeout, and one playlist listing's, in seconds.
+# search_timeout_s = 8.0
+# playlist_timeout_s = 45.0
+# Searches remembered under YouTube > Searches.
+# history_size = 50
+# YouTube Music's language (ytmusicapi's language codes).
+# language = "en"
+# Connect over IPv4 only, for hosts with IPv6 addresses but no working IPv6 route.
+# force_ipv4 = false
+# Set up the YouTube Music client at start, in the background, so the first search does
+# not spend about 1.5 s on it and miss the search deadline.
+# warm_up = true
+# Once YouTube Music has answered, wait at most this many seconds (from the search's
+# start) for the slower yt-dlp video search. Past it the songs are returned with the
+# videos this query found last time, and the new videos are stored when they land. Keep
+# it below [search] deadline_ms minus remote_debounce_ms. Unset: wait for both.
+# ytdlp_soft_wait_s = 1.8
+# rate_limit_per_s = 2.0
+# timeout_s = 10.0   # unset: search_timeout_s + 2
+
+# ---------------------------------------------------------------------------------------
+[providers.spotify]
+# Spotify: anonymous catalog search through the web player (needs nothing), plus your own
+# Liked Songs and playlists through the official Web API once you have run
+# `hub spotify-login` with your own developer app (docs/credentials.md#spotify).
+# enabled = true
+# The 32-character Client ID of your app at https://developer.spotify.com/dashboard (no
+# client secret: the hub uses PKCE). Unset: the secret spotify.client_id.
+# client_id = "0123456789abcdef0123456789abcdef"
+# Must be listed exactly under the app's Redirect URIs. http only on 127.0.0.1 or [::1],
+# never "localhost"; a loopback URI without a port uses a free port.
+# redirect_uri = "http://127.0.0.1:8888/callback"
+# scopes = ["user-library-read", "playlist-read-private", "playlist-read-collaborative"]
+# The unofficial web-player backend: "off", "anonymous" (catalog search before login, the
+# fallback after it, public and followed playlists) or "cookie" (the sp_dc cookie of a
+# logged-in browser, stored as the secret spotify.sp_dc).
+# web = "anonymous"
+# Re-read Liked Songs and playlists this often, in seconds (at least 60).
+# library_sync_interval_s = 600
+# Playlists shown read-only through the web client: ids, spotify:playlist: URIs or
+# open.spotify.com links.
+# public_playlists = []
+# Results per search (1-50). The Web API serves at most 10 per request, so larger values
+# take several requests.
+# search_limit = 10
+# "from_token": the logged-in account's country; or a two-letter country code.
+# market = "from_token"
+# One Web API request, in seconds.
+# request_timeout_s = 8.0
+# Remote search including the fallback, inside the 2.5 s search fan-out, in seconds.
+# search_timeout_s = 2.0
+# One whole library sync, in seconds.
+# sync_timeout_s = 900
+# rate_limit_per_s = 5.0
+# timeout_s = 10.0
+
+# ---------------------------------------------------------------------------------------
+[providers.beatport]
+# Beatport catalog search, your own playlists, the Top 100s (overall and per genre) and
+# charts through API v4 with your own Beatport account (beatport.username and
+# beatport.password secrets).
+# enabled = true
+# "password": the hub logs in with your username and password and keeps the token
+# refreshed. "pasted-token": paste the token from Beatport's API docs page instead
+# (`hub beatport-login --paste-token`).
+# auth = "password"
+# Search results asked of Beatport (1-200).
+# per_page = 50
+# Charts listed under Beatport > Charts (1-200).
+# charts_limit = 30
+# Genres listed (names, slugs or ids). Empty: all.
+# genres = ["Techno (Peak Time / Driving)", "melodic-house-techno"]
+# Cover thumbnail size in pixels (0: original size).
+# image_size = 200
+# The API client id is read from Beatport's docs page; set it only if that breaks.
+# client_id = ""
+# "My Playlists" (your own Beatport playlists) at the top of the Beatport folder while
+# you are logged in.
+# my_playlists = true
+# How often My Playlists is re-read in the background; a change (a playlist added,
+# removed, renamed or edited) refreshes the tree. 0: only when its 6-hour cache expires.
+# my_playlists_refresh_s = 900
+# rate_limit_per_s = 2.0
+# timeout_s = 8.0
+
+# =======================================================================================
+# Resolvers: options of the resolvers in [resolve] order. local and cache have none.
+# The section of a resolver that is not in the order is ignored (`hub check-config` warns
+# about it). An invalid section disables only its resolver.
+# =======================================================================================
+
+[resolvers.beatportdl]
+# docs/beatportdl.md. Downloads with YOUR OWN Beatport account (beatport.username and
+# beatport.password, shared with the Beatport provider) and needs an active Beatport
+# streaming plan; it gets only what that plan includes.
+# "high" (256 kbps AAC in M4A, Professional plan), "lossless" (FLAC, Professional),
+# "medium" (128 kbps AAC, Advanced) or "medium-hls" (128 kbps AAC, Essential; needs
+# ffmpeg). Stored as delivered, never converted. AAC lets the first load stream as an
+# M4A; with "lossless" it is a WAV. Unset: config_file's quality, else "high".
+# quality = "high"
+# The program: a path, a name on PATH, or an argv list such as
+# ["/usr/bin/python3", "/opt/wrapper.py"] (absolute paths). Unset: beatportdl, then the
+# release asset names (beatportdl-linux-arm64, ...) on PATH.
+# binary = "/usr/local/bin/beatportdl"
+# One run's limit in seconds; the process tree is killed after it and the track retried.
+# timeout_s = 600.0
+# beatportdl runs at once.
+# max_parallel = 1
+# Run a private copy of the executable, so beatportdl's own config next to it is never
+# read. Turn it off only when the data directory is mounted noexec.
+# isolate = true
+# Your own beatportdl-config.yml as the base of every run's config (tag mappings, key
+# notation, cover size, proxy); read, never written.
+# config_file = "/home/you/.config/beatportdl/beatportdl-config.yml"
+# beatportdl's proxy for Beatport API calls. It may hold a password: it never reaches a log.
+# proxy = "http://127.0.0.1:8080"
+# Where the per-run working directories go. Unset: <data_dir>/resolvers/beatportdl/jobs.
+# work_dir = "/tmp/beatportdl-jobs"
+# ISRC matching: tracks of these providers that carry an ISRC (Spotify's do) are looked up
+# on Beatport through the Beatport provider (its login and rate limits) and, when a
+# Beatport track of that ISRC is the same version (mix name, length within the tolerance,
+# artist and title), downloaded from Beatport like a Beatport track, before ytmatch tries
+# YouTube. Without Beatport credentials, or without a confident match, ytmatch takes over.
+# match_isrc = true
+# match_providers = ["spotify"]
+# The lowest match score (0-1) accepted.
+# match_min_confidence = 0.85
+# Lengths may differ by at most this many seconds.
+# match_duration_tolerance_s = 3.0
+# A "no match" is remembered this long before the ISRC is looked up again, in seconds.
+# match_negative_ttl_s = 604800.0
+# Last fallback of a YouTube track whose video is gone for good (after ytmatch found no
+# other upload): a Beatport search by artists, title and mix. YouTube has no ISRC, so the
+# bar is higher and both lengths must be known.
+# match_youtube = true
+# match_text_min_confidence = 0.92
+
+[resolvers.ytdlp]
+# YouTube tracks: downloads the audio with yt-dlp. AAC in M4A (itag 140) is preferred
+# and kept as it is (Engine plays it); only a video without any format Engine plays (Opus
+# only) is transcoded with ffmpeg. YouTube's audio is lossy (AAC around 128 kbps), so this
+# is no match for a purchased file.
+# yt-dlp's format selection. Only audio-only formats are ever downloaded.
+# format = "bestaudio[ext=m4a][acodec^=mp4a][audio_channels<=?2]/bestaudio[acodec^=mp4a][audio_channels<=?2]/bestaudio[audio_channels<=?2]/bestaudio"
+# The target of a transcode: "m4a" or "mp3".
+# transcode_to = "m4a"
+# mp3: LAME VBR quality (0 = best) or a bitrate in kbps. m4a: AAC bitrate in kbps.
+# mp3_quality = "0"
+# m4a_quality = "192"
+# ffmpeg's location. Unset: ffmpeg on PATH.
+# ffmpeg_location = "/usr/bin/ffmpeg"
+# JavaScript runtimes for YouTube's challenges, by name or "name:path"; only the ones
+# found are used. yt-dlp needs Deno 2.3+ or Node.js 22+.
+# js_runtimes = ["deno", "node"]
+# Let yt-dlp download its challenge solver ("ejs:github", "ejs:npm") when the yt-dlp-ejs
+# package is missing. Off by default: that is code from the network.
+# remote_components = []
+# Limits: one whole download (transcode included), one socket read, retries.
+# timeout_s = 300.0
+# socket_timeout_s = 20.0
+# retries = 3
+# fragment_retries = 3
+# force_ipv4 = false
+# A Netscape cookies.txt for age-restricted videos. It holds your YouTube login: keep it
+# readable by the hub's user only.
+# cookies_file = "/srv/hub/youtube-cookies.txt"
+# Larger downloads are refused (never above 250000000 bytes).
+# max_filesize = 250000000
+# Eager mode: when a player loads a YouTube track that has no audio yet, start streaming
+# it into the cache at once and let the player download it while it arrives, instead of
+# failing that load. Off until verified on the SC LIVE 4.
+# eager = false
+# The time eager mode may take inside a GetTrack, in seconds.
+# eager_budget_s = 3.0
+# Stream on load's announced M4A size assumes at most this bitrate (kbps).
+# stream_max_kbps = 130.0
+
+[resolvers.ytmatch]
+# Spotify and Beatport tracks: finds the same recording on YouTube Music and downloads it
+# with yt-dlp. Precision over recall: below min_confidence the track stays on Wanted with a
+# note saying why. Every decision is logged in <data_dir>/resolvers/ytmatch/matches.jsonl.
+# Providers whose tracks are matched. Empty: all but youtube and local.
+# providers = []
+# The lowest match score (0-1) accepted.
+# min_confidence = 0.82
+# Lengths may differ by at most this many seconds when both are known.
+# duration_tolerance_s = 3.0
+# Tracks without a known length. false: such a track matches only on its ISRC or a
+# near-exact artist, title and version.
+# allow_unknown_duration = false
+# Results looked at per query.
+# search_limit = 10
+# Also consider plain videos, ranked below official songs.
+# include_videos = true
+# A "no match" is remembered this long before the track is searched again, in seconds.
+# negative_ttl_s = 604800.0
+# A YouTube track whose video is gone for good (removed, region-locked, age-gated): try
+# another upload of the same song (never after a passing failure of the video).
+# youtube_fallback = true
+# YouTube Music's language (ytmusicapi's language codes).
+# language = "en"
+# Also applies to the downloads.
+# force_ipv4 = false
+
+[resolvers.ytmatch.download]
+# How ytmatch downloads its matches: the same options as [resolvers.ytdlp], set
+# separately (eager mode does not apply here).
+# transcode_to = "m4a"
+
+# [resolvers.command]
+# Any downloader you are entitled to use, per provider. Add "command" to [resolve] order.
+# The first element is the program; later ones may use the placeholders {provider} {key}
+# {web_url} {isrc} {artist} {artists} {title} {mix} {album} {label} {query} {out_dir}.
+# No shell is involved: each element stays exactly one argument whatever the track's
+# metadata holds, a value that would start an argument with "-" is refused unless "--"
+# comes before it, and Windows .bat/.cmd files are refused. The audio file the program
+# leaves in {out_dir} is verified and stored in the cache.
+# timeout_s = 900.0
+# max_parallel = 1
+# Extra environment variables for the program. No secrets here: the program inherits the
+# hub's environment, so set them there.
+# env = { LANG = "C.UTF-8" }
+# Watch this directory instead of a fresh one, for programs that cannot be told where to
+# write (runs that share it take turns).
+# output_dir = "/srv/downloads"
+#
+# [resolvers.command.commands]
+# spotify = ["/usr/local/bin/my-downloader", "--output", "{out_dir}", "--", "{web_url}"]

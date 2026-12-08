@@ -1,0 +1,195 @@
+{
+  "query": "daft punk one more time",
+  "filter": "songs",
+  "results": [
+    {
+      "category": "Songs",
+      "resultType": "song",
+      "title": "One More Time (Radio Edit)",
+      "album": {
+        "name": "One More Time",
+        "id": "MPREb_uWQeJO6Z53u"
+      },
+      "inLibrary": false,
+      "pinnedToListenAgain": false,
+      "videoId": "wU26xVT_vBU",
+      "videoType": "MUSIC_VIDEO_TYPE_ATV",
+      "isAvailable": true,
+      "duration": "5:21",
+      "year": null,
+      "artists": [
+        {
+          "name": "Daft Punk",
+          "id": "UCRr1xG_2WIDs18a6cIiCxeA"
+        }
+      ],
+      "duration_seconds": 321,
+      "views": "854M",
+      "isExplicit": false,
+      "thumbnails": [
+        {
+          "url": "https://yt3.googleusercontent.com/_pY9BvNbeIpT2PUw_hQszOM3PZzmBRdi5uGNL8U6ZVE8AvApw7WqgMotzoGg7kk_ip8yj9VBkAJlgwv7_A=w60-h60-l90-rj",
+          "width": 60,
+          "height": 60
+        },
+        {
+          "url": "https://yt3.googleusercontent.com/_pY9BvNbeIpT2PUw_hQszOM3PZzmBRdi5uGNL8U6ZVE8AvApw7WqgMotzoGg7kk_ip8yj9VBkAJlgwv7_A=w120-h120-l90-rj",
+          "width": 120,
+          "height": 120
+        }
+      ]
+    },
+    {
+      "category": "Songs",
+      "resultType": "song",
+      "title": "One More Time",
+      "album": {
+        "name": "Discovery",
+        "id": "MPREb_7ltM34kr0mH"
+      },
+      "inLibrary": false,
+      "pinnedToListenAgain": false,
+      "videoId": "fa5IWHDbftI",
+      "videoType": "MUSIC_VIDEO_TYPE_ATV",
+      "isAvailable": true,
+      "duration": "5:21",
+      "year": null,
+      "artists": [
+        {
+          "name": "Daft Punk",
+          "id": "UCRr1xG_2WIDs18a6cIiCxeA"
+        }
+      ],
+      "duration_seconds": 321,
+      "views": "854M",
+      "isExplicit": false,
+      "thumbnails": [
+        {
+          "url": "https://yt3.googleusercontent.com/qrY7xjdjqL0FEneZKHk845JeeFjdWOgexUa_BhsUxskJ2iflhzpbofqGJZBcPHDGU9JjoZflE4yn3P74=w60-h60-l90-rj",
+          "width": 60,
+          "height": 60
+        },
+        {
+          "url": "https://yt3.googleusercontent.com/qrY7xjdjqL0FEneZKHk845JeeFjdWOgexUa_BhsUxskJ2iflhzpbofqGJZBcPHDGU9JjoZflE4yn3P74=w120-h120-l90-rj",
+          "width": 120,
+          "height": 120
+        }
+      ]
+    },
+    {
+      "category": "Songs",
+      "resultType": "song",
+      "title": "One More Time (feat. Alida)",
+      "album": {
+        "name": "IIII",
+        "id": "MPREb_xrdpf8GvYQL"
+      },
+      "inLibrary": false,
+      "pinnedToListenAgain": false,
+      "videoId": "AIKwmk4mnNw",
+      "videoType": "MUSIC_VIDEO_TYPE_ATV",
+      "isAvailable": true,
+      "duration": "3:20",
+      "year": null,
+      "artists": [
+        {
+          "name": "Robin Schulz",
+          "id": "UCIpo9tfpIGXMzNQcZVWoXVw"
+        },
+        {
+          "name": "Felix Jaehn",
+          "id": "UCJtptMELYxOILA1I8onM-gw"
+        }
+      ],
+      "duration_seconds": 200,
+      "views": "30M",
+      "isExplicit": false,
+      "thumbnails": [
+        {
+          "url": "https://yt3.googleusercontent.com/A4h5mtp5LyQCVqf0lOrVxQUAzxsNcUFYdTCDgT_o22ZnnOOKYU1GQQq5AtVN8HP5azH2DZKxVvGJXaA=w60-h60-l90-rj",
+          "width": 60,
+          "height": 60
+        },
+        {
+          "url": "https://yt3.googleusercontent.com/A4h5mtp5LyQCVqf0lOrVxQUAzxsNcUFYdTCDgT_o22ZnnOOKYU1GQQq5AtVN8HP5azH2DZKxVvGJXaA=w120-h120-l90-rj",
+          "width": 120,
+          "height": 120
+        }
+      ]
+    },
+    {
+      "category": "Songs",
+      "resultType": "song",
+      "title": "One More Time (feat. ilysmoke)",
+      "album": {
+        "name": "One More Time",
+        "id": "MPREb_DaybGf7W6qv"
+      },
+      "inLibrary": false,
+      "pinnedToListenAgain": false,
+      "videoId": "cfH0T46sjRk",
+      "videoType": "MUSIC_VIDEO_TYPE_ATV",
+      "isAvailable": true,
+      "duration": "3:02",
+      "year": null,
+      "artists": [
+        {
+          "name": "Mqx",
+          "id": "UCMyoBsDjoWI2W5B_WzxpHLg"
+        }
+      ],
+      "duration_seconds": 182,
+      "views": "2M",
+      "isExplicit": false,
+      "thumbnails": [
+        {
+          "url": "https://yt3.googleusercontent.com/S5s5XhxvAufVEJ7HKMKyFg7-lxq89--KgB3iSUQ1NZgsSFYvg6lHgDyo4aOZ2w-oQcj-2XCcbqVQ9Y4-=w60-h60-l90-rj",
+          "width": 60,
+          "height": 60
+        },
+        {
+          "url": "https://yt3.googleusercontent.com/S5s5XhxvAufVEJ7HKMKyFg7-lxq89--KgB3iSUQ1NZgsSFYvg6lHgDyo4aOZ2w-oQcj-2XCcbqVQ9Y4-=w120-h120-l90-rj",
+          "width": 120,
+          "height": 120
+        }
+      ]
+    },
+    {
+      "category": "Songs",
+      "resultType": "song",
+      "title": "One More Time",
+      "album": {
+        "name": "One More Time",
+        "id": "MPREb_ovGRoTa41fU"
+      },
+      "inLibrary": false,
+      "pinnedToListenAgain": false,
+      "videoId": "puph62NgDVM",
+      "videoType": "MUSIC_VIDEO_TYPE_ATV",
+      "isAvailable": true,
+      "duration": "3:45",
+      "year": null,
+      "artists": [
+        {
+          "name": "遲木",
+          "id": null
+        }
+      ],
+      "duration_seconds": 225,
+      "views": "36K",
+      "isExplicit": false,
+      "thumbnails": [
+        {
+          "url": "https://yt3.googleusercontent.com/Z_ZhhZhVuDng0rU9Mb_QwyhMB7RPFgrbkh5TMBA1OETM-sKXy7Tvn5cmsZI442THM5CnRBXc2h6efb-P=w60-h60-l90-rj",
+          "width": 60,
+          "height": 60
+        },
+        {
+          "url": "https://yt3.googleusercontent.com/Z_ZhhZhVuDng0rU9Mb_QwyhMB7RPFgrbkh5TMBA1OETM-sKXy7Tvn5cmsZI442THM5CnRBXc2h6efb-P=w120-h120-l90-rj",
+          "width": 120,
+          "height": 120
+        }
+      ]
+    }
+  ]
+}

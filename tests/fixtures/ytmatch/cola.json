@@ -1,0 +1,1327 @@
+{
+ "description": "CamelPhat & Elderbrook - Cola: the plain song is the 3:44 edit, the Club Mix is 6:56; official remixes (ZHU, ARTBAT), a slowed mashup and a same-title song by another artist.",
+ "recorded": {
+  "date": "2026-10-24",
+  "library": "ytmusicapi 1.12.3",
+  "call": "YTMusic(language='en').search(query, filter=..., limit=10)",
+  "trimmed": "only the fields the matcher reads; at most 10 rows per search"
+ },
+ "searches": [
+  {
+   "query": "CamelPhat Elderbrook Cola Club Mix",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "zWewruOuOHo",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Club Mix)",
+     "duration": "6:56",
+     "duration_seconds": 416,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "o5PVzsGRbm8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola",
+     "duration": "3:44",
+     "duration_seconds": 224,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "SYcw469JKNU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Robin Schulz Remix)",
+     "duration": "3:16",
+     "duration_seconds": 196,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (Robin Schulz Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "rijxNPxpxIQ",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (ARTBAT Extended Remix)",
+     "duration": "5:06",
+     "duration_seconds": 306,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (ARTBAT Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "CLzQXLO-xUE",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Robin Schulz Extended Remix)",
+     "duration": "5:15",
+     "duration_seconds": 315,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (Robin Schulz Extended Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "1G4pC87e4Wk",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Franky Rizardo Remix)",
+     "duration": "8:24",
+     "duration_seconds": 504,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (Franky Rizardo Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "ZNGPpA_RR9s",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Dark Matter Edit)",
+     "duration": "4:04",
+     "duration_seconds": 244,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      }
+     ],
+     "album": {
+      "name": "Dark Matter"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "_NoHnEgcP0Q",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Mousse T.'s Glitterbox Mix)",
+     "duration": "6:37",
+     "duration_seconds": 397,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (Mousse T.'s Glitterbox Mix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "2yUaLvssQ-I",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (ARTBAT Remix)",
+     "duration": "3:09",
+     "duration_seconds": 189,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (ARTBAT Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "o-gQP_6Zwc8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (ZHU Remix)",
+     "duration": "5:27",
+     "duration_seconds": 327,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      }
+     ],
+     "album": {
+      "name": "Cola (ZHU Remix)"
+     }
+    }
+   ]
+  },
+  {
+   "query": "CamelPhat Elderbrook Cola Club Mix",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "qke-jOUqSXU",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Cola",
+     "duration": "6:56",
+     "duration_seconds": 416,
+     "artists": [
+      {
+       "name": "Elderbrook"
+      },
+      {
+       "name": "CamelPhat"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "n13TKnMHccc",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat Elderbrook Cola Original Groove Input Mix",
+     "duration": "7:06",
+     "duration_seconds": 426,
+     "artists": [
+      {
+       "name": "Dj Rodrigo Lima"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "9M0kwjH4GQ4",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Breathe (feat. Jem Cooke)",
+     "duration": "7:14",
+     "duration_seconds": 434,
+     "artists": [
+      {
+       "name": "Cristoph"
+      },
+      {
+       "name": "CamelPhat"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "LcNXG-6SqWA",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Cola",
+     "duration": "3:49",
+     "duration_seconds": 229,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "M0uRO7vkRP0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat & Elderbrook - Cola (LukeG Remix)",
+     "duration": "6:57",
+     "duration_seconds": 417,
+     "artists": [
+      {
+       "name": "Luke Grogan"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "ae1LSz1F-xk",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Cola (Mousse T.’s Glitterbox Mix) (feat. Elderbrook)",
+     "duration": "6:35",
+     "duration_seconds": 395,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "Vqa-upzy7hA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "𝘾𝙖𝙢𝙚𝙡𝙥𝙝𝙖𝙩 - 𝙀𝙡𝙙𝙚𝙧𝙗𝙧𝙤𝙤𝙠 - 𝘾𝙤𝙡𝙖 𝙂𝙧𝙤𝙤𝙫𝙚𝙙𝙞𝙩 𝟮𝟬𝟮𝟮",
+     "duration": "6:51",
+     "duration_seconds": 411,
+     "artists": [
+      {
+       "name": "Victor Roger 💠"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "3lSexoS0Fwg",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat & Elderbrook -  Cola - Choreography by Nikita Zatsepin",
+     "duration": "3:26",
+     "duration_seconds": 206,
+     "artists": [
+      {
+       "name": "Master Place"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "CcH3920Uf9U",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat & Elderbrook - Cola (LukeG Remix)",
+     "duration": "6:52",
+     "duration_seconds": 412,
+     "artists": [
+      {
+       "name": "IrelandSounds"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "2adYrCrc1_M",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Camelphat & Elderbrook - Cola (Craig Knight Remix)",
+     "duration": "6:11",
+     "duration_seconds": 371,
+     "artists": [
+      {
+       "name": "༺Đєєᵽ Ħøᵾֆє ĐєѦłєƦ༻"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "query": "CamelPhat Cola",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "o5PVzsGRbm8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola",
+     "duration": "3:44",
+     "duration_seconds": 224,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "zWewruOuOHo",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Club Mix)",
+     "duration": "6:56",
+     "duration_seconds": 416,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "ZNGPpA_RR9s",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Dark Matter Edit)",
+     "duration": "4:04",
+     "duration_seconds": 244,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      }
+     ],
+     "album": {
+      "name": "Dark Matter"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "rijxNPxpxIQ",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (ARTBAT Extended Remix)",
+     "duration": "5:06",
+     "duration_seconds": 306,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (ARTBAT Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "o-gQP_6Zwc8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (ZHU Remix)",
+     "duration": "5:27",
+     "duration_seconds": 327,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      }
+     ],
+     "album": {
+      "name": "Cola (ZHU Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "coTZGJc5g2g",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Blackbirds (feat. Leo Stannard)",
+     "duration": "3:25",
+     "duration_seconds": 205,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      }
+     ],
+     "album": {
+      "name": "Dark Matter"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "jLtdqtozevQ",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Right Here, Right Now (CamelPhat Remix) (Radio Edit)",
+     "duration": "3:35",
+     "duration_seconds": 215,
+     "artists": [
+      {
+       "name": "Fatboy Slim"
+      }
+     ],
+     "album": {
+      "name": "Right Here Right Now (CamelPhat Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "epPh-scDLOU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "prada x cola - nightcore",
+     "duration": "1:48",
+     "duration_seconds": 108,
+     "artists": [
+      {
+       "name": "neko"
+      }
+     ],
+     "album": {
+      "name": "prada x cola - nightcore"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "KFyAhoc9JU0",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (instrumental)",
+     "duration": "3:45",
+     "duration_seconds": 225,
+     "artists": [
+      {
+       "name": "Party Tyme"
+      }
+     ],
+     "album": {
+      "name": "Pop Male Hits 2019, Vol. 1 (instrumental)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "2yUaLvssQ-I",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (ARTBAT Remix)",
+     "duration": "3:09",
+     "duration_seconds": 189,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (ARTBAT Remix)"
+     }
+    }
+   ]
+  },
+  {
+   "query": "CamelPhat Cola",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "qke-jOUqSXU",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Cola",
+     "duration": "6:56",
+     "duration_seconds": 416,
+     "artists": [
+      {
+       "name": "Elderbrook"
+      },
+      {
+       "name": "CamelPhat"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "LcNXG-6SqWA",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Cola",
+     "duration": "3:49",
+     "duration_seconds": 229,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "PpnE7uJjpC0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Cola vs Innerbloom vs Next To Me (CamelPhat & Elderbrook vs Rüfüs Du Sol vs Otto Knows) [EDM Mashup]",
+     "duration": "3:15",
+     "duration_seconds": 195,
+     "artists": [
+      {
+       "name": "Jaime"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "8MzRbGfXkxs",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat, Elderbrook - Cola (Robin Schulz Extended Remix)",
+     "duration": "5:16",
+     "duration_seconds": 316,
+     "artists": [
+      {
+       "name": "Nine Music"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "09vAAk2PzcY",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Rabbit Hole (Audio)",
+     "duration": "3:34",
+     "duration_seconds": 214,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Jem Cooke"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "ogjWlVsI1zA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Bob Sinclar x Peggy Gou x CamelPhat - World Hold On x Nanana x Cola (Chocolat Tricky Mashup)",
+     "duration": "2:58",
+     "duration_seconds": 178,
+     "artists": [
+      {
+       "name": "stunkad"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "DKRcqtNSP-4",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Breathe (feat. Jem Cooke)",
+     "duration": "3:14",
+     "duration_seconds": 194,
+     "artists": [
+      {
+       "name": "Cristoph"
+      },
+      {
+       "name": "CamelPhat"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "1pEOQb6I9ps",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat, Elderbrook - Cola (ARTBAT Remix)   [ Lyrics ]",
+     "duration": "3:07",
+     "duration_seconds": 187,
+     "artists": [
+      {
+       "name": "Epiphany"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "TxbMCjym6Ec",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "James Hype & Robert Miles & CamelPhat - Cola & Children (Mambo Mashup) [Tech House]",
+     "duration": "4:01",
+     "duration_seconds": 241,
+     "artists": [
+      {
+       "name": "DropUnited"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "8NOUpvZXfvU",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat & Elderbrook, Peggy Gou - Cola X (It Goes Like) Nanana (TikTok Mashup) [Lyrics]",
+     "duration": "3:45",
+     "duration_seconds": 225,
+     "artists": [
+      {
+       "name": "InvertOG"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "query": "CamelPhat Elderbrook Cola ZHU Remix",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "o-gQP_6Zwc8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (ZHU Remix)",
+     "duration": "5:27",
+     "duration_seconds": 327,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      }
+     ],
+     "album": {
+      "name": "Cola (ZHU Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "zWewruOuOHo",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Club Mix)",
+     "duration": "6:56",
+     "duration_seconds": 416,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "o5PVzsGRbm8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola",
+     "duration": "3:44",
+     "duration_seconds": 224,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "ZNGPpA_RR9s",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Dark Matter Edit)",
+     "duration": "4:04",
+     "duration_seconds": 244,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      }
+     ],
+     "album": {
+      "name": "Dark Matter"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "rijxNPxpxIQ",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (ARTBAT Extended Remix)",
+     "duration": "5:06",
+     "duration_seconds": 306,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (ARTBAT Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "_NoHnEgcP0Q",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Mousse T.'s Glitterbox Mix)",
+     "duration": "6:37",
+     "duration_seconds": 397,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (Mousse T.'s Glitterbox Mix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "CLzQXLO-xUE",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Robin Schulz Extended Remix)",
+     "duration": "5:15",
+     "duration_seconds": 315,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (Robin Schulz Extended Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "SYcw469JKNU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Robin Schulz Remix)",
+     "duration": "3:16",
+     "duration_seconds": 196,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (Robin Schulz Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "ixMCmOaRLLU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Radio Edit)",
+     "duration": "3:33",
+     "duration_seconds": 213,
+     "artists": [
+      {
+       "name": "Dean Walker"
+      },
+      {
+       "name": "Idd Aziz"
+      }
+     ],
+     "album": {
+      "name": "Cola (Radio Edit)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "NkrZ0nDa0rc",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "So Good [Extended Mix] (feat. Kuuda)",
+     "duration": "4:40",
+     "duration_seconds": 280,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Josh Gigante"
+      }
+     ],
+     "album": {
+      "name": "So Good (Extended Mix)"
+     }
+    }
+   ]
+  },
+  {
+   "query": "CamelPhat Elderbrook Cola ZHU Remix",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "T4FOakYWYdU",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Cola (ZHU Remix)",
+     "duration": "5:27",
+     "duration_seconds": 327,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "ewL6-OgUwQg",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat & Elderbrook - Cola (ZHU Remix)",
+     "duration": "5:27",
+     "duration_seconds": 327,
+     "artists": [
+      {
+       "name": "Deep & Tech Rhythm"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "S-t84Sn9At4",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat & Elderbrook   Cola ZHU Remix",
+     "duration": "5:27",
+     "duration_seconds": 327,
+     "artists": [
+      {
+       "name": "Music 4"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "07lu7AA0so4",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat & Elderbrook - Cola (ZHU Remix)",
+     "duration": "5:27",
+     "duration_seconds": 327,
+     "artists": [
+      {
+       "name": "JubaBirdMan"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "laTO1tQMLxs",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Cola (Vicky Lesley Edit) - Camelphat and Elderbrook",
+     "duration": "4:15",
+     "duration_seconds": 255,
+     "artists": [
+      {
+       "name": "Vicky Lesley"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "o09ZZLrAU50",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Doja Cat - Streets X Camelphat , Elderbrook - Cola [remix]",
+     "duration": "3:45",
+     "duration_seconds": 225,
+     "artists": [
+      {
+       "name": "BDB Music"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "4O0phyx7ihQ",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat & Elderbrook - Cola (Mousse T.'s Glitterbox Mix)",
+     "duration": "6:38",
+     "duration_seconds": 398,
+     "artists": [
+      {
+       "name": "Jack LIGHT"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "fFrRv50-C-8",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat, Elderbrook - Cola (Remix An Deé)",
+     "duration": "7:47",
+     "duration_seconds": 467,
+     "artists": [
+      {
+       "name": "Tonmodul 363 Productions"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "2djo4KGzD_g",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat, Elderbrook   Cola Mousse T 's Glitterbox Mix hd",
+     "duration": "0:46",
+     "duration_seconds": 46,
+     "artists": [
+      {
+       "name": "beatsradio"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "a2TAohKTbfg",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat & Elderbrook - Cola (Franky Rizardo Remix)",
+     "duration": "8:25",
+     "duration_seconds": 505,
+     "artists": [
+      {
+       "name": "Before Dawn"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "query": "CamelPhat Elderbrook Cola",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "o5PVzsGRbm8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola",
+     "duration": "3:44",
+     "duration_seconds": 224,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "zWewruOuOHo",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Club Mix)",
+     "duration": "6:56",
+     "duration_seconds": 416,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "ZNGPpA_RR9s",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Dark Matter Edit)",
+     "duration": "4:04",
+     "duration_seconds": 244,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      }
+     ],
+     "album": {
+      "name": "Dark Matter"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "09JfNmGJnmo",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "For a Feeling (feat. RHODES)",
+     "duration": "4:57",
+     "duration_seconds": 297,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "ARTBAT"
+      }
+     ],
+     "album": {
+      "name": "For a Feeling"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "31NfYIJLsqE",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Old Friend",
+     "duration": "3:20",
+     "duration_seconds": 200,
+     "artists": [
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Old Friend"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "o-gQP_6Zwc8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (ZHU Remix)",
+     "duration": "5:27",
+     "duration_seconds": 327,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      }
+     ],
+     "album": {
+      "name": "Cola (ZHU Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "2yUaLvssQ-I",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (ARTBAT Remix)",
+     "duration": "3:09",
+     "duration_seconds": 189,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (ARTBAT Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "EpqG3bR-s4Y",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Strangers X Cola (Slowed)",
+     "duration": "1:28",
+     "duration_seconds": 88,
+     "artists": [
+      {
+       "name": "you lost"
+      }
+     ],
+     "album": {
+      "name": "Strangers X Cola (Slowed)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "SYcw469JKNU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (Robin Schulz Remix)",
+     "duration": "3:16",
+     "duration_seconds": 196,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (Robin Schulz Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "rijxNPxpxIQ",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cola (ARTBAT Extended Remix)",
+     "duration": "5:06",
+     "duration_seconds": 306,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ],
+     "album": {
+      "name": "Cola (ARTBAT Remix)"
+     }
+    }
+   ]
+  },
+  {
+   "query": "CamelPhat Elderbrook Cola",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "qke-jOUqSXU",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Cola",
+     "duration": "6:56",
+     "duration_seconds": 416,
+     "artists": [
+      {
+       "name": "Elderbrook"
+      },
+      {
+       "name": "CamelPhat"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "LcNXG-6SqWA",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Cola",
+     "duration": "3:49",
+     "duration_seconds": 229,
+     "artists": [
+      {
+       "name": "CamelPhat"
+      },
+      {
+       "name": "Elderbrook"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "elsFDso1wjY",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat, Elderbrook - Cola (Space Motion Remix)",
+     "duration": "5:14",
+     "duration_seconds": 314,
+     "artists": [
+      {
+       "name": "djpool_eu"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "cKmM4bLX7TA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Camelphat & Elderbrook - Cola (DJ Dark & MD DJ Remix Extended)",
+     "duration": "4:34",
+     "duration_seconds": 274,
+     "artists": [
+      {
+       "name": "Meeveev Vincenc"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "3lSexoS0Fwg",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat & Elderbrook -  Cola - Choreography by Nikita Zatsepin",
+     "duration": "3:26",
+     "duration_seconds": 206,
+     "artists": [
+      {
+       "name": "Master Place"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "z-6ehy8wsc8",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat x Elderbrook – Cola | Defected Vinyl Classic",
+     "duration": "6:56",
+     "duration_seconds": 416,
+     "artists": [
+      {
+       "name": "Bakelit Records"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "BfbF3vSIFkg",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Cola (ARTBAT Remix)",
+     "duration": "3:09",
+     "duration_seconds": 189,
+     "artists": [
+      {
+       "name": "Elderbrook"
+      },
+      {
+       "name": "CamelPhat"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "8MzRbGfXkxs",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat, Elderbrook - Cola (Robin Schulz Extended Remix)",
+     "duration": "5:16",
+     "duration_seconds": 316,
+     "artists": [
+      {
+       "name": "Nine Music"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "GNKK0ZOkVMY",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat & Elderbrook - Cola Instrumental Ableton Live 9 Remake (House Template)",
+     "duration": "2:04",
+     "duration_seconds": 124,
+     "artists": [
+      {
+       "name": "Top Music Arts"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "1kt116X46wo",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "CamelPhat, Elderbrook ⚡ Cola / Lyrics",
+     "duration": "3:44",
+     "duration_seconds": 224,
+     "artists": [
+      {
+       "name": "electronaut"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

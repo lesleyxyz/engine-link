@@ -1,0 +1,37 @@
+{
+  "album": {
+    "album_type": "single",
+    "total_tracks": 2,
+    "external_urls": {"spotify": "https://open.spotify.com/album/1GbjHxuYabcdeFGHIJklmn"},
+    "href": "https://api.spotify.com/v1/albums/1GbjHxuYabcdeFGHIJklmn",
+    "id": "1GbjHxuYabcdeFGHIJklmn",
+    "images": [
+      {"url": "https://i.scdn.co/image/ab67616d0000b273e1fb2cf27d73a74b1d61b4bd", "height": 640, "width": 640},
+      {"url": "https://i.scdn.co/image/ab67616d00001e02e1fb2cf27d73a74b1d61b4bd", "height": 300, "width": 300},
+      {"url": "https://i.scdn.co/image/ab67616d00004851e1fb2cf27d73a74b1d61b4bd", "height": 64, "width": 64}
+    ],
+    "name": "Opus",
+    "release_date": "2015-04-03",
+    "release_date_precision": "day",
+    "type": "album",
+    "uri": "spotify:album:1GbjHxuYabcdeFGHIJklmn",
+    "artists": [
+      {"external_urls": {"spotify": "https://open.spotify.com/artist/2Oa0lGQBzKp2pD6tBhtKyD"}, "href": "https://api.spotify.com/v1/artists/2Oa0lGQBzKp2pD6tBhtKyD", "id": "2Oa0lGQBzKp2pD6tBhtKyD", "name": "Eric Prydz", "type": "artist", "uri": "spotify:artist:2Oa0lGQBzKp2pD6tBhtKyD"}
+    ]
+  },
+  "artists": [
+    {"external_urls": {"spotify": "https://open.spotify.com/artist/2Oa0lGQBzKp2pD6tBhtKyD"}, "href": "https://api.spotify.com/v1/artists/2Oa0lGQBzKp2pD6tBhtKyD", "id": "2Oa0lGQBzKp2pD6tBhtKyD", "name": "Eric Prydz", "type": "artist", "uri": "spotify:artist:2Oa0lGQBzKp2pD6tBhtKyD"}
+  ],
+  "disc_number": 1,
+  "duration_ms": 543453,
+  "explicit": false,
+  "external_ids": {"isrc": "GBCEN1500042"},
+  "external_urls": {"spotify": "https://open.spotify.com/track/6rqhFgbbKwnb9MLmUQDhG6"},
+  "href": "https://api.spotify.com/v1/tracks/6rqhFgbbKwnb9MLmUQDhG6",
+  "id": "6rqhFgbbKwnb9MLmUQDhG6",
+  "is_local": false,
+  "name": "Opus - Extended Mix",
+  "track_number": 1,
+  "type": "track",
+  "uri": "spotify:track:6rqhFgbbKwnb9MLmUQDhG6"
+}

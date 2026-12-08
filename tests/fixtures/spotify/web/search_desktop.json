@@ -1,0 +1,112 @@
+{
+  "data": {
+    "searchV2": {
+      "__typename": "SearchResponse",
+      "query": "opus",
+      "tracksV2": {
+        "__typename": "TrackSearchResultsPage",
+        "totalCount": 4,
+        "items": [
+          {
+            "matchedFields": [],
+            "item": {
+              "__typename": "TrackResponseWrapper",
+              "data": {
+                "__typename": "Track",
+                "id": "0000000000000000000006",
+                "uri": "spotify:track:0000000000000000000006",
+                "name": "Opus - Extended Mix",
+                "contentRating": {"label": "NONE"},
+                "duration": {"totalMilliseconds": 543000},
+                "playability": {"playable": true, "reason": "PLAYABLE"},
+                "albumOfTrack": {
+                  "__typename": "Album",
+                  "id": "0000000000000000000060",
+                  "uri": "spotify:album:0000000000000000000060",
+                  "name": "Opus",
+                  "coverArt": {
+                    "extractedColors": {"colorDark": {"hex": "#535353", "isFallback": false}},
+                    "sources": [
+                      {"url": "https://i.scdn.co/image/ab67616d00001e02aaaaaaaaaaaaaaaaaaaaaaaa", "width": 300, "height": 300},
+                      {"url": "https://i.scdn.co/image/ab67616d00004851aaaaaaaaaaaaaaaaaaaaaaaa", "width": 64, "height": 64},
+                      {"url": "https://i.scdn.co/image/ab67616d0000b273aaaaaaaaaaaaaaaaaaaaaaaa", "width": 640, "height": 640}
+                    ]
+                  }
+                },
+                "artists": {
+                  "items": [
+                    {"uri": "spotify:artist:0000000000000000000600", "profile": {"name": "Eric Prydz"}}
+                  ]
+                },
+                "associationsV3": {"audioAssociations": {"totalCount": 0}}
+              }
+            }
+          },
+          {
+            "matchedFields": [],
+            "item": {
+              "__typename": "TrackResponseWrapper",
+              "data": {
+                "__typename": "Track",
+                "id": "0000000000000000000071",
+                "uri": "spotify:track:0000000000000000000071",
+                "name": "Opus - Four Tet Remix",
+                "contentRating": {"label": "EXPLICIT"},
+                "duration": {"totalMilliseconds": "401000"},
+                "isrc": "se-ab1-23-45678",
+                "playability": {"playable": true},
+                "albumOfTrack": {
+                  "id": "0000000000000000000070",
+                  "uri": "spotify:album:0000000000000000000070",
+                  "name": "Opus (Remixes)",
+                  "coverArt": {
+                    "sources": [
+                      {"url": "https://i.scdn.co/image/ab67616d0000b273cccccccccccccccccccccccc", "width": 640, "height": 640},
+                      {"url": "https://i.scdn.co/image/ab67616d00004851cccccccccccccccccccccccc", "width": 64, "height": 64}
+                    ]
+                  }
+                },
+                "artists": {
+                  "items": [
+                    {"uri": "spotify:artist:0000000000000000000600", "profile": {"name": "Eric Prydz"}},
+                    {"uri": "spotify:artist:0000000000000000000700", "profile": {"name": "Four Tet"}}
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "matchedFields": [],
+            "item": {
+              "__typename": "EpisodeResponseWrapper",
+              "data": {
+                "__typename": "Episode",
+                "uri": "spotify:episode:0000000000000000000072",
+                "name": "Opus: a podcast"
+              }
+            }
+          },
+          {
+            "matchedFields": [],
+            "item": {
+              "__typename": "TrackResponseWrapper",
+              "data": {
+                "__typename": "Track",
+                "id": "0000000000000000000073",
+                "uri": "spotify:track:0000000000000000000073",
+                "name": "Opus No. 1",
+                "duration": {"totalMilliseconds": 200000},
+                "playability": {"playable": false, "reason": "NOT_AVAILABLE_IN_REGION"},
+                "albumOfTrack": {"name": "Hold Music", "coverArt": {"sources": []}},
+                "artists": {"items": [{"profile": {"name": "Tim Carleton"}}, {"profile": {"name": "Darrick Deel"}}]}
+              }
+            }
+          }
+        ]
+      },
+      "albumsV2": {"totalCount": 0, "items": []},
+      "artists": {"totalCount": 0, "items": []}
+    }
+  },
+  "extensions": {}
+}

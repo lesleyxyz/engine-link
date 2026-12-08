@@ -1,0 +1,39 @@
+# The image needs pyproject.toml, uv.lock, README.md (package metadata), hub/ and edge/
+# (the Go sources). Everything else stays out, above all anything that may hold secrets
+# or personal data: data/ (secrets.json, the database, the audio cache), .env, configs.
+
+.git/
+.archive/
+.venv/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+graphify-out/
+dist/
+build/
+*.egg-info/
+
+# Personal data and secrets
+data/
+config/
+config.toml
+.env
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+captures/
+
+# Built binaries: the image builds its own hub-edge for the target platform
+edge/hub-edge
+edge/hub-edge.exe
+edge/hub-edge-*
+bin/
+
+# Not needed in the image
+tests/
+docs/
+scripts/
+*.md
+!README.md

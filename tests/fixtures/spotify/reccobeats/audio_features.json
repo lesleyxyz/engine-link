@@ -1,0 +1,44 @@
+{
+  "content": [
+    {
+      "id": "2f0c1b9e-0000-4000-8000-000000000002",
+      "href": "https://open.spotify.com/track/0000000000000000000002",
+      "isrc": "GBAAA2600002",
+      "acousticness": 0.0213,
+      "danceability": 0.712,
+      "energy": 0.851,
+      "instrumentalness": 0.62,
+      "key": 9,
+      "liveness": 0.0971,
+      "loudness": -6.12,
+      "mode": 0,
+      "speechiness": 0.0446,
+      "tempo": 126.004,
+      "valence": 0.31
+    },
+    {
+      "id": "2f0c1b9e-0000-4000-8000-000000000001",
+      "href": "https://open.spotify.com/track/0000000000000000000001",
+      "isrc": "GBAAA2600001",
+      "acousticness": 0.00119,
+      "danceability": 0.355,
+      "energy": 0.918,
+      "instrumentalness": 0.0,
+      "key": 1,
+      "liveness": 0.0971,
+      "loudness": -4.36,
+      "mode": 1,
+      "speechiness": 0.0746,
+      "tempo": 148.114,
+      "valence": 0.24
+    },
+    {
+      "id": "2f0c1b9e-0000-4000-8000-000000000099",
+      "href": "https://open.spotify.com/track/0000000000000000000099",
+      "isrc": "GBAAA2600099",
+      "key": -1,
+      "mode": 1,
+      "tempo": 0.0
+    }
+  ]
+}

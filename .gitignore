@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+/data/
+/config.toml
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+captures/
+*~
+
+# hub-edge binaries built by scripts/build-edge.sh / .ps1 (cross-compiles carry an
+# -<os>-<arch> suffix); bin/ is where a binary built elsewhere goes.
+/edge/hub-edge
+/edge/hub-edge.exe
+/edge/hub-edge-*
+/bin/hub-edge
+/bin/hub-edge.exe
+/bin/hub-edge-*
+
+# Docker Compose: the mounted config directory and .env, which may hold secrets.
+/config/
+.env
+
+# Retired code kept for reference.
+/.archive/

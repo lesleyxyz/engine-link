@@ -1,0 +1,615 @@
+{
+ "description": "Swedish House Mafia feat. John Martin - Don't You Worry Child: the plain song is the extended version (6:44), a label upload titled (Extended Mix), a pitched re-upload, the radio edit.",
+ "recorded": {
+  "date": "2026-10-24",
+  "library": "ytmusicapi 1.12.3",
+  "call": "YTMusic(language='en').search(query, filter=..., limit=10)",
+  "trimmed": "only the fields the matcher reads; at most 10 rows per search"
+ },
+ "searches": [
+  {
+   "query": "Swedish House Mafia John Martin Don't You Worry Child Extended Mix",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "_LqwxOVzQnQ",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (feat. John Martin)",
+     "duration": "6:44",
+     "duration_seconds": 404,
+     "artists": [
+      {
+       "name": "Swedish House Mafia"
+      }
+     ],
+     "album": {
+      "name": "Don't You Worry Child"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "t1Zq-WtGR1M",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (Intensive Club Mix)",
+     "duration": "5:40",
+     "duration_seconds": 340,
+     "artists": [
+      {
+       "name": "SoundStylaz"
+      }
+     ],
+     "album": {
+      "name": "Clubtraxxx, Vol. 10 (Session 1)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "vRqbSgp8w38",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (Radio Edit) (feat. John Martin)",
+     "duration": "3:33",
+     "duration_seconds": 213,
+     "artists": [
+      {
+       "name": "Swedish House Mafia"
+      }
+     ],
+     "album": {
+      "name": "Don't You Worry Child"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "t5Gh3rhJeT4",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child",
+     "duration": "3:55",
+     "duration_seconds": 235,
+     "artists": [
+      {
+       "name": "Kriss Gomez"
+      }
+     ],
+     "album": {
+      "name": "Don't You Worry Child (Compilation Hits 2012 - 2013)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "xF1g-wPrFz4",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (Chill Remix)",
+     "duration": "3:33",
+     "duration_seconds": 213,
+     "artists": [
+      {
+       "name": "Kriss Gomez"
+      }
+     ],
+     "album": {
+      "name": "Don't You Worry Child (Compilation Hits 2012 - 2013)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "43GxaTDH7sg",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child",
+     "duration": "3:55",
+     "duration_seconds": 235,
+     "artists": [
+      {
+       "name": "Flash Ki"
+      }
+     ],
+     "album": {
+      "name": "Play Hard (Hits 2012 - 2013)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "4UGSyrAVBRU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (Tom Starr & Kryder Remix) (Live From State Historic Park, Los Angeles, 2013) (feat. John Martin)",
+     "duration": "8:34",
+     "duration_seconds": 514,
+     "artists": [
+      {
+       "name": "Swedish House Mafia"
+      }
+     ],
+     "album": {
+      "name": "One Last Tour: A Live Soundtrack"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "CEO2KYkrASc",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (Remix)",
+     "duration": "4:58",
+     "duration_seconds": 298,
+     "artists": [
+      {
+       "name": "Ultimate Workout Factory"
+      }
+     ],
+     "album": {
+      "name": "35 Dance Club Hits! Workout"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "HsRZnmDHCr8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (Ultrafest Edit)",
+     "duration": "3:28",
+     "duration_seconds": 208,
+     "artists": [
+      {
+       "name": "Agenda feat. Keith Neville"
+      }
+     ],
+     "album": {
+      "name": "Don't You Worry Child"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "hRYC_7bdSaY",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (Remix)",
+     "duration": "3:34",
+     "duration_seconds": 214,
+     "artists": [
+      {
+       "name": "Paule Krag"
+      }
+     ],
+     "album": {
+      "name": "Sun Girls"
+     }
+    }
+   ]
+  },
+  {
+   "query": "Swedish House Mafia John Martin Don't You Worry Child Extended Mix",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "zYyKPoJidLs",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia Feat. John Martin - Don't You Worry Child (Extended Mix)",
+     "duration": "6:46",
+     "duration_seconds": 406,
+     "artists": [
+      {
+       "name": "ErikitoTV"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "V9_jp0n-2Mw",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia ft. John Martin - Don't You Worry Child (Extended Mix)",
+     "duration": "6:44",
+     "duration_seconds": 404,
+     "artists": [
+      {
+       "name": "Astralwerks Records"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "Bnoh1oeUWiA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia Feat. John Martin - Don't You Worry Child (Extended Mix).mp4",
+     "duration": "6:46",
+     "duration_seconds": 406,
+     "artists": [
+      {
+       "name": "castrejon saenz jesus gustavo"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "Q-9K-l8ui10",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia Ft. John Martin - Don't You Worry Child (Extended Mix)",
+     "duration": "6:48",
+     "duration_seconds": 408,
+     "artists": [
+      {
+       "name": "fernando noe guerra vera"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "tBs8K4ySbdc",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia ft John Martin - Don't You Worry Child (Extended Mix)",
+     "duration": "6:40",
+     "duration_seconds": 400,
+     "artists": [
+      {
+       "name": "CASA do ROCK ( Simplesmente a melhor ) - Forever"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "n6biUPEGUEU",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia ft. John Martin - Don't You Worry Child (Extended Mix) (pitch -3)",
+     "duration": "6:44",
+     "duration_seconds": 404,
+     "artists": [
+      {
+       "name": "Drake Yin's New Music Channel"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "1y6smkh6c-0",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Don't You Worry Child (feat. John Martin)",
+     "duration": "5:35",
+     "duration_seconds": 335,
+     "artists": [
+      {
+       "name": "Swedish House Mafia"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "BXpdmKELE1k",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Save The World (Radio Mix)",
+     "duration": "3:36",
+     "duration_seconds": 216,
+     "artists": [
+      {
+       "name": "Swedish House Mafia"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "FNJ81jWKEWk",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia  Ft John Martin - Don't You Worry Child (Extended Mix) HQ",
+     "duration": "6:46",
+     "duration_seconds": 406,
+     "artists": [
+      {
+       "name": "GBozic"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "1obnyxjc3ts",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia feat. John Martin - Dont You Worry Child (Extended Mix) #03",
+     "duration": "3:07",
+     "duration_seconds": 187,
+     "artists": [
+      {
+       "name": "TheDanceMusicOF"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "query": "Swedish House Mafia Don't You Worry Child",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "vRqbSgp8w38",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (Radio Edit) (feat. John Martin)",
+     "duration": "3:33",
+     "duration_seconds": 213,
+     "artists": [
+      {
+       "name": "Swedish House Mafia"
+      }
+     ],
+     "album": {
+      "name": "Don't You Worry Child"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "_LqwxOVzQnQ",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (feat. John Martin)",
+     "duration": "6:44",
+     "duration_seconds": 404,
+     "artists": [
+      {
+       "name": "Swedish House Mafia"
+      }
+     ],
+     "album": {
+      "name": "Don't You Worry Child"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "xArAvLBveGU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Heaven Takes You Home (SHM Remake) (feat. Connie Constance)",
+     "duration": "4:26",
+     "duration_seconds": 266,
+     "artists": [
+      {
+       "name": "Swedish House Mafia"
+      }
+     ],
+     "album": {
+      "name": "Heaven Takes You Home (SHM Remake)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "7DCXwplcGAk",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child",
+     "duration": "3:31",
+     "duration_seconds": 211,
+     "artists": [
+      {
+       "name": "Wil Blue"
+      }
+     ],
+     "album": {
+      "name": "Driving Home for Christmas (Hits 2012- 2013 in Christmas)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "dUls_GRnPDg",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child",
+     "duration": "4:06",
+     "duration_seconds": 246,
+     "artists": [
+      {
+       "name": "Kar Play"
+      }
+     ],
+     "album": {
+      "name": "Don't You Worry Child: Tribute to Swedish House Mafia, John Martin (Instrumental Versions)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "seL8H-sA9-A",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Save The World (Zedd Remix)",
+     "duration": "6:22",
+     "duration_seconds": 382,
+     "artists": [
+      {
+       "name": "Swedish House Mafia"
+      }
+     ],
+     "album": {
+      "name": "Don't You Worry Child"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "OiTiqg9TxH8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (Made Popular By Swedish House Mafia) [Instrumental Version]",
+     "duration": "3:33",
+     "duration_seconds": 213,
+     "artists": [
+      {
+       "name": "Party Tyme Karaoke"
+      }
+     ],
+     "album": {
+      "name": "Party Tyme Karaoke - Instrumentals 7"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "GK9DV5uCwH0",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (Made Famous by Swedish House Mafia feat. John Martin) [Karaoke-Instrumental Version] (feat. John Martin)",
+     "duration": "3:33",
+     "duration_seconds": 213,
+     "artists": [
+      {
+       "name": "Off the Record"
+      }
+     ],
+     "album": {
+      "name": "Don't You Worry Child"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "-gjCqVWXr4k",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child",
+     "duration": "3:41",
+     "duration_seconds": 221,
+     "artists": [
+      {
+       "name": "Nicole Cross"
+      }
+     ],
+     "album": {
+      "name": "Living Room Sessions, Vol. 1"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "1UnlPu55nEg",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Don't You Worry Child (Originally Performed by Swedish House Mafia & John Martin) (Karaoke)",
+     "duration": "3:23",
+     "duration_seconds": 203,
+     "artists": [
+      {
+       "name": "DJ New Release"
+      }
+     ],
+     "album": {
+      "name": "Don't You Worry Child (Originally Performed by Swedish House Mafia & John Martin) [Karaoke]"
+     }
+    }
+   ]
+  },
+  {
+   "query": "Swedish House Mafia Don't You Worry Child",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "1y6smkh6c-0",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Don't You Worry Child (feat. John Martin)",
+     "duration": "5:35",
+     "duration_seconds": 335,
+     "artists": [
+      {
+       "name": "Swedish House Mafia"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "D7D6wRroO98",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "17. Swedish House Mafia - Don't You Worry Child",
+     "duration": "3:34",
+     "duration_seconds": 214,
+     "artists": [
+      {
+       "name": "gabriel mota summer eletrohits"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "X0T2hT42qsE",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia - Don't You Worry Child (Radio Edit) (528Hz)",
+     "duration": "3:33",
+     "duration_seconds": 213,
+     "artists": [
+      {
+       "name": "SpookEYe47"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "Xme7UbCWSq4",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia - Don't You Worry Child (Radio Edit)",
+     "duration": "3:30",
+     "duration_seconds": 210,
+     "artists": [
+      {
+       "name": "Fredrik Ekman"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "jLQN0asg0u0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia ft. John Martin - Don't You Worry Child",
+     "duration": "3:36",
+     "duration_seconds": 216,
+     "artists": [
+      {
+       "name": "Popular Music"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "n5nYCzbBS_o",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia Ft. John Martin - Don't You Worry Child (Blasterjaxx Remix)",
+     "duration": "3:13",
+     "duration_seconds": 193,
+     "artists": [
+      {
+       "name": "BlastSoldiers "
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "8is4cEaX_Kg",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "HARD TECHNO ◉ Swedish House Mafia - Don't You Worry Child (MTS x Koffeintablette Edit)",
+     "duration": "3:49",
+     "duration_seconds": 229,
+     "artists": [
+      {
+       "name": "BrutishHeavyMusic"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "-CK5nM_t08k",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia - Don't You Worry Child (Bass Boosted)",
+     "duration": "3:33",
+     "duration_seconds": 213,
+     "artists": [
+      {
+       "name": "MUSIC VERSE"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "ItQDRHYFCEs",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Swedish House Mafia - Don't You Worry Child @ Ullevi Stadium Göteborg",
+     "duration": "2:34",
+     "duration_seconds": 154,
+     "artists": [
+      {
+       "name": "Spyros"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "rKkmsfSuee0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Don’t You Worry Child - Swedish House Mafia (Acapella - Vocals Only)",
+     "duration": "3:28",
+     "duration_seconds": 208,
+     "artists": [
+      {
+       "name": "Vocal Studio"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "next": null,
+  "previous": null,
+  "count": 6,
+  "page": "1/1",
+  "per_page": 100,
+  "results": [
+    {
+      "id": 6,
+      "name": "Techno (Peak Time / Driving)",
+      "slug": "techno-peak-time-driving",
+      "url": "https://api.beatport.com/v4/catalog/genres/6/"
+    },
+    {
+      "id": 5,
+      "name": "House",
+      "slug": "house",
+      "url": "https://api.beatport.com/v4/catalog/genres/5/"
+    },
+    {
+      "id": 1,
+      "name": "Drum & Bass",
+      "slug": "drum-bass",
+      "url": "https://api.beatport.com/v4/catalog/genres/1/"
+    },
+    {
+      "id": 90,
+      "name": "Melodic House & Techno",
+      "slug": "melodic-house-techno",
+      "url": "https://api.beatport.com/v4/catalog/genres/90/"
+    },
+    {
+      "id": 12,
+      "name": "Deep House",
+      "slug": "deep-house",
+      "url": "https://api.beatport.com/v4/catalog/genres/12/"
+    },
+    {
+      "id": 999,
+      "name": "Retired Genre",
+      "slug": "retired-genre",
+      "enabled": false,
+      "url": "https://api.beatport.com/v4/catalog/genres/999/"
+    }
+  ]
+}

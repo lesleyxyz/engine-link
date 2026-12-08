@@ -1,0 +1,167 @@
+{
+  "next": null,
+  "previous": null,
+  "count": 2,
+  "page": "1/1",
+  "per_page": 100,
+  "results": [
+    {
+      "artists": [
+        {
+          "id": 99812,
+          "image": null,
+          "name": "Lumi Vale",
+          "slug": "lumi-vale",
+          "url": "https://api.beatport.com/v4/catalog/artists/99812/"
+        }
+      ],
+      "available_worldwide": true,
+      "bpm": 124,
+      "catalog_number": "CAT001",
+      "exclusive": false,
+      "genre": {
+        "id": 5,
+        "name": "House",
+        "slug": "house",
+        "url": "https://api.beatport.com/v4/catalog/genres/5/"
+      },
+      "id": 19100001,
+      "image": {
+        "id": 43500001,
+        "uri": "https://geo-media.beatport.com/image_size/1500x250/w92a3b4c5-d6e7-4f89-a0b1-b2c3d4e5f607.png",
+        "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/w92a3b4c5-d6e7-4f89-a0b1-b2c3d4e5f607.png"
+      },
+      "is_available_for_streaming": true,
+      "is_hype": false,
+      "isrc": "DEZ612400001",
+      "key": {
+        "camelot_number": 3,
+        "camelot_letter": "A",
+        "chord_type": {
+          "id": 1,
+          "name": "Minor"
+        },
+        "id": 6,
+        "is_sharp": false,
+        "is_flat": true,
+        "letter": "B",
+        "name": "B♭ Minor",
+        "url": "https://api.beatport.com/v4/catalog/keys/6/"
+      },
+      "length": "5:56",
+      "length_ms": 356000,
+      "mix_name": "Extended Mix",
+      "name": "Sunburnt",
+      "new_release_date": "2024-10-18",
+      "pre_order": false,
+      "price": {
+        "code": "USD",
+        "symbol": "$",
+        "value": 1.49,
+        "display": "$1.49"
+      },
+      "publish_date": "2024-10-18",
+      "release": {
+        "id": 4600001,
+        "name": "Sunburnt",
+        "image": {
+          "id": 43000001,
+          "uri": "https://geo-media.beatport.com/image_size/1400x1400/92a3b4c5-d6e7-4f89-a0b1-b2c3d4e5f607.jpg",
+          "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/92a3b4c5-d6e7-4f89-a0b1-b2c3d4e5f607.jpg"
+        },
+        "label": {
+          "id": 201,
+          "name": "Future Sounds",
+          "slug": "future-sounds"
+        },
+        "slug": "sunburnt"
+      },
+      "remixers": [],
+      "sample_url": "https://geo-samples.beatport.com/track/s92a3b4c5-d6e7-4f89-a0b1-b2c3d4e5f607.LOFI.mp3",
+      "sample_start_ms": 60000,
+      "sample_end_ms": 180000,
+      "slug": "sunburnt",
+      "sub_genre": null,
+      "url": "https://api.beatport.com/v4/catalog/tracks/19100001/"
+    },
+    {
+      "artists": [
+        {
+          "id": 77001,
+          "image": null,
+          "name": "Kai Moreno",
+          "slug": "kai-moreno",
+          "url": "https://api.beatport.com/v4/catalog/artists/77001/"
+        }
+      ],
+      "available_worldwide": true,
+      "bpm": 132,
+      "catalog_number": "CAT001",
+      "exclusive": false,
+      "genre": {
+        "id": 6,
+        "name": "Techno (Peak Time / Driving)",
+        "slug": "techno-peak-time-driving",
+        "url": "https://api.beatport.com/v4/catalog/genres/6/"
+      },
+      "id": 19100002,
+      "image": {
+        "id": 42500001,
+        "uri": "https://geo-media.beatport.com/image_size/1500x250/w6f708192-a3b4-4c56-9d7e-8f90a1b2c3d4.png",
+        "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/w6f708192-a3b4-4c56-9d7e-8f90a1b2c3d4.png"
+      },
+      "is_available_for_streaming": true,
+      "is_hype": false,
+      "isrc": "NLA1B2400001",
+      "key": {
+        "camelot_number": 1,
+        "camelot_letter": "A",
+        "chord_type": {
+          "id": 1,
+          "name": "Minor"
+        },
+        "id": 2,
+        "is_sharp": true,
+        "is_flat": false,
+        "letter": "G",
+        "name": "G♯ Minor",
+        "url": "https://api.beatport.com/v4/catalog/keys/2/"
+      },
+      "length": "6:12",
+      "length_ms": 372000,
+      "mix_name": "Original Mix",
+      "name": "Hydraulic",
+      "new_release_date": "2024-09-27",
+      "pre_order": false,
+      "price": {
+        "code": "USD",
+        "symbol": "$",
+        "value": 1.49,
+        "display": "$1.49"
+      },
+      "publish_date": "2024-09-27",
+      "release": {
+        "id": 4500001,
+        "name": "Hydraulic",
+        "image": {
+          "id": 42000001,
+          "uri": "https://geo-media.beatport.com/image_size/1400x1400/6f708192-a3b4-4c56-9d7e-8f90a1b2c3d4.jpg",
+          "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/6f708192-a3b4-4c56-9d7e-8f90a1b2c3d4.jpg"
+        },
+        "label": {
+          "id": 305,
+          "name": "Deep Cut Records",
+          "slug": "deep-cut-records"
+        },
+        "slug": "hydraulic"
+      },
+      "remixers": [],
+      "sample_url": "https://geo-samples.beatport.com/track/s6f708192-a3b4-4c56-9d7e-8f90a1b2c3d4.LOFI.mp3",
+      "sample_start_ms": 60000,
+      "sample_end_ms": 180000,
+      "slug": "hydraulic",
+      "sub_genre": null,
+      "url": "https://api.beatport.com/v4/catalog/tracks/19100002/"
+    }
+  ]
+}

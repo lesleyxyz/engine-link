@@ -1,0 +1,203 @@
+{
+  "query": "camelphat cola",
+  "filter": "songs",
+  "results": [
+    {
+      "category": "Songs",
+      "resultType": "song",
+      "title": "Cola",
+      "album": {
+        "name": "Cola",
+        "id": "MPREb_tugJ1RuoWrH"
+      },
+      "inLibrary": false,
+      "pinnedToListenAgain": false,
+      "videoId": "o5PVzsGRbm8",
+      "videoType": "MUSIC_VIDEO_TYPE_ATV",
+      "isAvailable": true,
+      "duration": "3:44",
+      "year": null,
+      "artists": [
+        {
+          "name": "CamelPhat",
+          "id": "UCw1tXWc_xuP0H6oLER5GBYA"
+        },
+        {
+          "name": "Elderbrook",
+          "id": "UClWkDlikoBvhfQMC0b2niUQ"
+        }
+      ],
+      "duration_seconds": 224,
+      "views": "239M",
+      "isExplicit": false,
+      "thumbnails": [
+        {
+          "url": "https://yt3.googleusercontent.com/iFilMuDhA1ynwqDj3EXuCM4DjeERS2198yn_IX2KENjcTH5YdlmhwKIFcNBwT9OmH3CXwLqFlbOkqjQY=w60-h60-l90-rj",
+          "width": 60,
+          "height": 60
+        },
+        {
+          "url": "https://yt3.googleusercontent.com/iFilMuDhA1ynwqDj3EXuCM4DjeERS2198yn_IX2KENjcTH5YdlmhwKIFcNBwT9OmH3CXwLqFlbOkqjQY=w120-h120-l90-rj",
+          "width": 120,
+          "height": 120
+        }
+      ]
+    },
+    {
+      "category": "Songs",
+      "resultType": "song",
+      "title": "Cola (Club Mix)",
+      "album": {
+        "name": "Cola",
+        "id": "MPREb_tugJ1RuoWrH"
+      },
+      "inLibrary": false,
+      "pinnedToListenAgain": false,
+      "videoId": "zWewruOuOHo",
+      "videoType": "MUSIC_VIDEO_TYPE_ATV",
+      "isAvailable": true,
+      "duration": "6:56",
+      "year": null,
+      "artists": [
+        {
+          "name": "CamelPhat",
+          "id": "UCw1tXWc_xuP0H6oLER5GBYA"
+        },
+        {
+          "name": "Elderbrook",
+          "id": "UClWkDlikoBvhfQMC0b2niUQ"
+        }
+      ],
+      "duration_seconds": 416,
+      "views": "239M",
+      "isExplicit": false,
+      "thumbnails": [
+        {
+          "url": "https://yt3.googleusercontent.com/iFilMuDhA1ynwqDj3EXuCM4DjeERS2198yn_IX2KENjcTH5YdlmhwKIFcNBwT9OmH3CXwLqFlbOkqjQY=w60-h60-l90-rj",
+          "width": 60,
+          "height": 60
+        },
+        {
+          "url": "https://yt3.googleusercontent.com/iFilMuDhA1ynwqDj3EXuCM4DjeERS2198yn_IX2KENjcTH5YdlmhwKIFcNBwT9OmH3CXwLqFlbOkqjQY=w120-h120-l90-rj",
+          "width": 120,
+          "height": 120
+        }
+      ]
+    },
+    {
+      "category": "Songs",
+      "resultType": "song",
+      "title": "Cola (Dark Matter Edit)",
+      "album": {
+        "name": "Dark Matter",
+        "id": "MPREb_5hFoMncYvUG"
+      },
+      "inLibrary": false,
+      "pinnedToListenAgain": false,
+      "videoId": "ZNGPpA_RR9s",
+      "videoType": "MUSIC_VIDEO_TYPE_ATV",
+      "isAvailable": true,
+      "duration": "4:04",
+      "year": null,
+      "artists": [
+        {
+          "name": "CamelPhat",
+          "id": "UCw1tXWc_xuP0H6oLER5GBYA"
+        }
+      ],
+      "duration_seconds": 244,
+      "views": "239M",
+      "isExplicit": false,
+      "thumbnails": [
+        {
+          "url": "https://yt3.googleusercontent.com/Pf3cnX6PUl-Hl9cDwg8Zp83sBl2S2oVWqgN-QufIxTy0MTH_GyQX7iue5JH_qbdAeOtyLJrB8HC5TAY=w60-h60-l90-rj",
+          "width": 60,
+          "height": 60
+        },
+        {
+          "url": "https://yt3.googleusercontent.com/Pf3cnX6PUl-Hl9cDwg8Zp83sBl2S2oVWqgN-QufIxTy0MTH_GyQX7iue5JH_qbdAeOtyLJrB8HC5TAY=w120-h120-l90-rj",
+          "width": 120,
+          "height": 120
+        }
+      ]
+    },
+    {
+      "category": "Songs",
+      "resultType": "song",
+      "title": "Cola (ARTBAT Extended Remix)",
+      "album": {
+        "name": "Cola (ARTBAT Remix)",
+        "id": "MPREb_gaVNmBhdTTH"
+      },
+      "inLibrary": false,
+      "pinnedToListenAgain": false,
+      "videoId": "rijxNPxpxIQ",
+      "videoType": "MUSIC_VIDEO_TYPE_ATV",
+      "isAvailable": true,
+      "duration": "5:06",
+      "year": null,
+      "artists": [
+        {
+          "name": "CamelPhat",
+          "id": "UCw1tXWc_xuP0H6oLER5GBYA"
+        },
+        {
+          "name": "Elderbrook",
+          "id": "UClWkDlikoBvhfQMC0b2niUQ"
+        }
+      ],
+      "duration_seconds": 306,
+      "views": "5.3M",
+      "isExplicit": false,
+      "thumbnails": [
+        {
+          "url": "https://yt3.googleusercontent.com/4r0T1Tgk0qaqcIjUb7JyopAX_ZlV9UkvngF9rginYFAwY2G7ra9t-3-2SATMeqCz9V3PZNLFwAvkR-hM=w60-h60-l90-rj",
+          "width": 60,
+          "height": 60
+        },
+        {
+          "url": "https://yt3.googleusercontent.com/4r0T1Tgk0qaqcIjUb7JyopAX_ZlV9UkvngF9rginYFAwY2G7ra9t-3-2SATMeqCz9V3PZNLFwAvkR-hM=w120-h120-l90-rj",
+          "width": 120,
+          "height": 120
+        }
+      ]
+    },
+    {
+      "category": "Songs",
+      "resultType": "song",
+      "title": "Blackbirds (feat. Leo Stannard)",
+      "album": {
+        "name": "Dark Matter",
+        "id": "MPREb_5hFoMncYvUG"
+      },
+      "inLibrary": false,
+      "pinnedToListenAgain": false,
+      "videoId": "coTZGJc5g2g",
+      "videoType": "MUSIC_VIDEO_TYPE_ATV",
+      "isAvailable": true,
+      "duration": "3:25",
+      "year": null,
+      "artists": [
+        {
+          "name": "CamelPhat",
+          "id": "UCw1tXWc_xuP0H6oLER5GBYA"
+        }
+      ],
+      "duration_seconds": 205,
+      "views": "671K",
+      "isExplicit": false,
+      "thumbnails": [
+        {
+          "url": "https://yt3.googleusercontent.com/Pf3cnX6PUl-Hl9cDwg8Zp83sBl2S2oVWqgN-QufIxTy0MTH_GyQX7iue5JH_qbdAeOtyLJrB8HC5TAY=w60-h60-l90-rj",
+          "width": 60,
+          "height": 60
+        },
+        {
+          "url": "https://yt3.googleusercontent.com/Pf3cnX6PUl-Hl9cDwg8Zp83sBl2S2oVWqgN-QufIxTy0MTH_GyQX7iue5JH_qbdAeOtyLJrB8HC5TAY=w120-h120-l90-rj",
+          "width": 120,
+          "height": 120
+        }
+      ]
+    }
+  ]
+}

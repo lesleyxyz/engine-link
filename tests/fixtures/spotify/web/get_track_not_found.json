@@ -1,0 +1,9 @@
+{
+  "data": {
+    "trackUnion": {
+      "__typename": "NotFound",
+      "message": "Track not found"
+    }
+  },
+  "extensions": {}
+}

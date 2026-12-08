@@ -1,0 +1,624 @@
+{
+ "description": "Avicii - Levels: Radio Edit (3:20) vs the original (5:39), cover bands, an 8D upload with the radio edit's exact length.",
+ "recorded": {
+  "date": "2026-10-24",
+  "library": "ytmusicapi 1.12.3",
+  "call": "YTMusic(language='en').search(query, filter=..., limit=10)",
+  "trimmed": "only the fields the matcher reads; at most 10 rows per search"
+ },
+ "searches": [
+  {
+   "query": "Avicii Levels Radio Edit",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "xAgv1mAyxr8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels (Radio Edit)",
+     "duration": "3:20",
+     "duration_seconds": 200,
+     "artists": [
+      {
+       "name": "Avicii"
+      }
+     ],
+     "album": {
+      "name": "Levels"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "wDuoOapZ9Z0",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels",
+     "duration": "5:39",
+     "duration_seconds": 339,
+     "artists": [
+      {
+       "name": "Avicii"
+      }
+     ],
+     "album": {
+      "name": "Levels"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "EBPf3XVnAaI",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels (Radio Edit)",
+     "duration": "3:47",
+     "duration_seconds": 227,
+     "artists": [
+      {
+       "name": "AlexVin"
+      }
+     ],
+     "album": {
+      "name": "Levels"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "DYf28lOb8KU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Animals (Radio Edit)",
+     "duration": "2:57",
+     "duration_seconds": 177,
+     "artists": [
+      {
+       "name": "Martin Garrix"
+      }
+     ],
+     "album": {
+      "name": "Animals"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "PqTMyOllv4A",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hey Brother (Radio Edit)",
+     "duration": "3:13",
+     "duration_seconds": 193,
+     "artists": [
+      {
+       "name": "Avicii"
+      }
+     ],
+     "album": {
+      "name": "10's (Tens) Collected"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "0a_OQY-5iTw",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Silhouettes (Syn Cole Creamfields Mix Radio Edit)",
+     "duration": "3:25",
+     "duration_seconds": 205,
+     "artists": [
+      {
+       "name": "Avicii"
+      }
+     ],
+     "album": {
+      "name": "Silhouettes (Remixes)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "zUraDdPm93k",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels (Pumpin' Remix) [Made Popular By Avicii] [Instrumental Version]",
+     "duration": "4:15",
+     "duration_seconds": 255,
+     "artists": [
+      {
+       "name": "Party Tyme Karaoke"
+      }
+     ],
+     "album": {
+      "name": "Party Tyme Karaoke - Instrumentals 16"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "K5llR77-_pA",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels (Techno)",
+     "duration": "2:29",
+     "duration_seconds": 149,
+     "artists": [
+      {
+       "name": "XEKNO!"
+      }
+     ],
+     "album": {
+      "name": "Levels (Techno)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "y0HVIfTAIz0",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels",
+     "duration": "3:28",
+     "duration_seconds": 208,
+     "artists": [
+      {
+       "name": "Ray Avangarde"
+      }
+     ],
+     "album": {
+      "name": "Hands On (The Greatest Cover Versions), Vol. 1"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "t2oVyVc0bsI",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels (Radio-Edit)",
+     "duration": "3:09",
+     "duration_seconds": 189,
+     "artists": [
+      {
+       "name": "Hadesh"
+      },
+      {
+       "name": "AudioClass"
+      }
+     ],
+     "album": {
+      "name": "Levels"
+     }
+    }
+   ]
+  },
+  {
+   "query": "Avicii Levels Radio Edit",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "XEhKSc52QqY",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - Levels (Radio Edit)",
+     "duration": "3:58",
+     "duration_seconds": 238,
+     "artists": [
+      {
+       "name": "Dawid Skrzypkowski"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "8-t268I1XWg",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - Levels (Radio Edit)",
+     "duration": "3:18",
+     "duration_seconds": 198,
+     "artists": [
+      {
+       "name": "Avicii Music World"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "prSR32cEkJo",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - Levels (Radio Edit)",
+     "duration": "3:18",
+     "duration_seconds": 198,
+     "artists": [
+      {
+       "name": "Avicii Music World"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "1IQFE75spxs",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - Levels (Radio Edit)",
+     "duration": "3:19",
+     "duration_seconds": 199,
+     "artists": [
+      {
+       "name": "Avicii Music World"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "nZKnhc9OSzI",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - Levels - Radio Edit (Lyrics)",
+     "duration": "3:12",
+     "duration_seconds": 192,
+     "artists": [
+      {
+       "name": "Summer Melody "
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "PNc39758FHM",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii Levels - Radio Edit Lyrics (Mix) Zedd Clarity...",
+     "duration": "14:28",
+     "duration_seconds": 868,
+     "artists": [
+      {
+       "name": "lovelasso"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "o9ROkjdeSp8",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - Levels (Radio Edit)",
+     "duration": "3:58",
+     "duration_seconds": 238,
+     "artists": [
+      {
+       "name": "moritzjo1"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "LpOoDsD0CpE",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii Levels - Radio Edit Lyrics (Mix) Stromae Alors on danse...",
+     "duration": "13:30",
+     "duration_seconds": 810,
+     "artists": [
+      {
+       "name": "lovelasso"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "0HVHwTs1SDY",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Booba - Levels (Cover de Avicii) - Video musical - Booba Canta",
+     "duration": "17:38",
+     "duration_seconds": 1058,
+     "artists": [
+      {
+       "name": "Booba en Español"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "bgqrNhvZbnk",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - Levels (Radio Edit)",
+     "duration": "3:23",
+     "duration_seconds": 203,
+     "artists": [
+      {
+       "name": "jannes kraeker"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "query": "Avicii Levels",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "xAgv1mAyxr8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels (Radio Edit)",
+     "duration": "3:20",
+     "duration_seconds": 200,
+     "artists": [
+      {
+       "name": "Avicii"
+      }
+     ],
+     "album": {
+      "name": "Levels"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "wDuoOapZ9Z0",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels",
+     "duration": "5:39",
+     "duration_seconds": 339,
+     "artists": [
+      {
+       "name": "Avicii"
+      }
+     ],
+     "album": {
+      "name": "Levels"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "yKcNdXO4l4w",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Fade Into Darkness (Vocal Radio Mix)",
+     "duration": "3:19",
+     "duration_seconds": 199,
+     "artists": [
+      {
+       "name": "Avicii"
+      }
+     ],
+     "album": {
+      "name": "Fade Into Darkness"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "zF1HPpPBhrU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels",
+     "duration": "3:26",
+     "duration_seconds": 206,
+     "artists": [
+      {
+       "name": "Avicii Cover Band"
+      }
+     ],
+     "album": {
+      "name": "Best Pop Singles"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "jZR3ri_JtNQ",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Superlove",
+     "duration": "5:23",
+     "duration_seconds": 323,
+     "artists": [
+      {
+       "name": "Avicii"
+      },
+      {
+       "name": "Lenny Kravitz"
+      }
+     ],
+     "album": {
+      "name": "Superlove"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "4IgHnhsIdWM",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels (Extended Mix)",
+     "duration": "4:19",
+     "duration_seconds": 259,
+     "artists": [
+      {
+       "name": "Viles"
+      }
+     ],
+     "album": {
+      "name": "Levels"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "y0HVIfTAIz0",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels",
+     "duration": "3:28",
+     "duration_seconds": 208,
+     "artists": [
+      {
+       "name": "Ray Avangarde"
+      }
+     ],
+     "album": {
+      "name": "Hands On (The Greatest Cover Versions), Vol. 1"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "1upH3bzDt5U",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Levels (Radio Edit)",
+     "duration": "5:32",
+     "duration_seconds": 332,
+     "artists": [
+      {
+       "name": "Tim Avis"
+      }
+     ],
+     "album": {
+      "name": "Levels (Radio Edit)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "GjFqq0lbrxw",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Without You x Levels (Super Slowed)",
+     "duration": "1:24",
+     "duration_seconds": 84,
+     "artists": [
+      {
+       "name": "Nenadid"
+      }
+     ],
+     "album": {
+      "name": "Without You x Levels"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "WpFKAYWpGnQ",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "LEVELS (RADIO EDIT UPTEMPO)",
+     "duration": "2:12",
+     "duration_seconds": 132,
+     "artists": [
+      {
+       "name": "CLOWNS ON KETAMINE"
+      },
+      {
+       "name": "UPTEMPROS"
+      }
+     ],
+     "album": {
+      "name": "LEVELS"
+     }
+    }
+   ]
+  },
+  {
+   "query": "Avicii Levels",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "_ovdm2yX4MA",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Levels",
+     "duration": "3:19",
+     "duration_seconds": 199,
+     "artists": [
+      {
+       "name": "Avicii"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "UtF6Jej8yb4",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "The Nights",
+     "duration": "3:11",
+     "duration_seconds": 191,
+     "artists": [
+      {
+       "name": "Avicii"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "H78YW7ycuwI",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - The Nights (Lyrics) \"my father told me\"",
+     "duration": "2:54",
+     "duration_seconds": 174,
+     "artists": [
+      {
+       "name": "Unique Sound"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "jP6htRqSW_0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - Levels (Summer Mashup ft. Rihanna, Flo Rida & Hayley Williams) - AKAZET EDIT",
+     "duration": "5:08",
+     "duration_seconds": 308,
+     "artists": [
+      {
+       "name": "AKAZET"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "qzSp0J0BfsA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii Tribute Megamashup",
+     "duration": "6:00",
+     "duration_seconds": 360,
+     "artists": [
+      {
+       "name": "FESTI WORLD MUSIC"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "LvOF51SlHdI",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - Levels Feat. Freddy Wexler",
+     "duration": "1:55",
+     "duration_seconds": 115,
+     "artists": [
+      {
+       "name": "Mandrow"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "t4Bny4Z9AOc",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - Levels (INexus Remix)",
+     "duration": "4:13",
+     "duration_seconds": 253,
+     "artists": [
+      {
+       "name": "LegendXXGumball"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "lAqAYJV0vHU",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - Levels (Bullet Love)",
+     "duration": "4:51",
+     "duration_seconds": 291,
+     "artists": [
+      {
+       "name": "Avicii Unreleased Library"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "cHHLHGNpCSA",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Waiting For Love",
+     "duration": "3:51",
+     "duration_seconds": 231,
+     "artists": [
+      {
+       "name": "Avicii"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "Sq7HUaLYNJA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Avicii - Levels | 8D AUDIO",
+     "duration": "3:19",
+     "duration_seconds": 199,
+     "artists": [
+      {
+       "name": "8D EMPiRE"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

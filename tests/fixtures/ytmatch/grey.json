@@ -1,0 +1,624 @@
+{
+ "description": "Kölsch - Grey: an accented artist name (also searched without the umlaut), two releases of the same recording, a DJ-mix version and re-uploads.",
+ "recorded": {
+  "date": "2026-10-24",
+  "library": "ytmusicapi 1.12.3",
+  "call": "YTMusic(language='en').search(query, filter=..., limit=10)",
+  "trimmed": "only the fields the matcher reads; at most 10 rows per search"
+ },
+ "searches": [
+  {
+   "query": "Kölsch Grey",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "p4pfOnfEu1M",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Grey",
+     "duration": "4:54",
+     "duration_seconds": 294,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "Speicher 93"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "miPvguhev50",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Grey",
+     "duration": "4:51",
+     "duration_seconds": 291,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "1989"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "j5cR9hVKb2Q",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Grey (Mixed)",
+     "duration": "5:26",
+     "duration_seconds": 326,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "Global Underground: Select #2 (Mixed)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "8XHlvb2rubs",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hold (Extended Version)",
+     "duration": "6:38",
+     "duration_seconds": 398,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "Hold / Clear"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "8utK6UwzFtU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Kölsch",
+     "duration": "6:26",
+     "duration_seconds": 386,
+     "artists": [
+      {
+       "name": "InTheRoom"
+      }
+     ],
+     "album": {
+      "name": "Best of 2019"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "Gv3LdPI-EnI",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Gate",
+     "duration": "5:44",
+     "duration_seconds": 344,
+     "artists": [
+      {
+       "name": "Kölsch"
+      },
+      {
+       "name": "Kevin de Vries"
+      }
+     ],
+     "album": {
+      "name": "Gate / Masterplan"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "aZX-jSul4d8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "All Week",
+     "duration": "4:27",
+     "duration_seconds": 267,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "KINEMA"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "ksz1i4-Ou1w",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Waste my time",
+     "duration": "4:29",
+     "duration_seconds": 269,
+     "artists": [
+      {
+       "name": "Kölsch"
+      },
+      {
+       "name": "CamelPhat"
+      }
+     ],
+     "album": {
+      "name": "Waste my time"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "6Ocubn_QXu8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Closer (feat. Lunar June)",
+     "duration": "5:16",
+     "duration_seconds": 316,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "Isopolis"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "LXScKfnZ3-0",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Basshund",
+     "duration": "4:52",
+     "duration_seconds": 292,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "1977"
+     }
+    }
+   ]
+  },
+  {
+   "query": "Kölsch Grey",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "mVM8D0BQLyY",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch - Grey",
+     "duration": "4:54",
+     "duration_seconds": 294,
+     "artists": [
+      {
+       "name": "NO RED THREAD "
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "0l5caYF9VWk",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch  Grey",
+     "duration": "4:54",
+     "duration_seconds": 294,
+     "artists": [
+      {
+       "name": "Dj Cesar Feast "
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "1PVKMk1yOmA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch - Grey (Love Generation Vocal Edit)",
+     "duration": "4:54",
+     "duration_seconds": 294,
+     "artists": [
+      {
+       "name": "Bruno"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "NFGs3AIDH3U",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "The Stickmen - Tinie Tempah vs Kolsch - Grey Girls (Full Version)",
+     "duration": "2:23",
+     "duration_seconds": 143,
+     "artists": [
+      {
+       "name": "The Stickmen Project"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "LVmU3BjQSnA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch - Grey",
+     "duration": "4:59",
+     "duration_seconds": 299,
+     "artists": [
+      {
+       "name": "District Underground"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "Xwl7IOwGVXY",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch- Grey VS Luigi Madonna - Unconditional Beauty. DJ Perry Mashup 🦎",
+     "duration": "7:38",
+     "duration_seconds": 458,
+     "artists": [
+      {
+       "name": "DJ Perry Music"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "wJErEzen98I",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kolsch - Grey (Rossi Edit)",
+     "duration": "4:58",
+     "duration_seconds": 298,
+     "artists": [
+      {
+       "name": "Rossi Music"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "BfdeaWsiBo0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch - Grey (Vinyl Rip)",
+     "duration": "4:53",
+     "duration_seconds": 293,
+     "artists": [
+      {
+       "name": "DR matters"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "awW5ZH6g0d0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch - Grey - Piano Variations",
+     "duration": "2:04",
+     "duration_seconds": 124,
+     "artists": [
+      {
+       "name": "Ben Vets"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "J6h8JA6lb5s",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kolsch - Grey - Tomorrowland Brasil",
+     "duration": "3:01",
+     "duration_seconds": 181,
+     "artists": [
+      {
+       "name": "Rafhadirect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "query": "Kolsch Grey",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "p4pfOnfEu1M",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Grey",
+     "duration": "4:54",
+     "duration_seconds": 294,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "Speicher 93"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "miPvguhev50",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Grey",
+     "duration": "4:51",
+     "duration_seconds": 291,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "1989"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "j5cR9hVKb2Q",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Grey (Mixed)",
+     "duration": "5:26",
+     "duration_seconds": 326,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "Global Underground: Select #2 (Mixed)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "6qc-ExbkdDo",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "All that matters",
+     "duration": "7:39",
+     "duration_seconds": 459,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "1977"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "8JtFeUI81B4",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Grey",
+     "duration": "5:15",
+     "duration_seconds": 315,
+     "artists": [
+      {
+       "name": "Symphony of Unity"
+      },
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "Orchestral Selection I"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "0OR23R7YL58",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Unterwegs",
+     "duration": "5:14",
+     "duration_seconds": 314,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "1983"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "8XHlvb2rubs",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hold (Extended Version)",
+     "duration": "6:38",
+     "duration_seconds": 398,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "Hold / Clear"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "d5TxqODR230",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Cassiopeia (feat. Gregor Schwellenbach)",
+     "duration": "8:29",
+     "duration_seconds": 509,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "Kompakt: Total 14"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "Lx6OZwOG8yU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Calabria 2013 (Mac Grey Remix Edit)",
+     "duration": "3:09",
+     "duration_seconds": 189,
+     "artists": [
+      {
+       "name": "Candy"
+      }
+     ],
+     "album": {
+      "name": "Calabria 2013"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "6Ocubn_QXu8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Closer (feat. Lunar June)",
+     "duration": "5:16",
+     "duration_seconds": 316,
+     "artists": [
+      {
+       "name": "Kölsch"
+      }
+     ],
+     "album": {
+      "name": "Isopolis"
+     }
+    }
+   ]
+  },
+  {
+   "query": "Kolsch Grey",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "mVM8D0BQLyY",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch - Grey",
+     "duration": "4:54",
+     "duration_seconds": 294,
+     "artists": [
+      {
+       "name": "NO RED THREAD "
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "0l5caYF9VWk",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch  Grey",
+     "duration": "4:54",
+     "duration_seconds": 294,
+     "artists": [
+      {
+       "name": "Dj Cesar Feast "
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "a3Wvv5RN8lw",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch - Grey (David Puentez VIP Edit)",
+     "duration": "4:09",
+     "duration_seconds": 249,
+     "artists": [
+      {
+       "name": "Beyond Sound"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "1PVKMk1yOmA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch - Grey (Love Generation Vocal Edit)",
+     "duration": "4:54",
+     "duration_seconds": 294,
+     "artists": [
+      {
+       "name": "Bruno"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "NFGs3AIDH3U",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "The Stickmen - Tinie Tempah vs Kolsch - Grey Girls (Full Version)",
+     "duration": "2:23",
+     "duration_seconds": 143,
+     "artists": [
+      {
+       "name": "The Stickmen Project"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "NcpkRgPokW0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kolsch - Grey (K & K Edit)",
+     "duration": "6:16",
+     "duration_seconds": 376,
+     "artists": [
+      {
+       "name": "Twisted Tech"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "MwipdkUo5cA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch Vs Vintage Culture & John Summit - Grey Vs Drinkee",
+     "duration": "3:22",
+     "duration_seconds": 202,
+     "artists": [
+      {
+       "name": "Mike Ryze"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "Xwl7IOwGVXY",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch- Grey VS Luigi Madonna - Unconditional Beauty. DJ Perry Mashup 🦎",
+     "duration": "7:38",
+     "duration_seconds": 458,
+     "artists": [
+      {
+       "name": "DJ Perry Music"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "wJErEzen98I",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kolsch - Grey (Rossi Edit)",
+     "duration": "4:58",
+     "duration_seconds": 298,
+     "artists": [
+      {
+       "name": "Rossi Music"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "awW5ZH6g0d0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Kölsch - Grey - Piano Variations",
+     "duration": "2:04",
+     "duration_seconds": 124,
+     "artists": [
+      {
+       "name": "Ben Vets"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

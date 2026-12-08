@@ -1,0 +1,171 @@
+{
+  "next": null,
+  "previous": null,
+  "count": 2,
+  "page": "1/1",
+  "per_page": 100,
+  "results": [
+    {
+      "artists": [
+        {
+          "id": 3547,
+          "image": null,
+          "name": "Neon Harbor",
+          "slug": "neon-harbor",
+          "url": "https://api.beatport.com/v4/catalog/artists/3547/"
+        }
+      ],
+      "available_worldwide": true,
+      "bpm": 134,
+      "catalog_number": "CAT003",
+      "exclusive": false,
+      "genre": {
+        "id": 6,
+        "name": "Techno (Peak Time / Driving)",
+        "slug": "techno-peak-time-driving",
+        "url": "https://api.beatport.com/v4/catalog/genres/6/"
+      },
+      "id": 19000003,
+      "image": {
+        "id": 42500003,
+        "uri": "https://geo-media.beatport.com/image_size/1500x250/w8192a3b4-c5d6-4e78-9fa0-a1b2c3d4e5f6.png",
+        "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/w8192a3b4-c5d6-4e78-9fa0-a1b2c3d4e5f6.png"
+      },
+      "is_available_for_streaming": true,
+      "is_hype": false,
+      "isrc": "NLA1B2400003",
+      "key": {
+        "camelot_number": 5,
+        "camelot_letter": "A",
+        "chord_type": {
+          "id": 1,
+          "name": "Minor"
+        },
+        "id": 10,
+        "is_sharp": false,
+        "is_flat": false,
+        "letter": "C",
+        "name": "C Minor",
+        "url": "https://api.beatport.com/v4/catalog/keys/10/"
+      },
+      "length": "6:51",
+      "length_ms": 411000,
+      "mix_name": "Original Mix",
+      "name": "Warehouse Ritual",
+      "new_release_date": "2024-10-11",
+      "pre_order": false,
+      "price": {
+        "code": "USD",
+        "symbol": "$",
+        "value": 1.49,
+        "display": "$1.49"
+      },
+      "publish_date": "2024-10-11",
+      "release": {
+        "id": 4500003,
+        "name": "Ritual EP",
+        "image": {
+          "id": 42000003,
+          "uri": "https://geo-media.beatport.com/image_size/1400x1400/8192a3b4-c5d6-4e78-9fa0-a1b2c3d4e5f6.jpg",
+          "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/8192a3b4-c5d6-4e78-9fa0-a1b2c3d4e5f6.jpg"
+        },
+        "label": {
+          "id": 201,
+          "name": "Future Sounds",
+          "slug": "future-sounds"
+        },
+        "slug": "ritual-ep"
+      },
+      "remixers": [],
+      "sample_url": "https://geo-samples.beatport.com/track/s8192a3b4-c5d6-4e78-9fa0-a1b2c3d4e5f6.LOFI.mp3",
+      "sample_start_ms": 60000,
+      "sample_end_ms": 180000,
+      "slug": "warehouse-ritual",
+      "sub_genre": null,
+      "url": "https://api.beatport.com/v4/catalog/tracks/19000003/"
+    },
+    {
+      "artists": [
+        {
+          "id": 3547,
+          "image": null,
+          "name": "Neon Harbor",
+          "slug": "neon-harbor",
+          "url": "https://api.beatport.com/v4/catalog/artists/3547/"
+        }
+      ],
+      "available_worldwide": true,
+      "bpm": 126,
+      "catalog_number": "CAT001",
+      "exclusive": false,
+      "genre": {
+        "id": 6,
+        "name": "Techno (Peak Time / Driving)",
+        "slug": "techno-peak-time-driving",
+        "url": "https://api.beatport.com/v4/catalog/genres/6/"
+      },
+      "id": 18820001,
+      "image": {
+        "id": 41500002,
+        "uri": "https://geo-media.beatport.com/image_size/1500x250/w2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.png",
+        "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/w2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.png"
+      },
+      "is_available_for_streaming": true,
+      "is_hype": false,
+      "isrc": "GBXYZ2400101",
+      "key": {
+        "camelot_number": 8,
+        "camelot_letter": "A",
+        "chord_type": {
+          "id": 1,
+          "name": "Minor"
+        },
+        "id": 16,
+        "is_sharp": false,
+        "is_flat": false,
+        "letter": "A",
+        "name": "A Minor",
+        "url": "https://api.beatport.com/v4/catalog/keys/16/"
+      },
+      "length": "7:00",
+      "length_ms": 420000,
+      "mix_name": "Original Mix",
+      "name": "Midnight Circuit",
+      "new_release_date": "2024-03-15",
+      "pre_order": false,
+      "price": {
+        "code": "USD",
+        "symbol": "$",
+        "value": 1.49,
+        "display": "$1.49"
+      },
+      "publish_date": "2024-03-15",
+      "release": {
+        "id": 4400001,
+        "name": "Neon Dreams EP",
+        "image": {
+          "id": 41000002,
+          "uri": "https://geo-media.beatport.com/image_size/1400x1400/2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.jpg",
+          "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.jpg"
+        },
+        "label": {
+          "id": 201,
+          "name": "Future Sounds",
+          "slug": "future-sounds"
+        },
+        "slug": "neon-dreams-ep"
+      },
+      "remixers": [],
+      "sample_url": "https://geo-samples.beatport.com/track/s2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.LOFI.mp3",
+      "sample_start_ms": 60000,
+      "sample_end_ms": 180000,
+      "slug": "midnight-circuit",
+      "sub_genre": {
+        "id": 130,
+        "name": "Driving",
+        "slug": "driving"
+      },
+      "url": "https://api.beatport.com/v4/catalog/tracks/18820001/"
+    }
+  ]
+}

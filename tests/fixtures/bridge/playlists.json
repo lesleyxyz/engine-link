@@ -1,0 +1,59 @@
+{
+  "playlists": [
+    {
+      "id": "1",
+      "title": "Search History",
+      "children": [
+        {
+          "id": "12",
+          "title": "Shine On",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Wanted",
+      "children": []
+    },
+    {
+      "id": "3",
+      "title": "Local",
+      "children": [
+        {
+          "id": "4",
+          "title": "All tracks",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "YouTube",
+      "children": [
+        {
+          "id": "6",
+          "title": "Mix",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Beatport",
+      "children": [
+        {
+          "id": "8",
+          "title": "Genres",
+          "children": [
+            {
+              "id": "9",
+              "title": "Melodic House & Techno",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

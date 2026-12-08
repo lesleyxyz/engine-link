@@ -1,0 +1,27 @@
+{
+  "track": {
+    "number": 13,
+    "title": "Tone (Extended Mix)",
+    "artist": "Signal Lab",
+    "album": "Fixtures",
+    "genre": "Test",
+    "comment": "",
+    "label": "",
+    "composer": "",
+    "remixer": "",
+    "filename": "",
+    "key": 1,
+    "rating": 80,
+    "year": 0,
+    "length": 2,
+    "bpm": 120.0,
+    "date_added": "2025-10-24T18:01:02Z",
+    "artwork_b64": null,
+    "artwork_id": "13-9f038ce1b449-1a3185c5000",
+    "media": {
+      "path": "C:/hub/9ZxK8TDglFzU43iqiixRcQ.flac",
+      "size": 22224
+    }
+  },
+  "performance": null
+}

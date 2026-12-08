@@ -1,0 +1,9 @@
+{
+  "data": {
+    "playlistV2": {
+      "__typename": "NotFound",
+      "message": "Playlist not found"
+    }
+  },
+  "extensions": {}
+}

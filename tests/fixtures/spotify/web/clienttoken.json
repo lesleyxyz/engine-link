@@ -1,0 +1,12 @@
+{
+  "response_type": "RESPONSE_GRANTED_TOKEN_RESPONSE",
+  "granted_token": {
+    "token": "FIXTURE-CLIENT-TOKEN",
+    "expires_after_seconds": 1209600,
+    "refresh_after_seconds": 1123200,
+    "domains": [
+      {"domain": "spotify.com"},
+      {"domain": "spotifycdn.com"}
+    ]
+  }
+}

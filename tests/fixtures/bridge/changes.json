@@ -1,0 +1,17 @@
+{
+  "seq": 4,
+  "changes": [
+    {
+      "kind": "hierarchy",
+      "playlist_ids": [],
+      "numbers": []
+    },
+    {
+      "kind": "content",
+      "playlist_ids": [
+        "2"
+      ],
+      "numbers": []
+    }
+  ]
+}

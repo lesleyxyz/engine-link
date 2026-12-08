@@ -1,0 +1,212 @@
+{
+  "data": {
+    "playlistV2": {
+      "__typename": "Playlist",
+      "uri": "spotify:playlist:37i9dQZF1DXcBWIGoYBM5M",
+      "name": "Fixture Public Playlist",
+      "description": "",
+      "ownerV2": {
+        "data": {
+          "__typename": "User",
+          "name": "Spotify"
+        }
+      },
+      "images": {
+        "items": []
+      },
+      "content": {
+        "__typename": "PlaylistItemsPage",
+        "totalCount": 4,
+        "pagingInfo": {
+          "offset": 0,
+          "limit": 100
+        },
+        "items": [
+          {
+            "uid": "uid101",
+            "addedAt": {
+              "isoString": "2026-10-01T12:00:00Z"
+            },
+            "itemV2": {
+              "__typename": "TrackResponseWrapper",
+              "data": {
+                "__typename": "Track",
+                "uri": "spotify:track:0000000000000000000101",
+                "name": "Opus - Extended Mix",
+                "trackDuration": {
+                  "totalMilliseconds": 543000
+                },
+                "playability": {
+                  "playable": true
+                },
+                "contentRating": {
+                  "label": "NONE"
+                },
+                "artists": {
+                  "items": [
+                    {
+                      "uri": "spotify:artist:0000000000000000000001",
+                      "profile": {
+                        "name": "Eric Prydz"
+                      }
+                    }
+                  ]
+                },
+                "albumOfTrack": {
+                  "uri": "spotify:album:aaaaaaaaaaaaaaaaaaaaaa",
+                  "name": "Opus",
+                  "coverArt": {
+                    "sources": [
+                      {
+                        "url": "https://i.scdn.co/image/ab67616d00004851111111111111111111111111",
+                        "width": 64,
+                        "height": 64
+                      },
+                      {
+                        "url": "https://i.scdn.co/image/ab67616d00001e02111111111111111111111111",
+                        "width": 300,
+                        "height": 300
+                      },
+                      {
+                        "url": "https://i.scdn.co/image/ab67616d0000b273111111111111111111111111",
+                        "width": 640,
+                        "height": 640
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "uid": "uid-episode",
+            "addedAt": {
+              "isoString": "2026-10-02T12:00:00Z"
+            },
+            "itemV2": {
+              "__typename": "EpisodeOrChapterResponseWrapper",
+              "data": {
+                "__typename": "Episode",
+                "uri": "spotify:episode:eeeeeeeeeeeeeeeeeeeeee",
+                "name": "A podcast"
+              }
+            }
+          },
+          {
+            "uid": "uid102",
+            "addedAt": {
+              "isoString": "2026-10-01T12:00:00Z"
+            },
+            "itemV2": {
+              "__typename": "TrackResponseWrapper",
+              "data": {
+                "__typename": "Track",
+                "uri": "spotify:track:0000000000000000000102",
+                "name": "Strobe - Radio Edit",
+                "trackDuration": {
+                  "totalMilliseconds": 214000
+                },
+                "playability": {
+                  "playable": true
+                },
+                "contentRating": {
+                  "label": "NONE"
+                },
+                "artists": {
+                  "items": [
+                    {
+                      "uri": "spotify:artist:0000000000000000000001",
+                      "profile": {
+                        "name": "deadmau5"
+                      }
+                    }
+                  ]
+                },
+                "albumOfTrack": {
+                  "uri": "spotify:album:aaaaaaaaaaaaaaaaaaaaaa",
+                  "name": "For Lack of a Better Name",
+                  "coverArt": {
+                    "sources": [
+                      {
+                        "url": "https://i.scdn.co/image/ab67616d00004851222222222222222222222222",
+                        "width": 64,
+                        "height": 64
+                      },
+                      {
+                        "url": "https://i.scdn.co/image/ab67616d00001e02222222222222222222222222",
+                        "width": 300,
+                        "height": 300
+                      },
+                      {
+                        "url": "https://i.scdn.co/image/ab67616d0000b273222222222222222222222222",
+                        "width": 640,
+                        "height": 640
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "uid": "uid103",
+            "addedAt": {
+              "isoString": "2026-10-01T12:00:00Z"
+            },
+            "itemV2": {
+              "__typename": "TrackResponseWrapper",
+              "data": {
+                "__typename": "Track",
+                "uri": "spotify:track:0000000000000000000103",
+                "name": "Losing It",
+                "trackDuration": {
+                  "totalMilliseconds": 250000
+                },
+                "playability": {
+                  "playable": true
+                },
+                "contentRating": {
+                  "label": "NONE"
+                },
+                "artists": {
+                  "items": [
+                    {
+                      "uri": "spotify:artist:0000000000000000000001",
+                      "profile": {
+                        "name": "FISHER"
+                      }
+                    }
+                  ]
+                },
+                "albumOfTrack": {
+                  "uri": "spotify:album:aaaaaaaaaaaaaaaaaaaaaa",
+                  "name": "Losing It",
+                  "coverArt": {
+                    "sources": [
+                      {
+                        "url": "https://i.scdn.co/image/ab67616d00004851333333333333333333333333",
+                        "width": 64,
+                        "height": 64
+                      },
+                      {
+                        "url": "https://i.scdn.co/image/ab67616d00001e02333333333333333333333333",
+                        "width": 300,
+                        "height": 300
+                      },
+                      {
+                        "url": "https://i.scdn.co/image/ab67616d0000b273333333333333333333333333",
+                        "width": 640,
+                        "height": 640
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "extensions": {}
+}

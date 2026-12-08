@@ -1,0 +1,264 @@
+{
+  "releases": [],
+  "tracks": [
+    {
+      "artists": [
+        {
+          "id": 3547,
+          "image": null,
+          "name": "Neon Harbor",
+          "slug": "neon-harbor",
+          "url": "https://api.beatport.com/v4/catalog/artists/3547/"
+        }
+      ],
+      "available_worldwide": true,
+      "bpm": 126,
+      "catalog_number": "CAT001",
+      "exclusive": false,
+      "genre": {
+        "id": 6,
+        "name": "Techno (Peak Time / Driving)",
+        "slug": "techno-peak-time-driving",
+        "url": "https://api.beatport.com/v4/catalog/genres/6/"
+      },
+      "id": 18820001,
+      "image": {
+        "id": 41500002,
+        "uri": "https://geo-media.beatport.com/image_size/1500x250/w2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.png",
+        "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/w2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.png"
+      },
+      "is_available_for_streaming": true,
+      "is_hype": false,
+      "isrc": "GBXYZ2400101",
+      "key": {
+        "camelot_number": 8,
+        "camelot_letter": "A",
+        "chord_type": {
+          "id": 1,
+          "name": "Minor"
+        },
+        "id": 16,
+        "is_sharp": false,
+        "is_flat": false,
+        "letter": "A",
+        "name": "A Minor",
+        "url": "https://api.beatport.com/v4/catalog/keys/16/"
+      },
+      "length": "7:00",
+      "length_ms": 420000,
+      "mix_name": "Original Mix",
+      "name": "Midnight Circuit",
+      "new_release_date": "2024-03-15",
+      "pre_order": false,
+      "price": {
+        "code": "USD",
+        "symbol": "$",
+        "value": 1.49,
+        "display": "$1.49"
+      },
+      "publish_date": "2024-03-15",
+      "release": {
+        "id": 4400001,
+        "name": "Neon Dreams EP",
+        "image": {
+          "id": 41000002,
+          "uri": "https://geo-media.beatport.com/image_size/1400x1400/2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.jpg",
+          "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.jpg"
+        },
+        "label": {
+          "id": 201,
+          "name": "Future Sounds",
+          "slug": "future-sounds"
+        },
+        "slug": "neon-dreams-ep"
+      },
+      "remixers": [],
+      "sample_url": "https://geo-samples.beatport.com/track/s2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.LOFI.mp3",
+      "sample_start_ms": 60000,
+      "sample_end_ms": 180000,
+      "slug": "midnight-circuit",
+      "sub_genre": {
+        "id": 130,
+        "name": "Driving",
+        "slug": "driving"
+      },
+      "url": "https://api.beatport.com/v4/catalog/tracks/18820001/"
+    },
+    {
+      "artists": [
+        {
+          "id": 3547,
+          "image": null,
+          "name": "Neon Harbor",
+          "slug": "neon-harbor",
+          "url": "https://api.beatport.com/v4/catalog/artists/3547/"
+        },
+        {
+          "id": 99812,
+          "image": null,
+          "name": "Lumi Vale",
+          "slug": "lumi-vale",
+          "url": "https://api.beatport.com/v4/catalog/artists/99812/"
+        }
+      ],
+      "available_worldwide": true,
+      "bpm": 126,
+      "catalog_number": "CAT001",
+      "exclusive": false,
+      "genre": {
+        "id": 6,
+        "name": "Techno (Peak Time / Driving)",
+        "slug": "techno-peak-time-driving",
+        "url": "https://api.beatport.com/v4/catalog/genres/6/"
+      },
+      "id": 18820002,
+      "image": {
+        "id": 41500002,
+        "uri": "https://geo-media.beatport.com/image_size/1500x250/w2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.png",
+        "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/w2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.png"
+      },
+      "is_available_for_streaming": true,
+      "is_hype": false,
+      "isrc": "GBXYZ2400102",
+      "key": {
+        "camelot_number": 8,
+        "camelot_letter": "A",
+        "chord_type": {
+          "id": 1,
+          "name": "Minor"
+        },
+        "id": 16,
+        "is_sharp": false,
+        "is_flat": false,
+        "letter": "A",
+        "name": "A Minor",
+        "url": "https://api.beatport.com/v4/catalog/keys/16/"
+      },
+      "length": "6:25",
+      "length_ms": 385000,
+      "mix_name": "Extended Mix",
+      "name": "Midnight Circuit",
+      "new_release_date": "2024-03-15",
+      "pre_order": false,
+      "price": {
+        "code": "USD",
+        "symbol": "$",
+        "value": 1.49,
+        "display": "$1.49"
+      },
+      "publish_date": "2024-03-15",
+      "release": {
+        "id": 4400001,
+        "name": "Neon Dreams EP",
+        "image": {
+          "id": 41000002,
+          "uri": "https://geo-media.beatport.com/image_size/1400x1400/2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.jpg",
+          "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.jpg"
+        },
+        "label": {
+          "id": 201,
+          "name": "Future Sounds",
+          "slug": "future-sounds"
+        },
+        "slug": "neon-dreams-ep"
+      },
+      "remixers": [],
+      "sample_url": "https://geo-samples.beatport.com/track/s2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.LOFI.mp3",
+      "sample_start_ms": 60000,
+      "sample_end_ms": 180000,
+      "slug": "midnight-circuit",
+      "sub_genre": null,
+      "url": "https://api.beatport.com/v4/catalog/tracks/18820002/"
+    },
+    {
+      "artists": [
+        {
+          "id": 3547,
+          "image": null,
+          "name": "Neon Harbor",
+          "slug": "neon-harbor",
+          "url": "https://api.beatport.com/v4/catalog/artists/3547/"
+        }
+      ],
+      "available_worldwide": true,
+      "bpm": 124,
+      "catalog_number": "CAT002",
+      "exclusive": false,
+      "genre": {
+        "id": 90,
+        "name": "Melodic House & Techno",
+        "slug": "melodic-house-techno",
+        "url": "https://api.beatport.com/v4/catalog/genres/90/"
+      },
+      "id": 18820003,
+      "image": {
+        "id": 41500003,
+        "uri": "https://geo-media.beatport.com/image_size/1500x250/w5e6f7081-92a3-4b45-8c6d-7e8f90a1b2c3.png",
+        "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/w5e6f7081-92a3-4b45-8c6d-7e8f90a1b2c3.png"
+      },
+      "is_available_for_streaming": true,
+      "is_hype": false,
+      "isrc": null,
+      "key": {
+        "camelot_number": 5,
+        "camelot_letter": "B",
+        "chord_type": {
+          "id": 2,
+          "name": "Major"
+        },
+        "id": 11,
+        "is_sharp": false,
+        "is_flat": true,
+        "letter": "E",
+        "name": "E♭ Major",
+        "url": "https://api.beatport.com/v4/catalog/keys/11/"
+      },
+      "length": "6:41",
+      "length_ms": 401000,
+      "mix_name": "Retro Pulse Remix",
+      "name": "Midnight Circuit",
+      "new_release_date": "2024-05-03",
+      "pre_order": false,
+      "price": {
+        "code": "USD",
+        "symbol": "$",
+        "value": 1.49,
+        "display": "$1.49"
+      },
+      "publish_date": "2024-05-03",
+      "release": {
+        "id": 4400002,
+        "name": "Neon Dreams Remixed",
+        "image": {
+          "id": 41000003,
+          "uri": "https://geo-media.beatport.com/image_size/1400x1400/5e6f7081-92a3-4b45-8c6d-7e8f90a1b2c3.jpg",
+          "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/5e6f7081-92a3-4b45-8c6d-7e8f90a1b2c3.jpg"
+        },
+        "label": {
+          "id": 201,
+          "name": "Future Sounds",
+          "slug": "future-sounds"
+        },
+        "slug": "neon-dreams-remixed"
+      },
+      "remixers": [
+        {
+          "id": 102,
+          "image": null,
+          "name": "Retro Pulse",
+          "slug": "retro-pulse",
+          "url": "https://api.beatport.com/v4/catalog/artists/102/"
+        }
+      ],
+      "sample_url": "https://geo-samples.beatport.com/track/s5e6f7081-92a3-4b45-8c6d-7e8f90a1b2c3.LOFI.mp3",
+      "sample_start_ms": 60000,
+      "sample_end_ms": 180000,
+      "slug": "midnight-circuit",
+      "sub_genre": null,
+      "url": "https://api.beatport.com/v4/catalog/tracks/18820003/"
+    }
+  ],
+  "page": 1,
+  "per_page": 50,
+  "count": 3
+}

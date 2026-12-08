@@ -1,0 +1,251 @@
+{
+  "id": "OLAK5uy_mz6eafmqdRHSaR4IwG0ll6J6rgv0_ZpGw",
+  "title": "Album - Discovery",
+  "availability": "unlisted",
+  "channel_follower_count": null,
+  "description": "",
+  "tags": [],
+  "thumbnails": [
+    {
+      "url": "https://i9.ytimg.com/s_p/OLAK5uy_mz6eafmqdRHSaR4IwG0ll6J6rgv0_ZpGw/mqdefault.jpg?sqp=COTF89YGir7X7AMICMebqr0GEAE=&rs=AOn4CLB_ZucepzL9aP07hIEdFDs31yChwQ&v=1739230663",
+      "height": 180,
+      "width": 180,
+      "id": "0",
+      "resolution": "180x180"
+    },
+    {
+      "url": "https://i9.ytimg.com/s_p/OLAK5uy_mz6eafmqdRHSaR4IwG0ll6J6rgv0_ZpGw/sddefault.jpg?sqp=COTF89YGir7X7AMICMebqr0GEAE=&rs=AOn4CLDVZghXR1l2mTy7oiqVJ5RzhCbINw&v=1739230663",
+      "height": 640,
+      "width": 640,
+      "id": "1",
+      "resolution": "640x640"
+    },
+    {
+      "url": "https://i9.ytimg.com/s_p/OLAK5uy_mz6eafmqdRHSaR4IwG0ll6J6rgv0_ZpGw/maxresdefault.jpg",
+      "height": 1200,
+      "width": 1200,
+      "id": "2",
+      "resolution": "1200x1200"
+    }
+  ],
+  "modified_date": "20251004",
+  "view_count": 16803190,
+  "playlist_count": 14,
+  "channel": null,
+  "channel_id": null,
+  "uploader_id": null,
+  "uploader": null,
+  "channel_url": null,
+  "uploader_url": null,
+  "_type": "playlist",
+  "entries": [
+    {
+      "title": "One More Time",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/fa5IWHDbftI/hqdefault.jpg?sqp=-oaymwEbCKgBEF5IVfKriqkDDggBFQAAiEIYAXABwAEG&rs=AOn4CLDoMbomlF1BzbEpFX_MFTHmVS07Ew",
+          "height": 94,
+          "width": 168
+        },
+        {
+          "url": "https://i.ytimg.com/vi/fa5IWHDbftI/hqdefault.jpg?sqp=-oaymwEbCMQBEG5IVfKriqkDDggBFQAAiEIYAXABwAEG&rs=AOn4CLDDq0yINQe9zIB4KtMwVr1IqN6VvQ",
+          "height": 110,
+          "width": 196
+        },
+        {
+          "url": "https://i.ytimg.com/vi/fa5IWHDbftI/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDGLRgoQCDKNxvn7T8JGJX2SkMRZw",
+          "height": 138,
+          "width": 246
+        },
+        {
+          "url": "https://i.ytimg.com/vi/fa5IWHDbftI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA9Z3e-MgX6WiQLKGw6wEUZIuB6jw",
+          "height": 188,
+          "width": 336
+        }
+      ],
+      "duration": 321,
+      "view_count": 82000000,
+      "timestamp": null,
+      "live_status": null,
+      "availability": null,
+      "channel_url": "https://www.youtube.com/channel/UC_kRDKYrUlrbtrSiyu5Tflg",
+      "uploader_url": null,
+      "creators": null,
+      "channel": "Daft Punk",
+      "channel_id": "UC_kRDKYrUlrbtrSiyu5Tflg",
+      "uploader": "Daft Punk",
+      "ie_key": "Youtube",
+      "id": "fa5IWHDbftI",
+      "_type": "url",
+      "url": "https://www.youtube.com/watch?v=fa5IWHDbftI"
+    },
+    {
+      "title": "Aerodynamic",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/52fNscjkST4/hqdefault.jpg?sqp=-oaymwEbCKgBEF5IVfKriqkDDggBFQAAiEIYAXABwAEG&rs=AOn4CLDFBfVO9AeNinJN4emmNS0NPNU9Nw",
+          "height": 94,
+          "width": 168
+        },
+        {
+          "url": "https://i.ytimg.com/vi/52fNscjkST4/hqdefault.jpg?sqp=-oaymwEbCMQBEG5IVfKriqkDDggBFQAAiEIYAXABwAEG&rs=AOn4CLCtbMfAKTJVXH7T2TZ3MmZwoRWClg",
+          "height": 110,
+          "width": 196
+        },
+        {
+          "url": "https://i.ytimg.com/vi/52fNscjkST4/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAPCOEzuMrJyP_DlyjlZ-tBZCZWsg",
+          "height": 138,
+          "width": 246
+        },
+        {
+          "url": "https://i.ytimg.com/vi/52fNscjkST4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBLi31YEkeThAidEI2YY0sESv74sQ",
+          "height": 188,
+          "width": 336
+        }
+      ],
+      "duration": 213,
+      "view_count": 11000000,
+      "timestamp": null,
+      "live_status": null,
+      "availability": null,
+      "channel_url": "https://www.youtube.com/channel/UC_kRDKYrUlrbtrSiyu5Tflg",
+      "uploader_url": null,
+      "creators": null,
+      "channel": "Daft Punk",
+      "channel_id": "UC_kRDKYrUlrbtrSiyu5Tflg",
+      "uploader": "Daft Punk",
+      "ie_key": "Youtube",
+      "id": "52fNscjkST4",
+      "_type": "url",
+      "url": "https://www.youtube.com/watch?v=52fNscjkST4"
+    },
+    {
+      "title": "Digital Love",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/Smi8vAbm_8o/hqdefault.jpg?sqp=-oaymwEbCKgBEF5IVfKriqkDDggBFQAAiEIYAXABwAEG&rs=AOn4CLCcG2XmZX7O9EnZYvQ23vc4GYGO7w",
+          "height": 94,
+          "width": 168
+        },
+        {
+          "url": "https://i.ytimg.com/vi/Smi8vAbm_8o/hqdefault.jpg?sqp=-oaymwEbCMQBEG5IVfKriqkDDggBFQAAiEIYAXABwAEG&rs=AOn4CLBjEesTT449g2L-TvfEetmqeKyjyA",
+          "height": 110,
+          "width": 196
+        },
+        {
+          "url": "https://i.ytimg.com/vi/Smi8vAbm_8o/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCjYATX0KxSkHkBOhAak7siQx64zw",
+          "height": 138,
+          "width": 246
+        },
+        {
+          "url": "https://i.ytimg.com/vi/Smi8vAbm_8o/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD7F7rHLtlb7qH4PYM7fTAik-9ppA",
+          "height": 188,
+          "width": 336
+        }
+      ],
+      "duration": 302,
+      "view_count": 16000000,
+      "timestamp": null,
+      "live_status": null,
+      "availability": null,
+      "channel_url": "https://www.youtube.com/channel/UC_kRDKYrUlrbtrSiyu5Tflg",
+      "uploader_url": null,
+      "creators": null,
+      "channel": "Daft Punk",
+      "channel_id": "UC_kRDKYrUlrbtrSiyu5Tflg",
+      "uploader": "Daft Punk",
+      "ie_key": "Youtube",
+      "id": "Smi8vAbm_8o",
+      "_type": "url",
+      "url": "https://www.youtube.com/watch?v=Smi8vAbm_8o"
+    },
+    {
+      "title": "Harder, Better, Faster, Stronger",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/JhulBGMA7G4/hqdefault.jpg?sqp=-oaymwEbCKgBEF5IVfKriqkDDggBFQAAiEIYAXABwAEG&rs=AOn4CLDc6tsij7R-wAW3YEzs-uQG3BdyDw",
+          "height": 94,
+          "width": 168
+        },
+        {
+          "url": "https://i.ytimg.com/vi/JhulBGMA7G4/hqdefault.jpg?sqp=-oaymwEbCMQBEG5IVfKriqkDDggBFQAAiEIYAXABwAEG&rs=AOn4CLAoldb9zRYudmj7pUKBeZMyrVFGZg",
+          "height": 110,
+          "width": 196
+        },
+        {
+          "url": "https://i.ytimg.com/vi/JhulBGMA7G4/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBXoxRPt4c5ffgn26NRhV1a0btqPg",
+          "height": 138,
+          "width": 246
+        },
+        {
+          "url": "https://i.ytimg.com/vi/JhulBGMA7G4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAQw04SWk3WFl6mslGKKTmmqoHCZA",
+          "height": 188,
+          "width": 336
+        }
+      ],
+      "duration": 227,
+      "view_count": 84000000,
+      "timestamp": null,
+      "live_status": null,
+      "availability": null,
+      "channel_url": "https://www.youtube.com/channel/UC_kRDKYrUlrbtrSiyu5Tflg",
+      "uploader_url": null,
+      "creators": null,
+      "channel": "Daft Punk",
+      "channel_id": "UC_kRDKYrUlrbtrSiyu5Tflg",
+      "uploader": "Daft Punk",
+      "ie_key": "Youtube",
+      "id": "JhulBGMA7G4",
+      "_type": "url",
+      "url": "https://www.youtube.com/watch?v=JhulBGMA7G4"
+    },
+    {
+      "title": "Crescendolls",
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/AuTRLEWSfTo/hqdefault.jpg?sqp=-oaymwEbCKgBEF5IVfKriqkDDggBFQAAiEIYAXABwAEG&rs=AOn4CLAgnKfaUxgIyqgbJwKy0USwog63sg",
+          "height": 94,
+          "width": 168
+        },
+        {
+          "url": "https://i.ytimg.com/vi/AuTRLEWSfTo/hqdefault.jpg?sqp=-oaymwEbCMQBEG5IVfKriqkDDggBFQAAiEIYAXABwAEG&rs=AOn4CLCQ26XN5PoqmsqxxVnbIodoUs95gg",
+          "height": 110,
+          "width": 196
+        },
+        {
+          "url": "https://i.ytimg.com/vi/AuTRLEWSfTo/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCqy7HXSf46t5vEjV3G-7VgjVT7Vg",
+          "height": 138,
+          "width": 246
+        },
+        {
+          "url": "https://i.ytimg.com/vi/AuTRLEWSfTo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCQRUB-NAj6ZW_kmR9fNiLciGAFcQ",
+          "height": 188,
+          "width": 336
+        }
+      ],
+      "duration": 212,
+      "view_count": 4600000,
+      "timestamp": null,
+      "live_status": null,
+      "availability": null,
+      "channel_url": "https://www.youtube.com/channel/UC_kRDKYrUlrbtrSiyu5Tflg",
+      "uploader_url": null,
+      "creators": null,
+      "channel": "Daft Punk",
+      "channel_id": "UC_kRDKYrUlrbtrSiyu5Tflg",
+      "uploader": "Daft Punk",
+      "ie_key": "Youtube",
+      "id": "AuTRLEWSfTo",
+      "_type": "url",
+      "url": "https://www.youtube.com/watch?v=AuTRLEWSfTo"
+    }
+  ],
+  "extractor_key": "YoutubeTab",
+  "extractor": "youtube:tab",
+  "webpage_url": "https://www.youtube.com/playlist?list=OLAK5uy_mz6eafmqdRHSaR4IwG0ll6J6rgv0_ZpGw",
+  "original_url": "https://www.youtube.com/playlist?list=OLAK5uy_mz6eafmqdRHSaR4IwG0ll6J6rgv0_ZpGw",
+  "webpage_url_basename": "playlist",
+  "webpage_url_domain": "youtube.com",
+  "release_year": null,
+  "epoch": 1792861163
+}

@@ -1,0 +1,938 @@
+{
+ "description": "deadmau5 - Strobe: the 10:35 original vs the Club Edit, a same-title song by Dom & Roland, a cover by Klangphonics.",
+ "recorded": {
+  "date": "2026-10-24",
+  "library": "ytmusicapi 1.12.3",
+  "call": "YTMusic(language='en').search(query, filter=..., limit=10)",
+  "trimmed": "only the fields the matcher reads; at most 10 rows per search"
+ },
+ "searches": [
+  {
+   "query": "deadmau5 Strobe",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "9P5gQXslrR0",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Strobe",
+     "duration": "10:35",
+     "duration_seconds": 635,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "For Lack Of A Better Name"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "fi6-6hPM7XA",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Strobe (Club Edit)",
+     "duration": "6:22",
+     "duration_seconds": 382,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "Strobe"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "xIo9RRB_oHY",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Strobe",
+     "duration": "5:59",
+     "duration_seconds": 359,
+     "artists": [
+      {
+       "name": "Dom & Roland"
+      }
+     ],
+     "album": {
+      "name": "Strobe / Goliath"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "SLl4MSRJqOw",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Monophobia (feat. Rob Swire)",
+     "duration": "3:35",
+     "duration_seconds": 215,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "mau5ville: Level 1"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "1uQ6Qyppnh0",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The 16th Hour",
+     "duration": "9:56",
+     "duration_seconds": 596,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "For Lack Of A Better Name"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "NDr_eO3RDcM",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Science (Piano Version)",
+     "duration": "3:48",
+     "duration_seconds": 228,
+     "artists": [
+      {
+       "name": "deadmau5"
+      },
+      {
+       "name": "Stevie Appleton"
+      }
+     ],
+     "album": {
+      "name": "Science Piano Version"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "dFjCxdwr_n8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "I Remember (John Summit Remix)",
+     "duration": "4:00",
+     "duration_seconds": 240,
+     "artists": [
+      {
+       "name": "deadmau5"
+      },
+      {
+       "name": "Kaskade"
+      }
+     ],
+     "album": {
+      "name": "I Remember (John Summit Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "npRTdDTbIWc",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Avaritia",
+     "duration": "6:43",
+     "duration_seconds": 403,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "while(1<2)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "sOBL_GAj8oI",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Right This Second",
+     "duration": "7:51",
+     "duration_seconds": 471,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "4x4=12"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "jkxD2C9mKbY",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Science (feat. Stevie Appleton)",
+     "duration": "9:48",
+     "duration_seconds": 588,
+     "artists": [
+      {
+       "name": "deadmau5"
+      },
+      {
+       "name": "Stevie Appleton"
+      }
+     ],
+     "album": {
+      "name": "Science"
+     }
+    }
+   ]
+  },
+  {
+   "query": "deadmau5 Strobe",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "tKi9Z-f6qX4",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Strobe",
+     "duration": "10:37",
+     "duration_seconds": 637,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "w_x3DaZAGAg",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Quezacotl",
+     "duration": "7:15",
+     "duration_seconds": 435,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "5V-17JpyCPc",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "deadmau5 - Strobe (Special Features Rework)",
+     "duration": "6:08",
+     "duration_seconds": 368,
+     "artists": [
+      {
+       "name": "UnfilteredRandom"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "YnwfTHpnGLY",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Raise Your Weapon (Madeon Extended Remix) (feat. Greta Svabo Bech)",
+     "duration": "8:21",
+     "duration_seconds": 501,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "2eqYx6EUukA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "deadmau5 - Strobe (Layton Giordani Extended Remix)",
+     "duration": "4:46",
+     "duration_seconds": 286,
+     "artists": [
+      {
+       "name": "Zeid Cruz Cruz"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "GCDAhCfX8HA",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "deadmau5 - Strobe (KLANGPHONICS cover)",
+     "duration": "6:41",
+     "duration_seconds": 401,
+     "artists": [
+      {
+       "name": "Klangphonics"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "f9VCAsu7Ln8",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "deadmau5 - Strobe (Victor Ruiz Remix)",
+     "duration": "6:51",
+     "duration_seconds": 411,
+     "artists": [
+      {
+       "name": "True Ravers Community"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "ScVakXVc3po",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5 - Strobe [ambient reprise remix]",
+     "duration": "5:41",
+     "duration_seconds": 341,
+     "artists": [
+      {
+       "name": "Remix"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "A_F1rdywEBg",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5 - Strobe (Roman Rave Tribute)",
+     "duration": "4:57",
+     "duration_seconds": 297,
+     "artists": [
+      {
+       "name": "Roman Rave"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "8CygAmRP7iQ",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "deadmau5 - Strobe (Colin May 'Together' Vocal Mix)",
+     "duration": "6:22",
+     "duration_seconds": 382,
+     "artists": [
+      {
+       "name": "djcolinmay"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "query": "deadmau5 Strobe Club Edit",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "fi6-6hPM7XA",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Strobe (Club Edit)",
+     "duration": "6:22",
+     "duration_seconds": 382,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "Strobe"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "DOFB_M2C4_8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Strobe (Club Edit)",
+     "duration": "6:22",
+     "duration_seconds": 382,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "5 years of mau5"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "tovxE8FAx3A",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "I Remember (Radio Edit)",
+     "duration": "3:22",
+     "duration_seconds": 202,
+     "artists": [
+      {
+       "name": "deadmau5"
+      },
+      {
+       "name": "Kaskade"
+      }
+     ],
+     "album": {
+      "name": "The Best Chart Album in the World... Ever!"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "o6F7489qJOU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Clockwork (Cosmic Gate Radio Edit)",
+     "duration": "4:52",
+     "duration_seconds": 292,
+     "artists": [
+      {
+       "name": "Deadmau5"
+      }
+     ],
+     "album": {
+      "name": "Clockwork"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "9GXuUQ90WmI",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Ghosts 'N Stuff (Radio Edit)",
+     "duration": "6:01",
+     "duration_seconds": 361,
+     "artists": [
+      {
+       "name": "Dead MouS"
+      }
+     ],
+     "album": {
+      "name": "Ghosts 'N Stuff"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "V3M_XyMnoOU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "SATRN (Radio Edit)",
+     "duration": "3:10",
+     "duration_seconds": 190,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "SATRN"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "RxqOeqC3Ht8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Tiny Dancer (Deadmau5 Remix) (feat. Casey Barnes)",
+     "duration": "3:59",
+     "duration_seconds": 239,
+     "artists": [
+      {
+       "name": "Marco Demark"
+      }
+     ],
+     "album": {
+      "name": "Tiny Dancer (Deadmau5 Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "WTIC6CVm5P8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "STROBE",
+     "duration": "3:20",
+     "duration_seconds": 200,
+     "artists": [
+      {
+       "name": "YAKA SLIM"
+      }
+     ],
+     "album": {
+      "name": "YOU WONT RETURN"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "Pd2QAy59IlY",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Closer",
+     "duration": "7:13",
+     "duration_seconds": 433,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "> album title goes here <"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "rAVFLbPe1Rs",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Strobe (Tyler Barton Remix)",
+     "duration": "7:01",
+     "duration_seconds": 421,
+     "artists": [
+      {
+       "name": "John Murphy"
+      }
+     ],
+     "album": {
+      "name": "Strobe EP"
+     }
+    }
+   ]
+  },
+  {
+   "query": "deadmau5 Strobe Club Edit",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "oUmvPgH5iD0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5 - Strobe (Club Edit)",
+     "duration": "6:26",
+     "duration_seconds": 386,
+     "artists": [
+      {
+       "name": "GW Granlund"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "gG5ypL34O18",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5 - Strobe (Club Edit)",
+     "duration": "6:27",
+     "duration_seconds": 387,
+     "artists": [
+      {
+       "name": "Music On"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "JD-LA1P6P4U",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5  - Strobe (Club Edit Live HD)",
+     "duration": "6:19",
+     "duration_seconds": 379,
+     "artists": [
+      {
+       "name": "Anh Nhớ Em Em"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "flX5pxXHG2U",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Strobe - Deadmau5 (Club Edit)",
+     "duration": "6:28",
+     "duration_seconds": 388,
+     "artists": [
+      {
+       "name": "Crazycowhot"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "U90ZBfZeSOI",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5 strobe club-edit",
+     "duration": "6:34",
+     "duration_seconds": 394,
+     "artists": [
+      {
+       "name": "natevo123"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "CJaA7uB28yQ",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "deadmau5 - Strobe ( Club edit)",
+     "duration": "6:27",
+     "duration_seconds": 387,
+     "artists": [
+      {
+       "name": "Javier Arteaga"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "A4uUOHfBp9Q",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5- Strobe (Club Edit)",
+     "duration": "6:21",
+     "duration_seconds": 381,
+     "artists": [
+      {
+       "name": "Ciara Day"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "11dZziloIFE",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5 - Strobe [Club Edit]",
+     "duration": "6:19",
+     "duration_seconds": 379,
+     "artists": [
+      {
+       "name": "jakebo130"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "y2x8KHuJ8tg",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Strobe (Club Edit)-DeadMau5",
+     "duration": "6:16",
+     "duration_seconds": 376,
+     "artists": [
+      {
+       "name": "AlmostFbs"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "o3pL3J33I1M",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "deadmau5 strobe (club edit)",
+     "duration": "4:50",
+     "duration_seconds": 290,
+     "artists": [
+      {
+       "name": "kaleb munoz"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "query": "deadmau5 Strobe Radio Edit",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "fi6-6hPM7XA",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Strobe (Club Edit)",
+     "duration": "6:22",
+     "duration_seconds": 382,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "Strobe"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "GiT7fhfTrPQ",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Strobe (Radio Edit)",
+     "duration": "3:35",
+     "duration_seconds": 215,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "Strobe"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "3NN74IjlGTI",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Some Chords",
+     "duration": "7:25",
+     "duration_seconds": 445,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "4x4=12"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "o6F7489qJOU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Clockwork (Cosmic Gate Radio Edit)",
+     "duration": "4:52",
+     "duration_seconds": 292,
+     "artists": [
+      {
+       "name": "Deadmau5"
+      }
+     ],
+     "album": {
+      "name": "Clockwork"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "DOFB_M2C4_8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Strobe (Club Edit)",
+     "duration": "6:22",
+     "duration_seconds": 382,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "5 years of mau5"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "DlS2emr6Xtk",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Strobe (2014 Remix)",
+     "duration": "5:29",
+     "duration_seconds": 329,
+     "artists": [
+      {
+       "name": "Timo Diablo"
+      },
+      {
+       "name": "Decaville"
+      }
+     ],
+     "album": {
+      "name": "Strobe (2014 Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "RxqOeqC3Ht8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Tiny Dancer (Deadmau5 Remix) (feat. Casey Barnes)",
+     "duration": "3:59",
+     "duration_seconds": 239,
+     "artists": [
+      {
+       "name": "Marco Demark"
+      }
+     ],
+     "album": {
+      "name": "Tiny Dancer (Deadmau5 Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "rWhxw72Wev0",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Strobe (Edit)",
+     "duration": "3:03",
+     "duration_seconds": 183,
+     "artists": [
+      {
+       "name": "Jon Carter"
+      }
+     ],
+     "album": {
+      "name": "The Strobe"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "xAdvWC9gXUo",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "I Remember",
+     "duration": "9:08",
+     "duration_seconds": 548,
+     "artists": [
+      {
+       "name": "Kaskade"
+      },
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "Random Album Title"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "PegONOhkFTc",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Bridged By A Lightwave (Radio Edit)",
+     "duration": "2:53",
+     "duration_seconds": 173,
+     "artists": [
+      {
+       "name": "Kiesza"
+      },
+      {
+       "name": "deadmau5"
+      }
+     ],
+     "album": {
+      "name": "Bridged By A Lightwave"
+     }
+    }
+   ]
+  },
+  {
+   "query": "deadmau5 Strobe Radio Edit",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "vxsFpDujhk0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "DeadMau5 - Strobe (Radio Edit)",
+     "duration": "3:31",
+     "duration_seconds": 211,
+     "artists": [
+      {
+       "name": "Geert-Jan Driessen"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "EBJGSjFCS78",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5 - Strobe (Club Edit)",
+     "duration": "6:26",
+     "duration_seconds": 386,
+     "artists": [
+      {
+       "name": "sten1886"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "MEQMkzjcLEA",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Some Chords",
+     "duration": "7:33",
+     "duration_seconds": 453,
+     "artists": [
+      {
+       "name": "deadmau5"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "HOFzVvXa_wg",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "deadmau5 - strobe (radio edit) (remix)",
+     "duration": "2:59",
+     "duration_seconds": 179,
+     "artists": [
+      {
+       "name": "EskilH"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "AKUGixzLC8I",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5 - Strobe (Radio Edit) Orginal Remix in FL Studio",
+     "duration": "2:59",
+     "duration_seconds": 179,
+     "artists": [
+      {
+       "name": "Jacobson"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "lGW31s6VRYs",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5-Strobe (radio edit) (zMaual Remix)",
+     "duration": "7:08",
+     "duration_seconds": 428,
+     "artists": [
+      {
+       "name": "ManualFlanders"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "ELeJaWRQgF0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5 - Strobe (Radio Edit) (0.94x tempo and pitch -3)",
+     "duration": "3:46",
+     "duration_seconds": 226,
+     "artists": [
+      {
+       "name": "Drake Yin's New Music Channel"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "C9HrDknktnU",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Copy of Deadmau5 - Strobe (Radio Edit)",
+     "duration": "5:53",
+     "duration_seconds": 353,
+     "artists": [
+      {
+       "name": "bmtheman"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "mTKPPpzBs9I",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5 44 STROBE (Radio Edit)",
+     "duration": "3:29",
+     "duration_seconds": 209,
+     "artists": [
+      {
+       "name": "victormilful"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "WxI1bFTNXNA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Deadmau5 strobe [Radio Edit] Remix By Me",
+     "duration": "4:45",
+     "duration_seconds": 285,
+     "artists": [
+      {
+       "name": "mw2dude99"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

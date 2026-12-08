@@ -1,0 +1,106 @@
+{
+  "artists": [
+    {
+      "id": 3547,
+      "image": {
+        "id": 21848436,
+        "uri": "https://geo-media.beatport.com/image_size/590x404/1cb4b4ba-0e9c-4d4e-9c7a-0f6fd3a5e0c1.jpg",
+        "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/1cb4b4ba-0e9c-4d4e-9c7a-0f6fd3a5e0c1.jpg"
+      },
+      "name": "Neon Harbor",
+      "slug": "neon-harbor",
+      "url": "https://api.beatport.com/v4/catalog/artists/3547/"
+    },
+    {
+      "id": 99812,
+      "image": null,
+      "name": "Sigur Rósa",
+      "slug": "sigur-rosa",
+      "url": "https://api.beatport.com/v4/catalog/artists/99812/"
+    }
+  ],
+  "publish_status": "published",
+  "available_worldwide": true,
+  "bpm": 126,
+  "bsrc_remixer": [],
+  "catalog_number": "FS042",
+  "current_status": {"id": 10, "name": "General Content", "url": "https://api.beatport.com/v4/auxiliary/current-status/10/"},
+  "encoded_date": "2024-02-27T10:21:45-07:00",
+  "exclusive": false,
+  "free_downloads": [],
+  "free_download_start_date": null,
+  "free_download_end_date": null,
+  "genre": {
+    "id": 6,
+    "name": "Techno (Peak Time / Driving)",
+    "slug": "techno-peak-time-driving",
+    "url": "https://api.beatport.com/v4/catalog/genres/6/"
+  },
+  "id": 18820001,
+  "image": {
+    "id": 41000001,
+    "uri": "https://geo-media.beatport.com/image_size/1500x250/9f8e7d6c-5b4a-4392-8170-6f5e4d3c2b1a.png",
+    "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/9f8e7d6c-5b4a-4392-8170-6f5e4d3c2b1a.png"
+  },
+  "is_available_for_streaming": true,
+  "is_explicit": false,
+  "is_hype": false,
+  "isrc": "GBXYZ2400101",
+  "key": {
+    "camelot_number": 8,
+    "camelot_letter": "A",
+    "chord_type": {"id": 1, "name": "Minor", "url": "https://api.beatport.com/v4/catalog/chord-types/1/"},
+    "id": 8,
+    "is_sharp": false,
+    "is_flat": false,
+    "letter": "A",
+    "name": "A Minor",
+    "url": "https://api.beatport.com/v4/catalog/keys/8/"
+  },
+  "label_track_identifier": "FS04201",
+  "length": "7:00",
+  "length_ms": 420000,
+  "mix_name": "Original Mix",
+  "name": "Midnight Circuit",
+  "new_release_date": "2024-03-08",
+  "pre_order": false,
+  "pre_order_date": null,
+  "price": {"code": "USD", "symbol": "$", "value": 1.49, "display": "$1.49"},
+  "publish_date": "2024-03-15",
+  "release": {
+    "id": 4400001,
+    "name": "Neon Dreams EP",
+    "image": {
+      "id": 41000002,
+      "uri": "https://geo-media.beatport.com/image_size/1400x1400/2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.jpg",
+      "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091.jpg"
+    },
+    "label": {
+      "id": 201,
+      "name": "Future Sounds",
+      "image": {
+        "id": 31000001,
+        "uri": "https://geo-media.beatport.com/image_size/500x500/3c4d5e6f-7081-4923-ab4c-5d6e7f809102.jpg",
+        "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/3c4d5e6f-7081-4923-ab4c-5d6e7f809102.jpg"
+      },
+      "slug": "future-sounds"
+    },
+    "slug": "neon-dreams-ep"
+  },
+  "remixers": [
+    {"id": 102, "name": "Retro Pulse", "slug": "retro-pulse", "url": "https://api.beatport.com/v4/catalog/artists/102/"}
+  ],
+  "sale_type": {"id": 1, "name": "purchase", "url": "https://api.beatport.com/v4/auxiliary/sale-types/1/"},
+  "sample_url": "https://geo-samples.beatport.com/track/4d5e6f70-8192-4a34-bc5d-6e7f80910213.LOFI.mp3",
+  "sample_start_ms": 168000,
+  "sample_end_ms": 288000,
+  "slug": "midnight-circuit",
+  "sub_genre": {
+    "id": 130,
+    "name": "Driving",
+    "slug": "driving",
+    "url": "https://api.beatport.com/v4/catalog/sub-genres/130/"
+  },
+  "url": "https://api.beatport.com/v4/catalog/tracks/18820001/",
+  "is_ugc_remix": false
+}

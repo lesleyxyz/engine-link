@@ -1,0 +1,704 @@
+{
+ "description": "Purple Disco Machine & Sophie and the Giants - Hypnotized: ISRC AUDCB1701556 is the Extended Mix (5:46), AUDCB1701555 the 3:16 single; a Roosevelt remix and same-title songs.",
+ "recorded": {
+  "date": "2026-10-24",
+  "library": "ytmusicapi 1.12.3",
+  "call": "YTMusic(language='en').search(query, filter=..., limit=10)",
+  "trimmed": "only the fields the matcher reads; at most 10 rows per search"
+ },
+ "searches": [
+  {
+   "query": "\"AUDCB1701556\"",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "BzL2nMQO3mM",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Extended Mix)",
+     "duration": "5:47",
+     "duration_seconds": 347,
+     "artists": [
+      {
+       "name": "Purple Disco Machine"
+      },
+      {
+       "name": "Sophie and the Giants"
+      }
+     ],
+     "album": {
+      "name": "Hypnotized"
+     }
+    }
+   ]
+  },
+  {
+   "query": "Purple Disco Machine Sophie and the Giants Hypnotized Extended Mix",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "BzL2nMQO3mM",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Extended Mix)",
+     "duration": "5:47",
+     "duration_seconds": 347,
+     "artists": [
+      {
+       "name": "Purple Disco Machine"
+      },
+      {
+       "name": "Sophie and the Giants"
+      }
+     ],
+     "album": {
+      "name": "Hypnotized"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "I1a8878tXPY",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Extended House Rough Mix)",
+     "duration": "6:27",
+     "duration_seconds": 387,
+     "artists": [
+      {
+       "name": "Kar Vogue"
+      }
+     ],
+     "album": {
+      "name": "Big Hits In House Versions Compilation Vol.1"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "JD0tKxVMMzs",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Extended House Mix)",
+     "duration": "6:27",
+     "duration_seconds": 387,
+     "artists": [
+      {
+       "name": "Kar Vogue"
+      }
+     ],
+     "album": {
+      "name": "Big Hits In House Versions Compilation Vol.1"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "7DsoDpz1b_Y",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Extended Mix)",
+     "duration": "4:45",
+     "duration_seconds": 285,
+     "artists": [
+      {
+       "name": "Disco Fries"
+      },
+      {
+       "name": "Merger"
+      }
+     ],
+     "album": {
+      "name": "Hypnotized"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "cjazuWrWy3Y",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Wake Up! (Extended) (feat. Kaleta)",
+     "duration": "6:57",
+     "duration_seconds": 417,
+     "artists": [
+      {
+       "name": "Purple Disco Machine"
+      },
+      {
+       "name": "Bosq"
+      }
+     ],
+     "album": {
+      "name": "Wake Up!"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "yW_tfW1-6Eg",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Extended Mix)",
+     "duration": "5:43",
+     "duration_seconds": 343,
+     "artists": [
+      {
+       "name": "ilan Bluestone"
+      },
+      {
+       "name": "Stoneblue"
+      },
+      {
+       "name": "Emma Hewitt"
+      }
+     ],
+     "album": {
+      "name": "Hypnotized"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "GUHzLdr5W0w",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Extended Drum Mix)",
+     "duration": "3:47",
+     "duration_seconds": 227,
+     "artists": [
+      {
+       "name": "Kar Vogue"
+      }
+     ],
+     "album": {
+      "name": "Drums Of The Big Hits 2020 Vol. 3 (Special Drum Versions)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "onEd7bkIcSU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Playbox (Extended Mix)",
+     "duration": "6:48",
+     "duration_seconds": 408,
+     "artists": [
+      {
+       "name": "Purple Disco Machine"
+      }
+     ],
+     "album": {
+      "name": "Playbox (Extended Mix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "7sgXiNUlsyo",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Fireworks (Extended Mix) (feat. Moss Kena & The Knocks)",
+     "duration": "6:19",
+     "duration_seconds": 379,
+     "artists": [
+      {
+       "name": "Purple Disco Machine"
+      }
+     ],
+     "album": {
+      "name": "Fireworks (Club Dub Mix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "DOOivrs_sSM",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Extended Mix) (feat. Nathan Brumley)",
+     "duration": "4:32",
+     "duration_seconds": 272,
+     "artists": [
+      {
+       "name": "Sebastián blvck"
+      },
+      {
+       "name": "SWBK"
+      }
+     ],
+     "album": {
+      "name": "Hypnotized (Extended Mix)"
+     }
+    }
+   ]
+  },
+  {
+   "query": "Purple Disco Machine Sophie and the Giants Hypnotized Extended Mix",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "6FdDBTz7-go",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Megamix Purple Disco Machine 2023 (Best Songs & Remixes)",
+     "duration": "3:12:54",
+     "duration_seconds": 11574,
+     "artists": [
+      {
+       "name": "Albert CT"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "2ULbt5dygtM",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine & Sophie And The Giants – Hypnotized (Extented Mix) (Vinyl - 2020)",
+     "duration": "5:45",
+     "duration_seconds": 345,
+     "artists": [
+      {
+       "name": "Alberto Moretto"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "GpNfHkvXXRg",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine, Sophie And the Giants - Hypnotized (Roosevelt Extended Mix)",
+     "duration": "5:50",
+     "duration_seconds": 350,
+     "artists": [
+      {
+       "name": "GOLDEN HITS, FOR GOLDEN PEOPLE"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "UbYQErtM9Zk",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Hypnotized (Official Video)",
+     "duration": "3:16",
+     "duration_seconds": 196,
+     "artists": [
+      {
+       "name": "Sophie and the Giants"
+      },
+      {
+       "name": "Purple Disco Machine"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "fSu1FHaAn9o",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine, Sophie and the Giants - Hypnotized (JNY Edit)",
+     "duration": "4:34",
+     "duration_seconds": 274,
+     "artists": [
+      {
+       "name": "DCH Music"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "BpHofPqyzKs",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine & Sophie And The Giants   Hypnotized One Hour Nonstop Mix 2",
+     "duration": "1:00:14",
+     "duration_seconds": 3614,
+     "artists": [
+      {
+       "name": "Marco Antonio dos Santos"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "w4IPppGng_U",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine  feat. Sophie and The Giants /-\\ Hypnotized /-\\ Victor Roger Groovedit 2022",
+     "duration": "5:11",
+     "duration_seconds": 311,
+     "artists": [
+      {
+       "name": "Victor Roger 💠"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "O2FoUTci14I",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine & Sophie And The Giants  -  Hypnotized",
+     "duration": "4:07",
+     "duration_seconds": 247,
+     "artists": [
+      {
+       "name": "KR Azocci"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "sZcPJl9yq9Q",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Best Of Purple Disco Machine Mashup Mix",
+     "duration": "25:40",
+     "duration_seconds": 1540,
+     "artists": [
+      {
+       "name": "DR DJ"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "xswouHv7_-I",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine, Sophie and The Giants - Hypnotized (Lyrics Video)",
+     "duration": "9:51",
+     "duration_seconds": 591,
+     "artists": [
+      {
+       "name": "Seu Canal • Retrô Music"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "query": "Purple Disco Machine Hypnotized",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "91jpOlo3M3Y",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized",
+     "duration": "3:16",
+     "duration_seconds": 196,
+     "artists": [
+      {
+       "name": "Purple Disco Machine"
+      },
+      {
+       "name": "Sophie and the Giants"
+      }
+     ],
+     "album": {
+      "name": "Exotica"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "BzL2nMQO3mM",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Extended Mix)",
+     "duration": "5:47",
+     "duration_seconds": 347,
+     "artists": [
+      {
+       "name": "Purple Disco Machine"
+      },
+      {
+       "name": "Sophie and the Giants"
+      }
+     ],
+     "album": {
+      "name": "Hypnotized"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "2PN8N7FvY2U",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Roosevelt Extended Mix)",
+     "duration": "5:19",
+     "duration_seconds": 319,
+     "artists": [
+      {
+       "name": "Purple Disco Machine"
+      },
+      {
+       "name": "Sophie and the Giants"
+      }
+     ],
+     "album": {
+      "name": "Hypnotized (Roosevelt Remix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "0AsieTuCKJA",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Extended Mix) (feat. Amanda Collis)",
+     "duration": "4:14",
+     "duration_seconds": 254,
+     "artists": [
+      {
+       "name": "Cat Dealers"
+      }
+     ],
+     "album": {
+      "name": "Hypnotized"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "kQCHdVVxzqA",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized",
+     "duration": "4:37",
+     "duration_seconds": 277,
+     "artists": [
+      {
+       "name": "Louiejayxx"
+      }
+     ],
+     "album": {
+      "name": "Hypnotized"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "528src0abO8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Radio Edit)",
+     "duration": "3:33",
+     "duration_seconds": 213,
+     "artists": [
+      {
+       "name": "Thomas Gold & Chriss Ortega feat. Tyler"
+      }
+     ],
+     "album": {
+      "name": "Hypnotized"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "Vv-9075O7jM",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Body Funk",
+     "duration": "4:17",
+     "duration_seconds": 257,
+     "artists": [
+      {
+       "name": "Purple Disco Machine"
+      }
+     ],
+     "album": {
+      "name": "Soulmatic"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "yPjOKrO7C_o",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized (Radio Edit)",
+     "duration": "3:32",
+     "duration_seconds": 212,
+     "artists": [
+      {
+       "name": "Edu Pin Pan"
+      },
+      {
+       "name": "Vasteam Dj's"
+      }
+     ],
+     "album": {
+      "name": "Hypnotized (Radio Edit)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "7gOYn1vTXNw",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized",
+     "duration": "3:02",
+     "duration_seconds": 182,
+     "artists": [
+      {
+       "name": "The Boros"
+      }
+     ],
+     "album": {
+      "name": "Hypnotized"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "F2dHQHrCbbs",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "I'm Hypnotized",
+     "duration": "4:05",
+     "duration_seconds": 245,
+     "artists": [
+      {
+       "name": "Gianna Casall"
+      }
+     ],
+     "album": {
+      "name": "I'm Hypnotized"
+     }
+    }
+   ]
+  },
+  {
+   "query": "Purple Disco Machine Hypnotized",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "UbYQErtM9Zk",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Hypnotized (Official Video)",
+     "duration": "3:16",
+     "duration_seconds": 196,
+     "artists": [
+      {
+       "name": "Sophie and the Giants"
+      },
+      {
+       "name": "Purple Disco Machine"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "VbQqV8_Ykow",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Hypnotized",
+     "duration": "3:16",
+     "duration_seconds": 196,
+     "artists": [
+      {
+       "name": "Sophie and the Giants"
+      },
+      {
+       "name": "Purple Disco Machine"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "zYwB51ebiEs",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine x Sophie & the Giants vs Daft Punk - Hypnotized The World (Franco Lippi Mashup)",
+     "duration": "4:26",
+     "duration_seconds": 266,
+     "artists": [
+      {
+       "name": "Bootleg King "
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "AQx-NRkm8KU",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine, Sophie And The Giants - Hypnotized",
+     "duration": "3:22",
+     "duration_seconds": 202,
+     "artists": [
+      {
+       "name": " Playlist - The best songs "
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "Fcfv_qHb7oI",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "Dished (Male Stripper)",
+     "duration": "8:24",
+     "duration_seconds": 504,
+     "artists": [
+      {
+       "name": "Purple Disco Machine"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "9KAPvPSjaoo",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "purple disco machine, sophie and the giants - hypnotized (lyrics / lyric video)",
+     "duration": "3:17",
+     "duration_seconds": 197,
+     "artists": [
+      {
+       "name": "David's Playlist"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "ClyuGxey-nU",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine & Sophie And The Giants - Hypnotized (Dj FLO Bootleg Remix) | FBM",
+     "duration": "4:07",
+     "duration_seconds": 247,
+     "artists": [
+      {
+       "name": "Future Bass Mix"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "2LWagVajagE",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine, Sophie And The Giants - Hypnotized (Bass Cover)",
+     "duration": "3:16",
+     "duration_seconds": 196,
+     "artists": [
+      {
+       "name": "Basscid"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "MkhQ06NA1S0",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine, Sophie and the Giants - Hypnotized (Lyrics & 432Hz)",
+     "duration": "3:21",
+     "duration_seconds": 201,
+     "artists": [
+      {
+       "name": "Kira Sakura"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "223LOWdvqAY",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Purple Disco Machine - Hypnotized (lyrics) feat. Sophie and the Giants",
+     "duration": "3:24",
+     "duration_seconds": 204,
+     "artists": [
+      {
+       "name": "Lyric Lover"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "query": "\"AUDCB1701555\"",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "91jpOlo3M3Y",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Hypnotized",
+     "duration": "3:16",
+     "duration_seconds": 196,
+     "artists": [
+      {
+       "name": "Purple Disco Machine"
+      },
+      {
+       "name": "Sophie and the Giants"
+      }
+     ],
+     "album": {
+      "name": "Exotica"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "clientId": "fixtureclientid00000000000000000",
+  "accessToken": "FIXTURE-USER-ACCESS-TOKEN",
+  "accessTokenExpirationTimestampMs": 1800003600000,
+  "isAnonymous": false
+}

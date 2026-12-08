@@ -1,0 +1,93 @@
+# Docker Compose for the SC Live 4 Discovery Hub, on a Linux host (Raspberry Pi 4/5 with
+# a 64-bit OS, mini PC, NAS). Docker Desktop on Windows or macOS runs containers in a VM,
+# where host networking does not put the hub on your LAN; run the hub natively there.
+#
+# Layout: the hub-edge build needs enginedj-eaas checked out next to this repository.
+#
+#   parent/
+#     engine-link/          this repository (compose.yaml, Dockerfile)
+#     rea-enginedj-eaas/    enginedj-eaas (edge/go.mod: replace => ../../rea-enginedj-eaas)
+#
+# First run:
+#
+#   mkdir -p config data    # yourself: Docker would create them owned by root
+#   cp config.example.toml config/config.toml
+#   #   edit it: [server] data_dir = "/data" (a relative one would point into the
+#   #   read-only /config), Local roots under "/music", ...
+#   docker compose build
+#   docker compose run --rm hub hub check-config
+#   docker compose up -d
+#   docker compose logs -f hub
+#
+# Secrets go in the environment below (through a .env file next to this one, never
+# committed) or into /data/secrets.json:
+#
+#   docker compose exec hub hub secrets set beatport.password
+#
+# See README.md (Docker) and docs/credentials.md.
+
+services:
+  hub:
+    build:
+      context: .
+      additional_contexts:
+        enginedj: ../rea-enginedj-eaas
+      args:
+        # A beatportdl release to install, e.g. 1.0.7; empty: none. beatportdl downloads
+        # with your own Beatport account and needs an active Beatport streaming plan.
+        BEATPORTDL_VERSION: ${BEATPORTDL_VERSION:-}
+    image: engine-link-hub:local
+    restart: unless-stopped
+    # Players find the hub with a UDP broadcast to 255.255.255.255:11224, which a
+    # container on Docker's default bridge network never receives. Host networking puts
+    # hub-edge on the host's own UDP 11224 and TCP 50010/50020: open those in the host
+    # firewall for the LAN only (README.md, "Networking and firewall").
+    network_mode: host
+    # hub-edge and running downloads get time to stop cleanly.
+    stop_grace_period: 30s
+    # The image runs as uid/gid 1000 (build args HUB_UID/HUB_GID). If ./data belongs to
+    # another user, run as that user instead:
+    # user: "1001:1001"
+    environment:
+      # Secrets, read-only, checked before the OS keyring and /data/secrets.json. An empty
+      # value counts as unset. Names: secret name upper-cased, dots become underscores.
+      # Beatport account (catalog search and beatportdl downloads):
+      BEATPORT_USERNAME: ${BEATPORT_USERNAME:-}
+      BEATPORT_PASSWORD: ${BEATPORT_PASSWORD:-}
+      # Spotify: your developer app's Client ID, unless it is in [providers.spotify]. Log in
+      # with `docker compose exec hub hub spotify-login --no-browser` (never set
+      # SPOTIFY_TOKEN: the hub writes and refreshes that login itself).
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
+      # Spotify web = "cookie" only: the sp_dc cookie of a logged-in browser session.
+      SPOTIFY_SP_DC: ${SPOTIFY_SP_DC:-}
+      # Spotify web backend: overrides the built-in TOTP secret when Spotify rotates it.
+      SPOTIFY_TOTP_SECRET: ${SPOTIFY_TOTP_SECRET:-}
+      # Never add BEATPORT_TOKEN: the hub writes the Beatport token after every login and
+      # refresh, and a variable (read first, never written) would hide the fresh one.
+      #
+      # When [server] bind_ip is set, 127.0.0.1:50020 is not served; point the health
+      # check at the bind address:
+      # HUB_HEALTHCHECK_URL: http://192.168.1.50:50020/ping
+    volumes:
+      - ./config:/config:ro # config.toml; the hub never writes it
+      - ./data:/data # database, audio cache, secrets.json: back it up
+      - /srv/music:/music:ro # your music, for [providers.local] roots under /music
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+    # Alternative: published ports instead of host networking. The SoundCloud EAAS source
+    # reports that publishing UDP 11224 and TCP 50010/50020 worked on a host whose firewall
+    # blocked host-network UDP (Prime 4+, Engine OS 4.3.4). It is untested with hub-edge
+    # and not expected to work: Docker forwards traffic addressed to the host, not the
+    # SC LIVE 4's broadcast to 255.255.255.255, and hub-edge (like Engine DJ) answers only
+    # players on one of its own networks and announces that network's address, which in
+    # a bridge-network container is Docker's internal one. Prefer opening the host firewall
+    # for host networking. To try it anyway, delete network_mode above and add:
+    #
+    # ports:
+    #   - "11224:11224/udp"
+    #   - "50010:50010/tcp"
+    #   - "50020:50020/tcp"

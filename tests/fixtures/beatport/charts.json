@@ -1,0 +1,98 @@
+{
+  "next": null,
+  "previous": null,
+  "count": 4,
+  "page": "1/1",
+  "per_page": 30,
+  "results": [
+    {
+      "id": 801001,
+      "name": "March Peak Time Picks",
+      "slug": "march-peak-time-picks",
+      "artist": {
+        "id": 3547,
+        "name": "Neon Harbor",
+        "slug": "neon-harbor"
+      },
+      "person": {
+        "id": 500,
+        "owner_name": "Neon Harbor",
+        "owner_slug": "neon-harbor",
+        "owner_type": "artist"
+      },
+      "description": "Ten tracks I played all month.",
+      "enabled": true,
+      "is_approved": true,
+      "is_published": true,
+      "publish_date": "2024-03-20",
+      "track_count": 10,
+      "genres": [
+        {
+          "id": 6,
+          "name": "Techno (Peak Time / Driving)",
+          "slug": "techno-peak-time-driving",
+          "url": "https://api.beatport.com/v4/catalog/genres/6/"
+        }
+      ],
+      "image": {
+        "id": 44000001,
+        "uri": "https://geo-media.beatport.com/image_size/1050x508/a3b4c5d6-e7f8-4091-b2c3-d4e5f6071829.jpg",
+        "dynamic_uri": "https://geo-media.beatport.com/image_size/{w}x{h}/a3b4c5d6-e7f8-4091-b2c3-d4e5f6071829.jpg"
+      },
+      "url": "https://api.beatport.com/v4/catalog/charts/801001/"
+    },
+    {
+      "id": 801002,
+      "name": "Staff Picks: Melodic",
+      "slug": "staff-picks-melodic",
+      "artist": null,
+      "person": {
+        "id": 1,
+        "owner_name": "Beatport",
+        "owner_slug": "beatport",
+        "owner_type": "label"
+      },
+      "enabled": true,
+      "is_approved": true,
+      "is_published": true,
+      "publish_date": "2024-03-19",
+      "track_count": 20,
+      "genres": [
+        {
+          "id": 90,
+          "name": "Melodic House & Techno",
+          "slug": "melodic-house-techno",
+          "url": "https://api.beatport.com/v4/catalog/genres/90/"
+        }
+      ],
+      "url": "https://api.beatport.com/v4/catalog/charts/801002/"
+    },
+    {
+      "id": 801003,
+      "name": "Curated Warm-Up",
+      "slug": "curated-warm-up",
+      "curator": {
+        "id": 7,
+        "name": "Lumi Vale",
+        "slug": "lumi-vale"
+      },
+      "enabled": true,
+      "is_approved": true,
+      "is_published": true,
+      "publish_date": "2024-03-18",
+      "track_count": 15,
+      "url": "https://api.beatport.com/v4/catalog/charts/801003/"
+    },
+    {
+      "id": 801004,
+      "name": "Untitled Owner Chart",
+      "slug": "untitled-owner-chart",
+      "enabled": true,
+      "is_approved": true,
+      "is_published": true,
+      "publish_date": "2024-03-17",
+      "track_count": 8,
+      "url": "https://api.beatport.com/v4/catalog/charts/801004/"
+    }
+  ]
+}

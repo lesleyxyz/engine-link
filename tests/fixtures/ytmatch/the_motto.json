@@ -1,0 +1,660 @@
+{
+ "description": "Tiësto & Ava Max - The Motto: sped-up, slowed, bass-boosted and pitched uploads, a VIP mix, an accented artist name.",
+ "recorded": {
+  "date": "2026-10-24",
+  "library": "ytmusicapi 1.12.3",
+  "call": "YTMusic(language='en').search(query, filter=..., limit=10)",
+  "trimmed": "only the fields the matcher reads; at most 10 rows per search"
+ },
+ "searches": [
+  {
+   "query": "Tiësto The Motto",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "tWIJFhZ69_U",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto",
+     "duration": "2:45",
+     "duration_seconds": 165,
+     "artists": [
+      {
+       "name": "Tiësto"
+      },
+      {
+       "name": "Ava Max"
+      }
+     ],
+     "album": {
+      "name": "The Motto"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "srH-vUkIObU",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto",
+     "duration": "2:48",
+     "duration_seconds": 168,
+     "artists": [
+      {
+       "name": "Sofia Kael"
+      }
+     ],
+     "album": {
+      "name": "Golden Versions"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "s0HrJmVrCGk",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "Secrets (Radio Edit) (feat. VASSY)",
+     "duration": "3:37",
+     "duration_seconds": 217,
+     "artists": [
+      {
+       "name": "Tiësto"
+      },
+      {
+       "name": "KSHMR"
+      }
+     ],
+     "album": {
+      "name": "Secrets (Radio Edit)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "-DDtVlSIvTM",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto",
+     "duration": "2:26",
+     "duration_seconds": 146,
+     "artists": [
+      {
+       "name": "FILV"
+      },
+      {
+       "name": "Muffin"
+      },
+      {
+       "name": "DALEN"
+      }
+     ],
+     "album": {
+      "name": "The Motto"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "z6mqXz2BJzw",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto",
+     "duration": "3:03",
+     "duration_seconds": 183,
+     "artists": [
+      {
+       "name": "Molly Katherine Bishop"
+      }
+     ],
+     "album": {
+      "name": "The Motto"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "9imC8jlWI9E",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto (Cover)",
+     "duration": "2:49",
+     "duration_seconds": 169,
+     "artists": [
+      {
+       "name": "Queen Ava X19"
+      }
+     ],
+     "album": {
+      "name": "Cover Me"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "Kk6oCu62rK8",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto (Tiësto’s VIP Mix)",
+     "duration": "3:27",
+     "duration_seconds": 207,
+     "artists": [
+      {
+       "name": "Tiësto"
+      },
+      {
+       "name": "Ava Max"
+      }
+     ],
+     "album": {
+      "name": "The Motto (Tiësto’s VIP Mix)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "bpGJqJ53oEc",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Business",
+     "duration": "2:44",
+     "duration_seconds": 164,
+     "artists": [
+      {
+       "name": "Tiësto"
+      }
+     ],
+     "album": {
+      "name": "The Business"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "Tpz_kfmm3Mc",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto",
+     "duration": "2:55",
+     "duration_seconds": 175,
+     "artists": [
+      {
+       "name": "BRAN"
+      },
+      {
+       "name": "NewRoad"
+      },
+      {
+       "name": "DVNAIR"
+      },
+      {
+       "name": "Snoblack"
+      }
+     ],
+     "album": {
+      "name": "The Motto"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "RlIcXosy8DI",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto",
+     "duration": "3:59",
+     "duration_seconds": 239,
+     "artists": [
+      {
+       "name": "The Jagged Edges"
+      }
+     ],
+     "album": {
+      "name": "Best Of 2021 Cardio"
+     }
+    }
+   ]
+  },
+  {
+   "query": "Tiësto The Motto",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "1_4ELAxKrDc",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "The Motto",
+     "duration": "3:32",
+     "duration_seconds": 212,
+     "artists": [
+      {
+       "name": "Tiësto"
+      },
+      {
+       "name": "Ava Max"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "WsOXL6MFxdY",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Vietsub | The Motto - Tiësto & Ava Max | Nhạc EDM Hot 2021 | Lyrics Video",
+     "duration": "2:44",
+     "duration_seconds": 164,
+     "artists": [
+      {
+       "name": "Vietsub Mỗi Ngày"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "1hlNuzfxuOM",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "tiësto & ava max - the motto (slowed + reverb)",
+     "duration": "3:37",
+     "duration_seconds": 217,
+     "artists": [
+      {
+       "name": "glowsjnn"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "pE1TRVFplfA",
+     "videoType": "MUSIC_VIDEO_TYPE_OMV",
+     "title": "The Motto",
+     "duration": "2:45",
+     "duration_seconds": 165,
+     "artists": [
+      {
+       "name": "Ava Max"
+      },
+      {
+       "name": "Tiësto"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "xodBoCk1RkQ",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "The Motto - Tiësto & Ava Max (Dance District Visualizer)",
+     "duration": "3:32",
+     "duration_seconds": 212,
+     "artists": [
+      {
+       "name": "Dance District"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "xCZlyHSO8pU",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Tiësto, Ava Max - The Motto ( Bass Boosted )",
+     "duration": "2:44",
+     "duration_seconds": 164,
+     "artists": [
+      {
+       "name": "deepfeelz"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "GmaCWJ_YsCU",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Tiësto & Ava Max - The Motto (Bass Boosted)",
+     "duration": "2:45",
+     "duration_seconds": 165,
+     "artists": [
+      {
+       "name": "MAVRICS"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "aW9sH84Uvag",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Tiësto & Ava Max - The Motto (Lyrics)",
+     "duration": "2:41",
+     "duration_seconds": 161,
+     "artists": [
+      {
+       "name": "Castle Vibes"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "KO_0xLdsyHk",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Tiesto & Ava Max - The Motto (Dj Dark & Mentol Remix Extended)",
+     "duration": "3:31",
+     "duration_seconds": 211,
+     "artists": [
+      {
+       "name": "Deejay Panda"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "O_ImmNlckgA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Tiësto & Ava Max - The Motto (Lyrics)",
+     "duration": "2:31",
+     "duration_seconds": 151,
+     "artists": [
+      {
+       "name": "New Generation Of Lyrics"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "query": "Tiësto The Motto Sped Up",
+   "filter": "songs",
+   "results": [
+    {
+     "resultType": "song",
+     "videoId": "tWIJFhZ69_U",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto",
+     "duration": "2:45",
+     "duration_seconds": 165,
+     "artists": [
+      {
+       "name": "Tiësto"
+      },
+      {
+       "name": "Ava Max"
+      }
+     ],
+     "album": {
+      "name": "The Motto"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "ZnH_a48WH5s",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "BOTH (Slowed Down) (feat. 21 Savage)",
+     "duration": "3:30",
+     "duration_seconds": 210,
+     "artists": [
+      {
+       "name": "Tiësto"
+      },
+      {
+       "name": "BIA"
+      },
+      {
+       "name": "slowed down audioss"
+      }
+     ],
+     "album": {
+      "name": "BOTH (Sped Up/Slowed Down Version)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "BtrsNQ-IV08",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto (sped up + reverb)",
+     "duration": "1:49",
+     "duration_seconds": 109,
+     "artists": [
+      {
+       "name": "Covers Unplugged"
+      },
+      {
+       "name": "Wild Issues"
+      }
+     ],
+     "album": {
+      "name": "Sped Up Lofi Covers Vol. 12"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "Q4kdIb4Yc5k",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "the motto - tekkno (sped up)",
+     "duration": "2:02",
+     "duration_seconds": 122,
+     "artists": [
+      {
+       "name": "Nicholas Black"
+      }
+     ],
+     "album": {
+      "name": "the motto - tekkno"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "ake1Y7ryJMs",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "BOTH (with 21 Savage) (feat. 21 Savage)",
+     "duration": "3:08",
+     "duration_seconds": 188,
+     "artists": [
+      {
+       "name": "Tiësto"
+      },
+      {
+       "name": "BIA"
+      }
+     ],
+     "album": {
+      "name": "BOTH (with 21 Savage)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "wbshUNATgNM",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto (sped up + reverb)",
+     "duration": "1:22",
+     "duration_seconds": 82,
+     "artists": [
+      {
+       "name": "Covers Unplugged"
+      }
+     ],
+     "album": {
+      "name": "Lo-Fi Jams Vol. 6 (Sped Up & Reverbed)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "cTr-aGK-LpA",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "My Head & My Heart",
+     "duration": "2:55",
+     "duration_seconds": 175,
+     "artists": [
+      {
+       "name": "Ava Max"
+      }
+     ],
+     "album": {
+      "name": "Heaven & Hell"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "1WlPkVbqmGI",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto (Workout Remix 132 BPM)",
+     "duration": "3:27",
+     "duration_seconds": 207,
+     "artists": [
+      {
+       "name": "Power Music Workout"
+      }
+     ],
+     "album": {
+      "name": "Workout Motivation 2022 (Nonstop Mix Ideal for Gym, Jogging, Running, Cardio, and Fitness)"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "Bniuo1tf1KE",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto (Sped Up)",
+     "duration": "1:48",
+     "duration_seconds": 108,
+     "artists": [
+      {
+       "name": "Oliva Liota"
+      }
+     ],
+     "album": {
+      "name": "Content Pack, Vol. 1"
+     }
+    },
+    {
+     "resultType": "song",
+     "videoId": "RzLQKeQIygg",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV",
+     "title": "The Motto (Bass Boosted + Sped Up)",
+     "duration": "1:48",
+     "duration_seconds": 108,
+     "artists": [
+      {
+       "name": "Oliva Liota"
+      }
+     ],
+     "album": {
+      "name": "Content Pack, Vol. 1"
+     }
+    }
+   ]
+  },
+  {
+   "query": "Tiësto The Motto Sped Up",
+   "filter": "videos",
+   "results": [
+    {
+     "resultType": "video",
+     "videoId": "CEXteccSMHo",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "ava max, tiësto - the motto [ sped up ] lyrics",
+     "duration": "2:18",
+     "duration_seconds": 138,
+     "artists": [
+      {
+       "name": "speedcore"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "2YdIi9cH6pU",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "the motto | 𝒔𝒑𝒆𝒅 𝒖𝒑 + 𝒓𝒆𝒗𝒆𝒓𝒃 | tiësto & ava max",
+     "duration": "2:33",
+     "duration_seconds": 153,
+     "artists": [
+      {
+       "name": "Ꮆㄩ丂"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "eZoLWfJRgVc",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "tiësto, ava max - the motto (sped up)",
+     "duration": "2:13",
+     "duration_seconds": 133,
+     "artists": [
+      {
+       "name": "Music world"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "iEejoKvANHU",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "「 ✦ Tiësto & Ava Max - The Motto - sped up ✦ 」",
+     "duration": "2:30",
+     "duration_seconds": 150,
+     "artists": [
+      {
+       "name": "🦢yeah!🤍"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "cS7IqRaNXxU",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "the motto - tiesto, ava max [sped up]",
+     "duration": "2:16",
+     "duration_seconds": 136,
+     "artists": [
+      {
+       "name": "aurora ♡"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "b3dA0lfibNY",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Tiësto Ava Max | The Motto ( Sped Up )",
+     "duration": "2:32",
+     "duration_seconds": 152,
+     "artists": [
+      {
+       "name": "𝒍𝒆𝒕𝒚𝒐𝒖 𝒖𝒑"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "O21N6EJcGbo",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Tiesto & Ava Max The Motto | Sped up",
+     "duration": "2:32",
+     "duration_seconds": 152,
+     "artists": [
+      {
+       "name": "비밀 섬"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "k7XCsy31LHA",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "𝐓𝐢𝐞𝐬𝐭𝐨 𝐱 𝐀𝐯𝐚 𝐌𝐚𝐱 - 𝐓𝐡𝐞 𝐌𝐨𝐭𝐭𝐨 | 𝐒𝐏𝐄𝐃 𝐔𝐏",
+     "duration": "2:18",
+     "duration_seconds": 138,
+     "artists": [
+      {
+       "name": "𝔸 𝔻 𝔼 𝕊 🔥"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "G81dJLVdcPM",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Tiesto and Ava Max-the motto (sped up)",
+     "duration": "1:47",
+     "duration_seconds": 107,
+     "artists": [
+      {
+       "name": "Demi Walker"
+      }
+     ]
+    },
+    {
+     "resultType": "video",
+     "videoId": "uRF052TMPWE",
+     "videoType": "MUSIC_VIDEO_TYPE_UGC",
+     "title": "Tiësto & Ava Max - The Motto (Nightcore)",
+     "duration": "2:21",
+     "duration_seconds": 141,
+     "artists": [
+      {
+       "name": "AlteredMusicChannel"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

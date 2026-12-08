@@ -1,0 +1,44 @@
+{
+  "data": {
+    "trackUnion": {
+      "__typename": "Track",
+      "id": "0000000000000000000013",
+      "uri": "spotify:track:0000000000000000000013",
+      "name": "Turn Me On - Kerri Chandler Dub",
+      "contentRating": {"label": "NONE"},
+      "duration": {"totalMilliseconds": 412000},
+      "playability": {"playable": true},
+      "playcount": "123456",
+      "trackNumber": 2,
+      "albumOfTrack": {
+        "uri": "spotify:album:0000000000000000000130",
+        "name": "Turn Me On (Remixes)",
+        "date": {"isoString": "2019-05-17T00:00:00Z", "precision": "DAY"},
+        "coverArt": {
+          "sources": [
+            {"url": "https://i.scdn.co/image/ab67616d0000b273bbbbbbbbbbbbbbbbbbbbbbbb", "width": 640, "height": 640},
+            {"url": "https://i.scdn.co/image/ab67616d00001e02bbbbbbbbbbbbbbbbbbbbbbbb", "width": 300, "height": 300},
+            {"url": "https://i.scdn.co/image/ab67616d00004851bbbbbbbbbbbbbbbbbbbbbbbb", "width": 64, "height": 64}
+          ]
+        },
+        "tracks": {"totalCount": 4}
+      },
+      "firstArtist": {
+        "items": [
+          {"uri": "spotify:artist:0000000000000000001300", "profile": {"name": "Kerri Chandler"}}
+        ]
+      },
+      "otherArtists": {
+        "items": [
+          {"uri": "spotify:artist:0000000000000000001301", "profile": {"name": "Guest Vocalist"}}
+        ]
+      },
+      "externalIds": {
+        "items": [
+          {"type": "isrc", "id": "usabc1912345"}
+        ]
+      }
+    }
+  },
+  "extensions": {}
+}
