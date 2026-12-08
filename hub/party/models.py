@@ -140,6 +140,7 @@ class GuestRequest(BaseModel):
     mine: bool = False  # this guest requested it
     voted: bool = False  # this guest supports it (requested or upvoted)
     dj_note: str | None = None  # the DJ's note when declining; on the guest's own only
+    dj_pick: bool = False  # played without a request: the DJ's own choice
     pinned: bool = False  # the DJ put it at the top ("next")
     created_at: float
     played_at: float | None = None
@@ -226,6 +227,7 @@ class DjRequest(BaseModel):
     supporters: list[DjSupporter] = Field(default_factory=list)  # oldest first
     fit: Fit | None = None  # against the reference track; None without one
     dj_note: str | None = None
+    dj_pick: bool = False  # played without a request
     created_at: float
     played_at: float | None = None
 

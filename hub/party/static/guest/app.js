@@ -198,6 +198,13 @@
     return names.join(", ") + more;
   }
 
+  // "Requested by Anna, Tom", or "DJ's pick" for a played track nobody requested.
+  function byline(r) {
+    if (r.dj_pick === true) return "DJ's pick";
+    const who = requesters(r);
+    return who ? "Requested by " + who : "";
+  }
+
   // ------------------------------------------------------------------------------------
   // State
   // ------------------------------------------------------------------------------------
@@ -1187,8 +1194,8 @@
     els.nowCard.classList.toggle("is-mine", !!now.mine);
     els.nowBody.appendChild(cover(now.art));
     const body = trackBody(now, {});
-    const who = requesters(now);
-    if (who) body.appendChild(el("p", "who", "Requested by " + who));
+    const who = byline(now);
+    if (who) body.appendChild(el("p", "who", who));
     els.nowBody.appendChild(body);
   }
 
@@ -1257,8 +1264,8 @@
     const li = el("li", "card played-item" + (r.mine ? " is-mine" : ""));
     li.appendChild(cover(r.art));
     const body = trackBody(r, {});
-    const who = requesters(r);
-    if (who) body.appendChild(el("p", "who", "Requested by " + who));
+    const who = byline(r);
+    if (who) body.appendChild(el("p", "who", who));
     li.appendChild(body);
     const time = el("p", "played-time", fmtClock(r.played_at));
     li.appendChild(time);

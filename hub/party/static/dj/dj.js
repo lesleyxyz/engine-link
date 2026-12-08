@@ -682,8 +682,13 @@
       tr.appendChild(td("num", fmtBpm(r.bpm)));
       tr.appendChild(td("key", isText(r.key) ? r.key : "–"));
       tr.appendChild(td("num votes", isNum(r.votes) ? String(r.votes) : "0"));
-      tr.appendChild(supportersCell(r.supporters));
-      tr.appendChild(actionsCell(r, [["unplay", "Unplay"]]));
+      if (r.dj_pick === true) {
+        tr.appendChild(td("who pick", "DJ's pick"));
+        tr.appendChild(actionsCell(r, [["remove", "Remove"]]));
+      } else {
+        tr.appendChild(supportersCell(r.supporters));
+        tr.appendChild(actionsCell(r, [["unplay", "Unplay"]]));
+      }
       els.playedBody.appendChild(tr);
     }
     els.playedCount.textContent = String(rows.length);
@@ -783,7 +788,7 @@
       note = text ? fitText(text, MAX_NOTE_CHARS, "The note") : null;
       if (text && note === null) return;
     } else if (action === "remove") {
-      if (!window.confirm("Remove “" + title + "” from tonight's requests?")) return;
+      if (!window.confirm("Remove “" + title + "” from tonight's list?")) return;
     }
     if (!Number.isInteger(r.id)) return;
     await write("/dj/api/requests/" + r.id, { action, note }, button, DONE_TEXT[action]);

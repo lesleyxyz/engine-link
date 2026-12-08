@@ -72,6 +72,7 @@ max_message_chars = 80       # 1 to 280
 show_requesters = true       # guests see who requested what
 show_messages = false        # guests see each other's messages (the DJ always does)
 mark_played_on_load = true   # loading a request on a deck marks it played
+show_dj_picks = true         # other tracks loaded from the hub: played, "DJ's pick"
 hide_explicit = false        # leave out tracks a provider marks explicit
 blocked_words = []           # names and messages containing these are refused
 open_browser = false         # open the DJ page at start

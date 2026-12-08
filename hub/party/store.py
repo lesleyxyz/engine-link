@@ -342,6 +342,21 @@ class PartyStore:
             await self._support(conn, request_id, guest_id, "request", message, now)
         return request_id
 
+    async def add_played(
+        self, session_id: int, track: Track, *, isrc: str | None, match_key: str | None
+    ) -> int:
+        """A track the DJ played that nobody requested: a played row without supporters.
+        Raises ``sqlite3.IntegrityError`` when the party has this track."""
+        now = self._clock.time()
+        async with self._db.transaction() as conn:
+            rows = await conn.execute_fetchall(
+                "INSERT INTO party_requests (session_id, track_ref, isrc, match_key,"
+                " track_json, status, played_at, created_at, updated_at)"
+                " VALUES (?, ?, ?, ?, ?, 'played', ?, ?, ?) RETURNING id",
+                (session_id, track.ref, isrc, match_key, track.model_dump_json(), now, now, now),
+            )
+            return int(next(iter(rows))[0])
+
     async def requeue(
         self, request_id: int, track: Track, *, guest_id: str, message: str | None
     ) -> None:

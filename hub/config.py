@@ -399,6 +399,9 @@ class PartyConfig(_Section):
     show_requesters: bool = True  # guests see who requested what
     show_messages: bool = False  # guests see each other's messages (the DJ always does)
     mark_played_on_load: bool = True  # a request loaded on a deck counts as played
+    # Tracks loaded from the hub that nobody requested join the played list as the
+    # DJ's picks, so guests see everything that played.
+    show_dj_picks: bool = True
     hide_explicit: bool = False  # leave out tracks a provider marks explicit
     # Names and messages containing one of these (case-insensitive) are refused.
     blocked_words: list[str] = Field(default_factory=list)

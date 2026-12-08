@@ -513,6 +513,48 @@ async def test_a_load_marks_the_matching_request_played(
     assert (await service.dj_state()).loads[0].ref == "youtube:nope"
 
 
+async def test_unrequested_loads_join_the_played_list_as_dj_picks(
+    make: Make, core: FakeCore, clock: FakeClock
+) -> None:
+    service = await make()
+    anna = await joined(service, "Anna")
+    await service.search(anna, "song")
+    request = (await service.request(anna, H(service, SONG.ref), None)).request
+    pick = sample_track("local", "p", title="Pick", artists=["DJ"], bpm=128.0)
+    core.catalog[pick.ref] = pick
+    await service.on_loaded(pick.ref, None)
+
+    queue = await service.queue(anna)
+    assert [r.id for r in queue.queue] == [request.id]  # still waiting
+    assert queue.now is not None and queue.now.dj_pick and queue.now.title == "Pick"
+    assert [(r.title, r.dj_pick) for r in queue.played] == [("Pick", True)]
+    state = await service.dj_state()
+    assert state.stats.requests == 1 and state.stats.played == 1
+    assert state.played[0].dj_pick and state.loads[0].request_id == state.played[0].id
+    assert "DJ's pick" in await service.dj_export_csv()
+
+    # Played again later: it is the one playing now again, not a second row.
+    clock.advance(60)
+    await service.on_loaded(SONG.ref, None)
+    clock.advance(60)
+    await service.on_loaded(pick.ref, None)
+    queue = await service.queue(anna)
+    assert queue.now is not None and queue.now.dj_pick
+    assert [r.title for r in queue.played] == ["Pick", "Shine On (Extended Mix)"]
+
+    # Removing answers with its last view; unplaying a pick removes it too.
+    removed = await service.dj_request(state.played[0].id, "unplay")
+    assert removed.dj_pick
+    assert [r.dj_pick for r in (await service.queue(anna)).played] == [False]
+    assert (await service.dj_request(request.id, "remove")).id == request.id
+
+    off = await make(show_dj_picks=False)
+    other = sample_track("local", "q", title="Other pick", artists=["DJ"])
+    core.catalog[other.ref] = other
+    await off.on_loaded(other.ref, None)
+    assert all(r.title != "Other pick" for r in (await off.dj_state()).played)
+
+
 async def test_guest_links_follow_the_tunnel(make: Make) -> None:
     service = await make(guest_port=8770)
     code = (await service.dj_state()).session.code

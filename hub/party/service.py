@@ -704,6 +704,11 @@ class PartyService:
             if target is None:  # loaded again after it was played: still that request
                 found = find_request(rows, ref, isrc, key)
                 target = found if found is not None and found.status == "played" else None
+                if target is not None:  # playing again: it is the one playing now
+                    await self._store.mark_played(target.id)
+                    self._bump(notify=False)
+            if target is None and track is not None and shown is not None:
+                target = await self._dj_pick(rows, ref, shown, isrc, key)
             request_id = target.id if target is not None else None
         self._loads.appendleft(
             DjLoad(
@@ -717,6 +722,26 @@ class PartyService:
                 request_id=request_id,
             )
         )
+
+    async def _dj_pick(
+        self,
+        rows: Sequence[RequestRow],
+        ref: str,
+        shown: Track,
+        isrc: str | None,
+        key: str | None,
+    ) -> RequestRow | None:
+        """A load nobody asked for joins the played list (``show_dj_picks``). Under the
+        lock."""
+        if not self._party.show_dj_picks or shown.provider == HUB_PROVIDER:
+            return None
+        same = next((r for r in rows if r.track_ref == ref), None)
+        if same is not None:  # declined or withdrawn earlier: played after all
+            await self._store.mark_played(same.id)
+        else:
+            await self._store.add_played(self._session.id, shown, isrc=isrc, match_key=key)
+        self._bump(notify=False)
+        return next((r for r in await self._rows() if r.track_ref == ref), None)
 
     # -- DJ --------------------------------------------------------------------------------
 
@@ -747,7 +772,7 @@ class PartyService:
             )
 
         guests = await self._store.guests(session.id, limit=DJ_GUESTS_CAP)
-        live = [r for r in rows if r.status != "withdrawn"]
+        live = [r for r in rows if r.status != "withdrawn" and r.supporters]
         stats = DjStats(
             guests=await self._store.guest_count(session.id),
             requests=len(live),
@@ -783,6 +808,7 @@ class PartyService:
     async def dj_request(
         self, request_id: int, action: DjRequestAction, note: str | None = None
     ) -> DjRequest:
+        removed: RequestRow | None = None
         async with self._lock:
             row = await self._store.request(self._session.id, request_id)
             if row is None:
@@ -793,17 +819,23 @@ class PartyService:
             if action == "decline":
                 text = sanitize(note, max_len=MAX_NOTE_CHARS) if isinstance(note, str) else ""
                 await self._store.decline(row.id, text or None)
+            elif action == "remove" or (action == "unplay" and not row.supporters):
+                # (Unplaying a DJ's pick removes it: there is nobody to queue it for.)
+                await self._store.remove(row.id)
+                self._bump(notify=True)
+                removed = row
             elif action in ("restore", "unplay"):
                 await self._store.requeue_as_is(row.id)
             elif action == "played":
                 await self._store.mark_played(row.id)
             elif action in ("pin", "unpin"):
                 await self._store.set_pinned(row.id, action == "pin")
-            elif action == "remove":
-                await self._store.remove(row.id)
             else:
                 raise PartyError("bad_request", f"Unknown action {action!r}.")
-            self._bump(notify=True)
+            if removed is None:
+                self._bump(notify=True)
+        if removed is not None:  # gone: its last view
+            return self._dj_view(removed, removed.track, None, position=None, reference=None)
         rows = await self._rows()
         row = _by_id(rows, request_id)
         shown = (await self._shown([row.track]))[0]
@@ -887,7 +919,7 @@ class PartyService:
                 "" if bpm is None else f"{bpm:g}",
                 _camelot(track) or "",
                 row.votes,
-                ", ".join(s.name for s in requesters),
+                ", ".join(s.name for s in requesters) if row.supporters else "DJ's pick",
                 " | ".join(messages),
             ]
             writer.writerow([_formula_safe(c) for c in cells])
@@ -1267,6 +1299,7 @@ class PartyService:
                     mine=mine,
                     voted=support is not None,
                     dj_note=row.dj_note if mine else None,
+                    dj_pick=not row.supporters,
                     pinned=row.pinned,
                     created_at=row.created_at,
                     played_at=row.played_at,
@@ -1319,6 +1352,7 @@ class PartyService:
                 else None
             ),
             dj_note=row.dj_note,
+            dj_pick=not row.supporters,
             created_at=row.created_at,
             played_at=row.played_at,
         )

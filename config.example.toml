@@ -369,6 +369,9 @@ order = ["local", "cache", "beatportdl", "ytdlp", "ytmatch"]
 # show_messages = false
 # A request loaded onto a deck (the same song from any provider) is marked played.
 # mark_played_on_load = true
+# Tracks loaded from the hub that nobody requested show in the played list as
+# "DJ's pick" (tracks played from USB or the player's own library never reach the hub).
+# show_dj_picks = true
 # Leave out tracks a provider marks explicit (Spotify does).
 # hide_explicit = false
 # Names and messages containing one of these (ignoring case) are refused.
